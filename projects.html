@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the digital products, design experiments and web development projects of Sitanshu Maurya.">
+  <meta name="author" content="Sitanshu Maurya">
+  <meta name="theme-color" content="#08cbd0">
+  <title>Projects | Sitanshu Maurya</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
+      <span>Sitanshu <strong>Maurya.</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="thoughts.html" class="nav-link">Thoughts</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle"
+      aria-label="Switch colour theme" title="Toggle dark mode">
+      <span id="themeIcon">☾</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container page-hero-content reveal">
+      <span class="page-label">WORK IN PROGRESS & EXPERIMENTS</span>
+      <p class="eyebrow">IDEAS · DESIGN · DEVELOPMENT</p>
+      <h1>Things I'm <span class="accent-text">working on.</span></h1>
+      <p>
+        A growing collection of creative and technical work.
+        Some projects are still in progress as I continue learning.
+      </p>
+    </div>
+  </section>
+
+  <section class="section projects-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">MY PORTFOLIO</p>
+        <h2>Selected <span class="accent-text">projects.</span></h2>
+        <p class="section-subtitle">
+          Explore the different areas I'm experimenting with.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="digital">Digital products</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="web">Web development</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="digital">
+          <div class="project-visual project-visual-one">
+            <span class="project-symbol">BOOK</span>
+            <span class="project-index">01</span>
+          </div>
+          <div class="project-info">
+            <p class="project-type">DIGITAL PRODUCTS</p>
+            <h3>Digital Books & Products</h3>
+            <p>
+              Exploring digital publishing and creating useful
+              digital resources.
+            </p>
+            <span class="project-status">In progress</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="design">
+          <div class="project-visual project-visual-two">
+            <span class="project-symbol">DESIGN</span>
+            <span class="project-index">02</span>
+          </div>
+          <div class="project-info">
+            <p class="project-type">CREATIVE WORK</p>
+            <h3>Graphic & Video Editing</h3>
+            <p>
+              Working with visual layouts, graphics and video storytelling.
+            </p>
+            <span class="project-status">In progress</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <div class="project-visual project-visual-three">
+            <span class="project-symbol">&lt;/&gt;</span>
+            <span class="project-index">03</span>
+          </div>
+          <div class="project-info">
+            <p class="project-type">WEB DEVELOPMENT</p>
+            <h3>Personal Website</h3>
+            <p>
+              Building this website to learn, document and present my work.
+            </p>
+            <span class="project-status">In progress</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container page-cta reveal">
+      <p class="eyebrow">MORE TO COME</p>
+      <h2>One project at a <span class="accent-text">time.</span></h2>
+      <p>
+        This portfolio will grow as I complete more projects
+        and learn new skills.
+      </p>
+      <a href="contact.html" class="btn btn-primary">
+        Get in touch ↗
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
+    <p>Made with care, curiosity and a little bit of code.</p>
+    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
+  </div>
+</footer>
+
+</body>
+</html>
