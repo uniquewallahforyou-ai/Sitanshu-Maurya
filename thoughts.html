@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reading notes, articles and ideas about science, space, psychology and philosophy by Sitanshu Maurya.">
+  <meta name="author" content="Sitanshu Maurya">
+  <meta name="theme-color" content="#08cbd0">
+  <title>Thoughts & Articles | Sitanshu Maurya</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
+      <span>Sitanshu <strong>Maurya.</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="thoughts.html" class="nav-link">Thoughts</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle"
+      aria-label="Switch colour theme" title="Toggle dark mode">
+      <span id="themeIcon">☾</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container page-hero-content reveal">
+      <span class="page-label">NOTES, IDEAS & REFLECTIONS</span>
+      <p class="eyebrow">READ · THINK · EXPLORE</p>
+      <h1>Thoughts & <span class="accent-text">articles.</span></h1>
+      <p>
+        A space for reading notes, interesting topics,
+        questions and ideas I want to explore.
+      </p>
+    </div>
+  </section>
+
+  <section class="section thoughts-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">EXPLORE TOPICS</p>
+        <h2>Notes from my <span class="accent-text">reading.</span></h2>
+        <p class="section-subtitle">
+          Search through the topics collected here.
+        </p>
+      </div>
+
+      <div class="article-search reveal">
+        <span>⌕</span>
+        <input type="search" id="articleSearch"
+          placeholder="Search topics..."
+          aria-label="Search articles">
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+        <article class="article-card reveal"
+          data-title="books reading learning literature">
+          <span class="article-category">READING</span>
+          <h3>Books and ideas</h3>
+          <p>Notes and reflections from books I read.</p>
+          <span class="article-coming">Articles coming soon</span>
+        </article>
+
+        <article class="article-card reveal"
+          data-title="science space technology universe">
+          <span class="article-category">SCIENCE</span>
+          <h3>Science & space</h3>
+          <p>Topics and discoveries that I want to understand better.</p>
+          <span class="article-coming">Articles coming soon</span>
+        </article>
+
+        <article class="article-card reveal"
+          data-title="psychology philosophy life thoughts">
+          <span class="article-category">IDEAS</span>
+          <h3>Psychology & philosophy</h3>
+          <p>Questions, perspectives and observations about life.</p>
+          <span class="article-coming">Articles coming soon</span>
+        </article>
+
+        <article class="article-card reveal"
+          data-title="technology websites coding programming">
+          <span class="article-category">TECHNOLOGY</span>
+          <h3>Technology & learning</h3>
+          <p>Things I'm learning about digital tools and technology.</p>
+          <span class="article-coming">Articles coming soon</span>
+        </article>
+
+        <article class="article-card reveal"
+          data-title="photography nature travel moments">
+          <span class="article-category">PHOTOGRAPHY</span>
+          <h3>Places & moments</h3>
+          <p>Photographs and small stories from places I explore.</p>
+          <span class="article-coming">Articles coming soon</span>
+        </article>
+      </div>
+
+      <p class="search-empty" id="searchEmpty" hidden>
+        No matching topics found.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container page-cta reveal">
+      <p class="eyebrow">A WORK IN PROGRESS</p>
+      <h2>More ideas will find their <span class="accent-text">place.</span></h2>
+      <p>
+        This section will grow as I write and publish
+        more articles and reading notes.
+      </p>
+      <a href="about.html" class="btn btn-primary">
+        More about me ↗
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
+    <p>Made with care, curiosity and a little bit of code.</p>
+    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
+  </div>
+</footer>
+
+</body>
+</html>
