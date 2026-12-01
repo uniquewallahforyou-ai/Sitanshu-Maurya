@@ -1,6 +1,7 @@
 (() => {
-  const SUPABASE_URL = "YOUR_PROJECT_URL";
-  const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+  const SUPABASE_URL = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJieXV0empzaGN6bGJyb3NoZnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMzY0MzMsImV4cCI6MjExMTcxMjQzM30.ehZ0IEcblt5iXc9_4EBF2d1I38eDdW_p8G08rzX5M3c";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a;;
 
   if (!window.supabase) return;
 
