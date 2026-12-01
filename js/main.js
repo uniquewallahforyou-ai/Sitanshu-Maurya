@@ -103,32 +103,90 @@ if (filterButtons.length && projectCards.length) {
   });
 }
 
-// Article search
+// --------------------------------
+// THOUGHTS PAGE INTERACTIONS
+// --------------------------------
+
+// Daily changing thought
+const dailyThought = document.getElementById("dailyThought");
+
+if (dailyThought) {
+  const thoughts = [
+    "Every question is an invitation to see the world a little differently.",
+    "Learning begins when we become comfortable with not knowing.",
+    "Sometimes the smallest observations lead to the biggest questions.",
+    "A different perspective can change the meaning of an entire experience.",
+    "The world is full of details we notice only when we slow down.",
+    "Understanding something deeply often begins with questioning it.",
+    "There is always more to discover beyond what we already know."
+  ];
+
+  const dayNumber = Math.floor(Date.now() / 86400000);
+  const thoughtIndex = dayNumber % thoughts.length;
+
+  dailyThought.textContent = thoughts[thoughtIndex];
+}
+
+// Topic search and category filters
 const articleSearch = document.getElementById("articleSearch");
-const articleCards = document.querySelectorAll(".article-card");
+const topicCards = document.querySelectorAll(".thought-topic-card");
+const categoryButtons = document.querySelectorAll(".thought-filter");
 const searchEmpty = document.getElementById("searchEmpty");
 
-if (articleSearch && articleCards.length) {
-  articleSearch.addEventListener("input", () => {
-    const query = articleSearch.value.toLowerCase().trim();
-    let visibleCount = 0;
+let selectedCategory = "all";
 
-    articleCards.forEach((card) => {
-      const searchableText = (
-        (card.dataset.title || "") + " " + card.textContent
-      ).toLowerCase();
+function filterThoughtTopics() {
+  if (!topicCards.length) return;
 
-      const matches = searchableText.includes(query);
-      card.classList.toggle("hidden", !matches);
+  const query = articleSearch
+    ? articleSearch.value.toLowerCase().trim()
+    : "";
 
-      if (matches) visibleCount++;
+  let visibleCount = 0;
+
+  topicCards.forEach((card) => {
+    const category = card.dataset.category || "";
+    const searchableText = (
+      (card.dataset.title || "") + " " + card.textContent
+    ).toLowerCase();
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    const matchesSearch = searchableText.includes(query);
+    const isVisible = matchesCategory && matchesSearch;
+
+    card.classList.toggle("hidden", !isVisible);
+
+    if (isVisible) visibleCount++;
+  });
+
+  if (searchEmpty) {
+    searchEmpty.hidden = visibleCount !== 0;
+  }
+}
+
+if (articleSearch) {
+  articleSearch.addEventListener("input", filterThoughtTopics);
+}
+
+categoryButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category || "all";
+
+    categoryButtons.forEach((item) => {
+      const isActive = item === button;
+
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
     });
 
-    if (searchEmpty) {
-      searchEmpty.hidden = visibleCount !== 0;
-    }
+    filterThoughtTopics();
   });
-}
+});
+
+filterThoughtTopics();
 
 // Reveal animations
 const revealElements = document.querySelectorAll(".reveal");
