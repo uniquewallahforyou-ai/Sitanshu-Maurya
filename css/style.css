@@ -1268,3 +1268,702 @@ summary:focus-visible {
     padding: 35px 22px;
   }
 }
+
+
+/* ==========================================
+   CREATIVE PROJECT PORTFOLIO
+   Sitanshu Maurya
+========================================== */
+
+.portfolio-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(8,203,208,.14), transparent 32%),
+    radial-gradient(circle at 10% 90%, rgba(8,203,208,.08), transparent 30%),
+    var(--bg);
+}
+
+.portfolio-hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(8,203,208,.18);
+  border-radius: 50%;
+  right: -110px;
+  bottom: -180px;
+  pointer-events: none;
+}
+
+.portfolio-hero .page-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-intro {
+  max-width: 650px;
+  line-height: 1.85;
+}
+
+.portfolio-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.portfolio-meta span {
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+}
+
+.portfolio-statement {
+  padding: 65px 0;
+  text-align: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolio-statement h2 {
+  max-width: 750px;
+  margin: 15px auto;
+}
+
+.portfolio-statement > .container > p:last-child {
+  max-width: 620px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 35px 0;
+}
+
+.portfolio-filter {
+  padding: 11px 19px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.portfolio-filter:hover,
+.portfolio-filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06383b;
+  transform: translateY(-2px);
+}
+
+.creative-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.creative-project {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.creative-project:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(0, 110, 130, .11);
+}
+
+.creative-project.hidden {
+  display: none;
+}
+
+.creative-art {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  isolation: isolate;
+}
+
+.art-overline {
+  position: absolute;
+  top: 20px;
+  left: 23px;
+  z-index: 2;
+  font-size: .66rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.art-decoration {
+  position: absolute;
+  right: -12px;
+  bottom: -24px;
+  font-family: "Manrope", sans-serif;
+  font-size: 5.5rem;
+  font-weight: 800;
+  opacity: .09;
+  pointer-events: none;
+}
+
+.blog-art {
+  color: #16445c;
+  background:
+    radial-gradient(circle at 80% 15%, #fff 0 5%, transparent 5.5%),
+    linear-gradient(140deg, #c4f4ef, #d7eaff 65%, #a8dbe8);
+}
+
+.blog-art-content,
+.youtube-art-content,
+.store-art-content,
+.book-art-content {
+  position: relative;
+  z-index: 1;
+}
+
+.art-mini {
+  font-size: .68rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.blog-art-content h3 {
+  margin: 12px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.blog-art-content h3 span {
+  color: #009caa;
+}
+
+.blog-art-content p {
+  font-size: .9rem;
+}
+
+.youtube-art {
+  color: white;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,.17), transparent 30%),
+    linear-gradient(135deg, #172c4a, #075e83, #101a37);
+}
+
+.youtube-art::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+}
+
+.youtube-art-content {
+  text-align: center;
+}
+
+.youtube-play {
+  display: inline-grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  margin-bottom: 14px;
+  border-radius: 15px;
+  background: #fff;
+  color: #e34c54;
+}
+
+.youtube-art-content h3 {
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.youtube-art-content p {
+  color: #d4e7f6;
+  font-size: .85rem;
+}
+
+.store-art {
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,.2), transparent 32%),
+    linear-gradient(130deg, #126f78, #073c58);
+}
+
+.store-art-content h3 {
+  font-size: 2.8rem;
+  line-height: 1.04;
+  margin: 13px 0;
+  letter-spacing: -1px;
+}
+
+.store-art-content p {
+  color: #d5eeee;
+  font-size: .85rem;
+}
+
+.book-art {
+  color: #f4e8d5;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(207,178,124,.2), transparent 32%),
+    linear-gradient(140deg, #263b48, #101d2c);
+}
+
+.book-art-content {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+}
+
+.book-art-content h3 {
+  margin: 20px 0 14px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+.book-line {
+  width: 55px;
+  height: 2px;
+  background: #c4a46a;
+  margin-bottom: 12px;
+}
+
+.book-art-content p {
+  font-size: .8rem;
+  color: #d6c5a9;
+}
+
+.book-author {
+  display: block;
+  margin-top: 25px;
+  font-size: .65rem;
+  letter-spacing: 2px;
+}
+
+.creative-info {
+  padding: 25px;
+}
+
+.creative-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.creative-tags span {
+  font-size: .68rem;
+  padding: 6px 10px;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 20px;
+}
+
+.creative-info h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.creative-info > p {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.project-details {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-details summary {
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: .86rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary span {
+  color: var(--accent-dark, var(--accent));
+  transition: transform .25s ease;
+}
+
+.project-details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.details-content {
+  padding: 0 0 17px;
+  animation: projectOpen .3s ease;
+}
+
+@keyframes projectOpen {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.details-content p {
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.project-external-link,
+.project-visit {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent-dark, var(--accent));
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-external-link:hover,
+.project-visit:hover {
+  text-decoration: underline;
+}
+
+.store-links,
+.store-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.store-links a,
+.store-platforms a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 12px;
+  transition: .2s ease;
+}
+
+.store-links a:hover,
+.store-platforms a:hover {
+  border-color: var(--accent);
+  background: rgba(8,203,208,.1);
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: .72rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+
+/* QUANTUM ODYSSEY */
+
+.quantum-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  color: #edf8ff;
+  background:
+    radial-gradient(ellipse at 80% 50%, #153e69, transparent 43%),
+    radial-gradient(ellipse at 15% 10%, #142d50, transparent 45%),
+    #071321;
+}
+
+.quantum-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+  z-index: 1;
+}
+
+.quantum-label {
+  display: inline-block;
+  color: #80dce9;
+  font-size: .7rem;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.quantum-copy .eyebrow {
+  color: #83d9ec;
+}
+
+.quantum-copy h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  line-height: .94;
+  letter-spacing: -4px;
+  margin: 15px 0;
+}
+
+.quantum-copy h2 span {
+  color: #6bd6e9;
+}
+
+.quantum-tagline {
+  color: #9ccce0;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+.quantum-description {
+  max-width: 540px;
+  margin: 24px 0;
+  color: #c1d0df;
+  line-height: 1.9;
+  font-size: .95rem;
+}
+
+.quantum-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.quantum-features span {
+  padding: 8px 12px;
+  border: 1px solid rgba(125,210,235,.25);
+  border-radius: 30px;
+  color: #bce9f5;
+  font-size: .72rem;
+}
+
+.quantum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.quantum-button {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 30px;
+  background: #6bd6e9;
+  color: #082236;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .85rem;
+  transition: .25s ease;
+}
+
+.quantum-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(107,214,233,.25);
+}
+
+.quantum-status {
+  color: #9bb7ca;
+  font-size: .75rem;
+}
+
+.quantum-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+}
+
+.quantum-orbit {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(105,220,245,.3);
+  border-radius: 50%;
+  animation: quantumSpin 24s linear infinite;
+}
+
+.orbit-two {
+  width: 220px;
+  height: 340px;
+  transform: rotate(55deg);
+}
+
+.orbit-three {
+  width: 220px;
+  height: 340px;
+  transform: rotate(-55deg);
+  animation-direction: reverse;
+}
+
+.quantum-core {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  color: white;
+  font-size: 4rem;
+  font-family: "Manrope", sans-serif;
+  background: radial-gradient(circle, #64d9ef, #155c91 55%, #081c35);
+  box-shadow: 0 0 40px rgba(74,195,245,.35),
+              0 0 100px rgba(74,195,245,.15);
+  animation: quantumPulse 4s ease-in-out infinite;
+}
+
+.quantum-caption {
+  position: absolute;
+  bottom: 0;
+  font-size: .58rem;
+  letter-spacing: 3px;
+  color: #9bb7ca;
+  text-align: center;
+}
+
+@keyframes quantumSpin {
+  to { rotate: 360deg; }
+}
+
+@keyframes quantumPulse {
+  50% { transform: scale(1.08); }
+}
+
+.portfolio-ending {
+  max-width: 720px;
+  text-align: center;
+}
+
+.portfolio-ending > p:not(.eyebrow) {
+  max-width: 600px;
+  margin: 20px auto;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.portfolio-ending .btn {
+  margin-top: 15px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+  .creative-project-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .creative-art {
+    min-height: 250px;
+  }
+
+  .quantum-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .quantum-visual {
+    min-height: 330px;
+  }
+
+  .quantum-section {
+    padding: 75px 0;
+  }
+
+  .portfolio-meta {
+    gap: 8px;
+  }
+
+  .portfolio-filters {
+    justify-content: flex-start;
+  }
+
+  .portfolio-statement {
+    padding: 50px 0;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .creative-art {
+    min-height: 225px;
+    padding: 22px;
+  }
+
+  .creative-info {
+    padding: 20px;
+  }
+
+  .blog-art-content h3 {
+    font-size: 3rem;
+  }
+
+  .store-art-content h3 {
+    font-size: 2.4rem;
+  }
+
+  .quantum-copy h2 {
+    font-size: 3.2rem;
+    letter-spacing: -2px;
+  }
+
+  .quantum-orbit {
+    width: 230px;
+    height: 230px;
+  }
+
+  .orbit-two,
+  .orbit-three {
+    width: 180px;
+    height: 280px;
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .quantum-core,
+  .quantum-orbit {
+    animation: none !important;
+  }
+
+  .creative-project,
+  .quantum-button {
+    transition: none;
+  }
+   }
+   
