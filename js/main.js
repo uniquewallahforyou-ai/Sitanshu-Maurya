@@ -157,3 +157,69 @@ const currentYear = document.getElementById("currentYear");
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
+
+// --------------------------------
+// CREATIVE PORTFOLIO FILTERS
+// --------------------------------
+
+const portfolioFilters = document.querySelectorAll(".portfolio-filter");
+const creativeProjects = document.querySelectorAll(".creative-project");
+
+if (portfolioFilters.length && creativeProjects.length) {
+
+  portfolioFilters.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      const selectedCategory = button.dataset.filter;
+
+      portfolioFilters.forEach((filter) => {
+        filter.classList.remove("active");
+        filter.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      creativeProjects.forEach((project) => {
+
+        const category = project.dataset.category;
+
+        const matches =
+          selectedCategory === "all" ||
+          category === selectedCategory;
+
+        project.classList.toggle("hidden", !matches);
+
+      });
+
+    });
+
+  });
+
+}
+
+
+// --------------------------------
+// PROJECT DETAILS INTERACTION
+// --------------------------------
+
+document.querySelectorAll(".project-details").forEach((details) => {
+
+  details.addEventListener("toggle", () => {
+
+    if (details.open) {
+
+      document.querySelectorAll(".project-details").forEach((other) => {
+
+        if (other !== details) {
+          other.open = false;
+        }
+
+      });
+
+    }
+
+  });
+
+});
