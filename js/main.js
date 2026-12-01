@@ -223,3 +223,48 @@ document.querySelectorAll(".project-details").forEach((details) => {
   });
 
 });
+
+// =========================================
+// CONTACT FORM — EMAIL APP HANDOFF
+// =========================================
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    const name = document.getElementById("senderName").value.trim();
+    const senderEmail = document.getElementById("senderEmail").value.trim();
+    const subject = document.getElementById("messageSubject").value;
+    const message = document.getElementById("senderMessage").value.trim();
+    const status = document.getElementById("contactFormStatus");
+
+    const emailSubject = `Website enquiry: ${subject}`;
+
+    const emailBody = [
+      `Hello Sitanshu,`,
+      ``,
+      message,
+      ``,
+      `--------------------------`,
+      `Name: ${name}`,
+      `Reply email: ${senderEmail}`,
+      `Topic: ${subject}`,
+      ``,
+      `Sent through your portfolio website.`
+    ].join("\n");
+
+    const mailtoLink =
+      `mailto:sitanshumaurya463@gmail.com` +
+      `?subject=${encodeURIComponent(emailSubject)}` +
+      `&body=${encodeURIComponent(emailBody)}`;
+
+    status.textContent =
+      "Opening your email app. Review the message and press Send there.";
+
+    window.location.href = mailtoLink;
+  });
+}
