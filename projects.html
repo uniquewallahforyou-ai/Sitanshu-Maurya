@@ -4,25 +4,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the digital products, design experiments and web development projects of Sitanshu Maurya.">
+
+  <title>Projects & Creative Portfolio | Sitanshu Maurya</title>
+
+  <meta name="description" content="Explore the projects of Sitanshu Maurya, including blogging, YouTube content creation, digital publishing, creative products, book writing and the Quantum Odyssey game concept.">
+
+  <meta name="keywords" content="Sitanshu Maurya projects, creative portfolio, digital products, blogger, YouTube creator, book writer, Quantum Odyssey, game development, personal portfolio">
+
   <meta name="author" content="Sitanshu Maurya">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#08cbd0">
-  <title>Projects | Sitanshu Maurya</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects & Creative Work | Sitanshu Maurya">
+  <meta property="og:description" content="A collection of ideas, creative work, digital projects and independent experiments by Sitanshu Maurya.">
+  <meta property="og:image" content="assets/images/og-preview.svg">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/themes.css">
+
   <script src="js/main.js" defer></script>
 </head>
+
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <nav class="navbar container" aria-label="Main navigation">
+
     <a href="index.html" class="brand">
       <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
       <span>Sitanshu <strong>Maurya.</strong></span>
     </a>
+
     <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation menu" aria-expanded="false">
+      aria-label="Open navigation menu"
+      aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+
     <div class="nav-links" id="navLinks">
       <a href="index.html" class="nav-link">Home</a>
       <a href="about.html" class="nav-link">About</a>
@@ -30,113 +59,482 @@
       <a href="thoughts.html" class="nav-link">Thoughts</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
+
     <button class="theme-toggle" id="themeToggle"
-      aria-label="Switch colour theme" title="Toggle dark mode">
+      aria-label="Switch colour theme"
+      title="Toggle dark mode">
       <span id="themeIcon">☾</span>
     </button>
+
   </nav>
 </header>
 
-<main>
-  <section class="page-hero">
+<main id="main">
+
+  <!-- HERO -->
+
+  <section class="page-hero portfolio-hero">
     <div class="container page-hero-content reveal">
-      <span class="page-label">WORK IN PROGRESS & EXPERIMENTS</span>
-      <p class="eyebrow">IDEAS · DESIGN · DEVELOPMENT</p>
-      <h1>Things I'm <span class="accent-text">working on.</span></h1>
-      <p>
-        A growing collection of creative and technical work.
-        Some projects are still in progress as I continue learning.
+
+      <span class="page-label">MY WORK · MY IDEAS · MY JOURNEY</span>
+
+      <p class="eyebrow">A COLLECTION OF THINGS I'VE CREATED</p>
+
+      <h1>
+        More than ideas.
+        <span class="accent-text">Things I've built.</span>
+      </h1>
+
+      <p class="portfolio-intro">
+        From writing and content creation to digital products
+        and game concepts, this is where I bring together
+        the things I create, explore and build independently.
       </p>
+
+      <a href="#portfolio" class="btn btn-primary">
+        Explore my projects ↘
+      </a>
+
+      <div class="portfolio-meta">
+        <span>Independent projects</span>
+        <span>Creative experiments</span>
+        <span>Always evolving</span>
+      </div>
+
     </div>
   </section>
 
-  <section class="section projects-section">
+
+  <!-- INTRODUCTION -->
+
+  <section class="portfolio-statement">
+    <div class="container reveal">
+
+      <p class="eyebrow">A DIFFERENT SIDE OF ME</p>
+
+      <h2>
+        I enjoy turning
+        <span class="accent-text">ideas into something real.</span>
+      </h2>
+
+      <p>
+        Some projects begin with a simple idea, some with curiosity
+        and others with a desire to learn something new.
+        Each one represents a different part of what I enjoy doing.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECT FILTERS -->
+
+  <section class="section projects-section" id="portfolio">
+
     <div class="container">
+
       <div class="section-heading reveal">
-        <p class="eyebrow">MY PORTFOLIO</p>
-        <h2>Selected <span class="accent-text">projects.</span></h2>
+        <p class="eyebrow">EXPLORE MY WORK</p>
+
+        <h2>
+          A little bit of
+          <span class="accent-text">everything.</span>
+        </h2>
+
         <p class="section-subtitle">
-          Explore the different areas I'm experimenting with.
+          Different interests, different ideas,
+          one growing collection.
         </p>
       </div>
 
-      <div class="filter-bar reveal" aria-label="Filter projects">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="digital">Digital products</button>
-        <button class="filter-btn" data-filter="design">Design</button>
-        <button class="filter-btn" data-filter="web">Web development</button>
+
+      <div class="portfolio-filters reveal"
+        aria-label="Filter portfolio projects">
+
+        <button class="portfolio-filter active"
+          data-filter="all" aria-pressed="true">All projects</button>
+
+        <button class="portfolio-filter"
+          data-filter="content" aria-pressed="false">Content creation</button>
+
+        <button class="portfolio-filter"
+          data-filter="business" aria-pressed="false">Digital business</button>
+
+        <button class="portfolio-filter"
+          data-filter="writing" aria-pressed="false">Writing</button>
+
+        <button class="portfolio-filter"
+          data-filter="gaming" aria-pressed="false">Game development</button>
+
       </div>
 
-      <div class="project-grid">
-        <article class="project-card reveal" data-category="digital">
-          <div class="project-visual project-visual-one">
-            <span class="project-symbol">BOOK</span>
-            <span class="project-index">01</span>
+
+      <div class="creative-project-grid">
+
+
+        <!-- BLOG -->
+
+        <article class="creative-project reveal"
+          data-category="content">
+
+          <div class="creative-art blog-art">
+            <span class="art-overline">01 / WORDS & IDEAS</span>
+
+            <div class="blog-art-content">
+              <span class="art-mini">A PERSONAL BLOG</span>
+              <h3>Look at<br>Guy Life<span>.</span></h3>
+              <p>Stories · Ideas · Perspectives</p>
+            </div>
+
+            <span class="art-decoration">BLOG</span>
           </div>
-          <div class="project-info">
-            <p class="project-type">DIGITAL PRODUCTS</p>
-            <h3>Digital Books & Products</h3>
+
+          <div class="creative-info">
+
+            <div class="creative-tags">
+              <span>Blogging</span>
+              <span>Writing</span>
+            </div>
+
+            <h3>Look at Guy Life</h3>
+
             <p>
-              Exploring digital publishing and creating useful
-              digital resources.
+              A personal blog featuring a mixture of topics,
+              ideas and different things worth exploring.
             </p>
-            <span class="project-status">In progress</span>
+
+            <details class="project-details">
+              <summary>Discover this project <span>↗</span></summary>
+              <div class="details-content">
+                <p>
+                  My own blogging space where I can share
+                  different topics and publish written content.
+                  It reflects my interest in writing and expressing ideas.
+                </p>
+                <a href="https://lookatguylife.blogspot.com/?m=1"
+                   target="_blank" rel="noopener noreferrer"
+                   class="project-external-link">
+                  Visit Look at Guy Life ↗
+                </a>
+              </div>
+            </details>
+
+            <a href="https://lookatguylife.blogspot.com/?m=1"
+               target="_blank" rel="noopener noreferrer"
+               class="project-visit">
+              Visit blog ↗
+            </a>
+
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="design">
-          <div class="project-visual project-visual-two">
-            <span class="project-symbol">DESIGN</span>
-            <span class="project-index">02</span>
+
+        <!-- YOUTUBE -->
+
+        <article class="creative-project reveal"
+          data-category="content">
+
+          <div class="creative-art youtube-art">
+            <span class="art-overline">02 / VIDEO & STORYTELLING</span>
+
+            <div class="youtube-art-content">
+              <span class="youtube-play">▶</span>
+              <h3>SITANSHU<br>MAURYA.</h3>
+              <p>Ideas worth exploring.</p>
+            </div>
+
+            <span class="art-decoration">YOUTUBE</span>
           </div>
-          <div class="project-info">
-            <p class="project-type">CREATIVE WORK</p>
-            <h3>Graphic & Video Editing</h3>
+
+          <div class="creative-info">
+
+            <div class="creative-tags">
+              <span>Video creation</span>
+              <span>Media</span>
+            </div>
+
+            <h3>YouTube Channel</h3>
+
             <p>
-              Working with visual layouts, graphics and video storytelling.
+              My personal YouTube space for exploring and creating
+              content across subjects that interest me.
             </p>
-            <span class="project-status">In progress</span>
+
+            <details class="project-details">
+              <summary>Discover this project <span>↗</span></summary>
+              <div class="details-content">
+                <p>
+                  My content interests include educational videos,
+                  documentaries, science, technology, personal
+                  development and entertainment.
+                </p>
+                <p>
+                  I enjoy having the freedom to explore different
+                  subjects rather than limiting myself to one category.
+                </p>
+                <a href="https://www.youtube.com/@sitanshu-maurya"
+                   target="_blank" rel="noopener noreferrer"
+                   class="project-external-link">
+                  Explore my channel ↗
+                </a>
+              </div>
+            </details>
+
+            <a href="https://www.youtube.com/@sitanshu-maurya"
+               target="_blank" rel="noopener noreferrer"
+               class="project-visit">
+              Visit YouTube ↗
+            </a>
+
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="web">
-          <div class="project-visual project-visual-three">
-            <span class="project-symbol">&lt;/&gt;</span>
-            <span class="project-index">03</span>
+
+        <!-- DIGITAL PRODUCTS -->
+
+        <article class="creative-project reveal"
+          data-category="business">
+
+          <div class="creative-art store-art">
+            <span class="art-overline">03 / DIGITAL ENTREPRENEURSHIP</span>
+
+            <div class="store-art-content">
+              <span class="art-mini">MY DIGITAL SPACE</span>
+              <h3>CREATE.<br>DESIGN.<br>SHARE.</h3>
+              <p>Digital products & creative ideas</p>
+            </div>
+
+            <span class="art-decoration">DIGITAL</span>
           </div>
-          <div class="project-info">
-            <p class="project-type">WEB DEVELOPMENT</p>
-            <h3>Personal Website</h3>
+
+          <div class="creative-info">
+
+            <div class="creative-tags">
+              <span>Entrepreneurship</span>
+              <span>Digital products</span>
+            </div>
+
+            <h3>My Digital Stores</h3>
+
             <p>
-              Building this website to learn, document and present my work.
+              Building and publishing digital products,
+              from eBooks and printable activities to
+              templates and creative resources.
             </p>
-            <span class="project-status">In progress</span>
+
+            <details class="project-details">
+              <summary>Explore my stores <span>↗</span></summary>
+
+              <div class="details-content">
+                <p>
+                  I independently create products and manage
+                  their digital storefronts.
+                </p>
+
+                <div class="store-links">
+                  <a href="https://ownstreet.in/sitanshu"
+                     target="_blank" rel="noopener noreferrer">
+                    Ownstreet ↗
+                  </a>
+
+                  <a href="https://payhip.com/Sitanshu"
+                     target="_blank" rel="noopener noreferrer">
+                    Payhip ↗
+                  </a>
+
+                  <a href="https://mintlink.in/c/sitanshu"
+                     target="_blank" rel="noopener noreferrer">
+                    Mintlink ↗
+                  </a>
+                </div>
+              </div>
+            </details>
+
+            <div class="store-platforms">
+              <a href="https://ownstreet.in/sitanshu"
+                 target="_blank" rel="noopener noreferrer">Ownstreet</a>
+
+              <a href="https://payhip.com/Sitanshu"
+                 target="_blank" rel="noopener noreferrer">Payhip</a>
+
+              <a href="https://mintlink.in/c/sitanshu"
+                 target="_blank" rel="noopener noreferrer">Mintlink</a>
+            </div>
+
           </div>
         </article>
+
+
+        <!-- BOOK -->
+
+        <article class="creative-project reveal"
+          data-category="writing">
+
+          <div class="creative-art book-art">
+            <span class="art-overline">04 / BOOK WRITING</span>
+
+            <div class="book-art-content">
+              <span class="art-mini">AN ORIGINAL MANUSCRIPT</span>
+              <h3>THE TWO<br>SIDES OF<br>MY MIND</h3>
+              <div class="book-line"></div>
+              <p>Understanding Bipolar Mood Disorder</p>
+              <span class="book-author">SITANSHU MAURYA</span>
+            </div>
+          </div>
+
+          <div class="creative-info">
+
+            <div class="creative-tags">
+              <span>Author</span>
+              <span>Educational writing</span>
+            </div>
+
+            <h3>The Two Sides of My Mind</h3>
+
+            <p>
+              An educational book project exploring bipolar
+              mood disorder through accessible writing and information.
+            </p>
+
+            <details class="project-details">
+              <summary>Discover the book <span>↗</span></summary>
+
+              <div class="details-content">
+                <p>
+                  Written by Sitanshu Maurya, this manuscript
+                  explores the topic of bipolar mood disorder
+                  and aims to make information easier to understand.
+                </p>
+
+                <p>
+                  The manuscript is completed and is not yet published.
+                  Professional medical review is important before
+                  commercial publication.
+                </p>
+              </div>
+            </details>
+
+            <span class="project-status">Manuscript completed · Not published</span>
+
+          </div>
+        </article>
+
       </div>
+
     </div>
   </section>
 
+
+  <!-- QUANTUM ODYSSEY -->
+
+  <section class="quantum-section" id="quantum-odyssey">
+
+    <div class="quantum-stars" aria-hidden="true"></div>
+
+    <div class="container quantum-layout reveal">
+
+      <div class="quantum-copy">
+
+        <span class="quantum-label">
+          05 / GAME DEVELOPMENT CONCEPT
+        </span>
+
+        <p class="eyebrow">A WORLD BEYOND OUR REALITY</p>
+
+        <h2>
+          QUANTUM<br>
+          <span>ODYSSEY.</span>
+        </h2>
+
+        <p class="quantum-tagline">
+          The Sitanshu Effect
+        </p>
+
+        <p class="quantum-description">
+          A science-fiction narrative adventure concept
+          exploring parallel dimensions, alternate realities,
+          scientific puzzles, philosophy and the consequences
+          of the choices we make.
+        </p>
+
+        <div class="quantum-features">
+          <span>Parallel dimensions</span>
+          <span>Branching narratives</span>
+          <span>Scientific puzzles</span>
+          <span>Multiple endings</span>
+          <span>Ripple Effect System</span>
+        </div>
+
+        <div class="quantum-actions">
+          <a href="contact.html" class="quantum-button">
+            Discuss the project ↗
+          </a>
+          <span class="quantum-status">
+            Concept & design stage
+          </span>
+        </div>
+
+      </div>
+
+      <div class="quantum-visual" aria-label="Abstract quantum portal illustration">
+
+        <div class="quantum-orbit orbit-one"></div>
+        <div class="quantum-orbit orbit-two"></div>
+        <div class="quantum-orbit orbit-three"></div>
+
+        <div class="quantum-core">
+          <span>Q</span>
+        </div>
+
+        <span class="quantum-caption">REALITY IS NOT THE ONLY POSSIBILITY</span>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CLOSING -->
+
   <section class="section">
-    <div class="container page-cta reveal">
-      <p class="eyebrow">MORE TO COME</p>
-      <h2>One project at a <span class="accent-text">time.</span></h2>
+    <div class="container portfolio-ending reveal">
+
+      <p class="eyebrow">THE JOURNEY CONTINUES</p>
+
+      <h2>
+        There is always
+        <span class="accent-text">something new to create.</span>
+      </h2>
+
       <p>
-        This portfolio will grow as I complete more projects
-        and learn new skills.
+        These are some of the things I've worked on so far.
+        More ideas, experiments and projects will find
+        their place here as the journey continues.
       </p>
+
       <a href="contact.html" class="btn btn-primary">
         Get in touch ↗
       </a>
+
     </div>
   </section>
+
 </main>
+
 
 <footer class="site-footer">
   <div class="container footer-content">
-    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
-    <p>Made with care, curiosity and a little bit of code.</p>
-    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
+
+    <a href="index.html" class="footer-brand">
+      Sitanshu Maurya.
+    </a>
+
+    <p>Ideas, creativity and a journey of making things.</p>
+
+    <span>
+      © <span id="currentYear"></span> Sitanshu Maurya
+    </span>
+
   </div>
 </footer>
 
