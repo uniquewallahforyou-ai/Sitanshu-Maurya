@@ -1,4 +1,4 @@
-
+document.documentElement.classList.add("js");
 // --------------------------------
 // SITANSHU MAURYA — WEBSITE
 // Shared interactions for all pages
