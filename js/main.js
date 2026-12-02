@@ -1,10 +1,16 @@
+
 document.documentElement.classList.add("js");
+
 // --------------------------------
 // SITANSHU MAURYA — WEBSITE
 // Shared interactions for all pages
 // --------------------------------
 
-// Mobile navigation
+
+// --------------------------------
+// MOBILE NAVIGATION
+// --------------------------------
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -23,12 +29,18 @@ if (menuToggle && navLinks) {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
     });
   });
 }
 
-// Highlight the current page in the navigation
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+// --------------------------------
+// CURRENT PAGE NAVIGATION
+// --------------------------------
+
+const currentPage =
+  window.location.pathname.split("/").pop() || "index.html";
 
 document.querySelectorAll(".nav-link").forEach((link) => {
   const linkPage = link.getAttribute("href");
@@ -42,7 +54,11 @@ document.querySelectorAll(".nav-link").forEach((link) => {
   }
 });
 
-// Dark / light theme
+
+// --------------------------------
+// DARK / LIGHT THEME
+// --------------------------------
+
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
@@ -56,7 +72,7 @@ function applyTheme(theme) {
   try {
     localStorage.setItem("portfolio-theme", theme);
   } catch (error) {
-    // Theme still works for the current page if storage is unavailable.
+    // Theme still works if storage is unavailable.
   }
 }
 
@@ -80,7 +96,11 @@ if (themeToggle) {
   });
 }
 
-// Project category filters
+
+// --------------------------------
+// PROJECT CATEGORY FILTERS
+// --------------------------------
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -103,11 +123,13 @@ if (filterButtons.length && projectCards.length) {
   });
 }
 
+
 // --------------------------------
 // THOUGHTS PAGE INTERACTIONS
 // --------------------------------
 
 // Daily changing thought
+
 const dailyThought = document.getElementById("dailyThought");
 
 if (dailyThought) {
@@ -127,7 +149,9 @@ if (dailyThought) {
   dailyThought.textContent = thoughts[thoughtIndex];
 }
 
+
 // Topic search and category filters
+
 const articleSearch = document.getElementById("articleSearch");
 const topicCards = document.querySelectorAll(".thought-topic-card");
 const categoryButtons = document.querySelectorAll(".thought-filter");
@@ -146,6 +170,7 @@ function filterThoughtTopics() {
 
   topicCards.forEach((card) => {
     const category = card.dataset.category || "";
+
     const searchableText = (
       (card.dataset.title || "") + " " + card.textContent
     ).toLowerCase();
@@ -188,7 +213,11 @@ categoryButtons.forEach((button) => {
 
 filterThoughtTopics();
 
-// Reveal animations
+
+// --------------------------------
+// REVEAL ANIMATIONS
+// --------------------------------
+
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
@@ -204,17 +233,26 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.12 }
   );
 
-  revealElements.forEach((element) => revealObserver.observe(element));
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
 } else {
-  revealElements.forEach((element) => element.classList.add("visible"));
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
+  });
 }
 
-// Current year
+
+// --------------------------------
+// CURRENT YEAR
+// --------------------------------
+
 const currentYear = document.getElementById("currentYear");
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
+
 
 // --------------------------------
 // CREATIVE PORTFOLIO FILTERS
@@ -224,11 +262,8 @@ const portfolioFilters = document.querySelectorAll(".portfolio-filter");
 const creativeProjects = document.querySelectorAll(".creative-project");
 
 if (portfolioFilters.length && creativeProjects.length) {
-
   portfolioFilters.forEach((button) => {
-
     button.addEventListener("click", () => {
-
       const selectedCategory = button.dataset.filter;
 
       portfolioFilters.forEach((filter) => {
@@ -240,7 +275,6 @@ if (portfolioFilters.length && creativeProjects.length) {
       button.setAttribute("aria-pressed", "true");
 
       creativeProjects.forEach((project) => {
-
         const category = project.dataset.category;
 
         const matches =
@@ -248,13 +282,9 @@ if (portfolioFilters.length && creativeProjects.length) {
           category === selectedCategory;
 
         project.classList.toggle("hidden", !matches);
-
       });
-
     });
-
   });
-
 }
 
 
@@ -263,28 +293,21 @@ if (portfolioFilters.length && creativeProjects.length) {
 // --------------------------------
 
 document.querySelectorAll(".project-details").forEach((details) => {
-
   details.addEventListener("toggle", () => {
-
     if (details.open) {
-
       document.querySelectorAll(".project-details").forEach((other) => {
-
         if (other !== details) {
           other.open = false;
         }
-
       });
-
     }
-
   });
-
 });
 
-// =========================================
+
+// --------------------------------
 // CONTACT FORM — EMAIL APP HANDOFF
-// =========================================
+// --------------------------------
 
 const contactForm = document.getElementById("contactForm");
 
@@ -303,92 +326,40 @@ if (contactForm) {
     const emailSubject = `Website enquiry: ${subject}`;
 
     const emailBody = [
-      `Hello Sitanshu,`,
-      ``,
+      "Hello Sitanshu,",
+      "",
       message,
-      ``,
-      `--------------------------`,
+      "",
+      "--------------------------",
       `Name: ${name}`,
       `Reply email: ${senderEmail}`,
       `Topic: ${subject}`,
-      ``,
-      `Sent through your portfolio website.`
+      "",
+      "Sent through your portfolio website."
     ].join("\n");
 
     const mailtoLink =
-      `mailto:sitanshumaurya463@gmail.com` +
+      "mailto:sitanshumaurya463@gmail.com" +
       `?subject=${encodeURIComponent(emailSubject)}` +
       `&body=${encodeURIComponent(emailBody)}`;
 
-    status.textContent =
-      "Opening your email app. Review the message and press Send there.";
+    if (status) {
+      status.textContent =
+        "Opening your email app. Review the message and press Send there.";
+    }
 
     window.location.href = mailtoLink;
   });
 }
+
+
 // =====================================
-// UNIQUE VISITORS COUNTER
-// =====================================
-
-(async function () {
-
-  const VISITOR_SUPABASE_URL =
-    "https://bbyutzjshczlbroshfrp.supabase.co";
-
-  const VISITOR_SUPABASE_KEY =
-    "sb_publishable_YBSYVmowX68upKApnPJA8g_e4ytH5a";
-
-  const countElement = document.getElementById(
-    "uniqueVisitorCount"
-  );
-
-  if (!countElement) return;
-
-  try {
-
-    // Get or create a unique browser ID
-    let visitorId = localStorage.getItem(
-      "sitanshu_visitor_id"
-    );
-
-    if (!visitorId) {
-      visitorId = crypto.randomUUID();
-
-      localStorage.setItem(
-        "sitanshu_visitor_id",
-        visitorId
-      );
-    }
-
-    // Register visitor
-    await fetch(
-      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": VISITOR_SUPABASE_KEY,
-          "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
-        },
-        body: JSON.stringify({
-          p_visitor_id: visitorId
-        })
-      }
-    ).then(response => {
-      if (!response.ok) {
-        throw new Error("Visitor registration failed");
-      }
-    });
-
-  
-// =====================================
-// UNIQUE VISITORS COUNTER
+// UNIQUE VISITORS COUNTER — SUPABASE
 // =====================================
 
 (async function () {
-
   const VISITOR_SUPABASE_URL =
-    "https://bbyutzjshczlbroshfrp.supabase.co";
+    "https://bbyutzjshczlbroshfrb.supabase.co";
 
   const VISITOR_SUPABASE_KEY =
     "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
@@ -399,18 +370,13 @@ if (contactForm) {
   if (!countElement) return;
 
   try {
-
-    let visitorId = localStorage.getItem(
-      "sitanshu_visitor_id"
-    );
+    // Get or create a unique browser ID
+    let visitorId = localStorage.getItem("sitanshu_visitor_id");
 
     if (!visitorId) {
       visitorId = crypto.randomUUID();
 
-      localStorage.setItem(
-        "sitanshu_visitor_id",
-        visitorId
-      );
+      localStorage.setItem("sitanshu_visitor_id", visitorId);
     }
 
     const headers = {
@@ -419,7 +385,7 @@ if (contactForm) {
       "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
     };
 
-    // Register visitor
+    // Register this visitor
     const registerResponse = await fetch(
       `${VISITOR_SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
       {
@@ -437,7 +403,7 @@ if (contactForm) {
       );
     }
 
-    // Get visitor count
+    // Retrieve total unique visitors
     const countResponse = await fetch(
       `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
       {
@@ -459,11 +425,7 @@ if (contactForm) {
       Number(totalVisitors).toLocaleString("en-IN");
 
   } catch (error) {
-
     console.error("Visitor Counter Error:", error);
-
     countElement.textContent = "--";
-
   }
-
 })();
