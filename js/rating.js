@@ -1,13 +1,9 @@
+
 (() => {
-  const SUPABASE_URL = "https://bbyutzjshczlbroshfrp.supabase.co";";
-const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
+  const SUPABASE_URL = "https://bbyutzjshczlbroshfrp.supabase.co";
 
-  if (!window.supabase) return;
-
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+  // Keep your existing Supabase publishable key here.
+  const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
   const widget = document.querySelector(".rating-widget");
   if (!widget) return;
@@ -23,9 +19,14 @@ const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
     experience: 0
   };
 
+  // Create the stars first, independently of Supabase.
   widget.querySelectorAll(".rating-criterion").forEach(row => {
     const category = row.dataset.criterion;
     const container = row.querySelector(".rating-stars");
+
+    if (!container) return;
+
+    container.innerHTML = "";
 
     for (let n = 1; n <= 5; n++) {
       const star = document.createElement("button");
@@ -39,32 +40,41 @@ const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
       star.addEventListener("click", () => {
         ratings[category] = n;
 
-        container.querySelectorAll("button").forEach((item, index) => {
-          const active = index < n;
-          item.classList.toggle("selected", active);
-          item.setAttribute("aria-pressed", String(active));
+        container.querySelectorAll(".rating-star").forEach((item, index) => {
+          const selected = index < n;
+          item.classList.toggle("selected", selected);
+          item.setAttribute("aria-pressed", String(selected));
         });
 
-        submit.disabled = !Object.values(ratings).every(
-          value => value >= 1
-        );
+        submit.disabled = !Object.values(ratings).every(value => value >= 1);
+        message.textContent = "";
       });
 
       container.appendChild(star);
     }
   });
 
+  // Now check the Supabase connection.
+  if (!window.supabase) {
+    message.textContent = "Rating stars are ready, but the Supabase library did not load. Please check your internet connection.";
+    return;
+  }
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
   async function loadSummary() {
-    const { data, error } = await db.rpc(
-      "get_website_rating"
-    );
+    const { data, error } = await db.rpc("get_website_rating");
 
     if (error) {
-      console.error(error);
+      console.error("Rating summary error:", error);
+      message.textContent = "Unable to load the rating summary.";
       return;
     }
 
-    const result = data?.[0];
+    const result = Array.isArray(data) ? data[0] : data;
     if (!result) return;
 
     const total = Number(result.total_ratings);
@@ -72,9 +82,7 @@ const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
 
     count.textContent = total.toLocaleString();
     average.textContent =
-      total > 0 && Number.isFinite(score)
-        ? score.toFixed(1)
-        : "—";
+      total > 0 && Number.isFinite(score) ? score.toFixed(1) : "—";
   }
 
   submit.addEventListener("click", async () => {
@@ -92,7 +100,7 @@ const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
       });
 
     if (error) {
-      console.error(error);
+      console.error("Rating submission error:", error);
       message.textContent = "Submission failed. Please try again.";
       submit.disabled = false;
       return;
