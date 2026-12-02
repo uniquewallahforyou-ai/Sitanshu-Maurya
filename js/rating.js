@@ -1,4 +1,3 @@
-
 (() => {
   const SUPABASE_URL =
     "https://bbyutzjshczlbroshfrp.supabase.co";
@@ -6,14 +5,21 @@
   const SUPABASE_KEY =
     "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
 
-  const STORAGE_KEY = "sitanshu_website_voter_id";
-  const VOTED_KEY = "sitanshu_website_rating_submitted";
-
   const widget = document.querySelector(".rating-widget");
   if (!widget) return;
 
-  const message = widget.querySelector(".rating-message");
+  if (!window.supabase) {
+    console.error("Supabase library not loaded.");
+    return;
+  }
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
   const submit = widget.querySelector(".rating-submit");
+  const message = widget.querySelector(".rating-message");
   const average = widget.querySelector(".rating-average");
   const count = widget.querySelector(".rating-count");
 
@@ -23,67 +29,12 @@
     experience: 0
   };
 
-  function createVisitorId() {
-    if (crypto.randomUUID) return crypto.randomUUID();
+  let submitted = false;
 
-    const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
-
-    return Array.from(bytes)
-      .map(byte => byte.toString(16).padStart(2, "0"))
-      .join("");
-  }
-
-  let voterId;
-
-  try {
-    voterId = localStorage.getItem(STORAGE_KEY);
-
-    if (!voterId) {
-      voterId = createVisitorId();
-      localStorage.setItem(STORAGE_KEY, voterId);
-    }
-  } catch (error) {
-    message.textContent =
-      "Please enable browser storage to use the rating system.";
-    submit.disabled = true;
-    return;
-  }
-
-  let alreadyVoted =
-    localStorage.getItem(VOTED_KEY) === "yes";
-
-  const db = window.supabase?.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  if (!db) {
-    message.textContent = "Rating service could not load.";
-    submit.disabled = true;
-    return;
-  }
-
-  function lockRating() {
-    alreadyVoted = true;
-    submit.disabled = true;
-
-    widget.querySelectorAll(".rating-star").forEach(star => {
-      star.disabled = true;
-    });
-
-    message.textContent =
-      "You have already submitted your rating. Thank you!";
-  }
-
-  // Create rating stars
+  // CREATE RATING STARS
   widget.querySelectorAll(".rating-criterion").forEach(row => {
     const category = row.dataset.criterion;
     const container = row.querySelector(".rating-stars");
-
-    if (!container) return;
-
-    container.innerHTML = "";
 
     for (let n = 1; n <= 5; n++) {
       const star = document.createElement("button");
@@ -94,7 +45,7 @@
       star.setAttribute("aria-label", `${n} out of 5`);
 
       star.addEventListener("click", () => {
-        if (alreadyVoted) return;
+        if (submitted) return;
 
         ratings[category] = n;
 
@@ -105,18 +56,21 @@
 
         submit.disabled =
           !Object.values(ratings).every(value => value >= 1);
+
+        message.textContent = "";
       });
 
       container.appendChild(star);
     }
   });
 
+  // LOAD PUBLIC SUMMARY
   async function loadSummary() {
     const { data, error } =
       await db.rpc("get_website_rating");
 
     if (error) {
-      console.error(error);
+      console.error("Summary error:", error);
       return;
     }
 
@@ -135,57 +89,62 @@
         : "—";
   }
 
-  async function checkPreviousVote() {
-    if (alreadyVoted) {
-      lockRating();
-      return;
-    }
-
-    submit.disabled = true;
-    await loadSummary();
-  }
-
+  // SUBMIT RATING THROUGH EDGE FUNCTION
   submit.addEventListener("click", async () => {
-    if (alreadyVoted) return;
+    if (submitted) return;
 
     if (!Object.values(ratings).every(value => value >= 1)) {
+      message.textContent = "Please rate all three categories.";
       return;
     }
 
     submit.disabled = true;
     message.textContent = "Submitting your rating...";
 
-    const { error } = await db
-      .from("website_ratings")
-      .insert({
-        voter_id: voterId,
-        design: ratings.design,
-        content: ratings.content,
-        experience: ratings.experience
-      });
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/functions/v1/submit-rating`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY
+          },
+          body: JSON.stringify(ratings)
+        }
+      );
 
-    if (error) {
-      console.error("Rating error:", error);
+      const result = await response.json();
 
-      if (error.code === "23505") {
-        localStorage.setItem(VOTED_KEY, "yes");
-        lockRating();
-        await loadSummary();
+      if (response.status === 409) {
+        submitted = true;
+        message.textContent =
+          "This internet connection has already submitted a rating.";
         return;
       }
 
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Rating submission failed."
+        );
+      }
+
+      submitted = true;
+
       message.textContent =
-        "Could not submit your rating. Please try again.";
+        "Thank you! Your rating has been submitted successfully.";
+
+      await loadSummary();
+
+    } catch (error) {
+      console.error("Rating error:", error);
+
+      message.textContent =
+        error.message || "Something went wrong. Please try again.";
 
       submit.disabled = false;
-      return;
     }
-
-    localStorage.setItem(VOTED_KEY, "yes");
-
-    lockRating();
-    await loadSummary();
   });
 
-  checkPreviousVote();
+  loadSummary();
 })();
