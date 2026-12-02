@@ -380,7 +380,7 @@ if (contactForm) {
       }
     });
 
-
+  
 // =====================================
 // UNIQUE VISITORS COUNTER
 // =====================================
@@ -438,33 +438,32 @@ if (contactForm) {
     }
 
     // Get visitor count
-const countResponse = await fetch(
-  `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
-  {
-    method: "POST",
-    headers,
-    body: "{}"
+    const countResponse = await fetch(
+      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
+      {
+        method: "POST",
+        headers,
+        body: "{}"
+      }
+    );
+
+    if (!countResponse.ok) {
+      throw new Error(
+        "Count: " + await countResponse.text()
+      );
+    }
+
+    const totalVisitors = await countResponse.json();
+
+    countElement.textContent =
+      Number(totalVisitors).toLocaleString("en-IN");
+
+  } catch (error) {
+
+    console.error("Visitor Counter Error:", error);
+
+    countElement.textContent = "--";
+
   }
-);
-
-if (!countResponse.ok) {
-  throw new Error(
-    "Count: " + await countResponse.text()
-  );
-}
-
-const totalVisitors = await countResponse.json();
-
-countElement.textContent =
-  Number(totalVisitors).toLocaleString("en-IN");
-
-} catch (error) {
-
-  console.error("Visitor Counter Error:", error);
-
-  countElement.textContent = "--";
-
-}
 
 })();
-
