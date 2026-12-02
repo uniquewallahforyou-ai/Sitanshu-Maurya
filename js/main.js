@@ -359,7 +359,7 @@ if (contactForm) {
 
 (async function () {
   const VISITOR_SUPABASE_URL =
-    "https://bbyutzjshczlbroshfrb.supabase.co";
+  "https://bbyutzjshczlbroshfrp.supabase.co";
 
   const VISITOR_SUPABASE_KEY =
     "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
