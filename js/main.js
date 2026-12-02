@@ -326,3 +326,89 @@ if (contactForm) {
     window.location.href = mailtoLink;
   });
 }
+// =====================================
+// UNIQUE VISITORS COUNTER
+// =====================================
+
+(async function () {
+
+  const VISITOR_SUPABASE_URL =
+    "https://bbyutzjshczlbroshfrp.supabase.co";
+
+  const VISITOR_SUPABASE_KEY =
+    "sb_publishable_YBSYVmowX68upKApnPJA8g_e4ytH5a";
+
+  const countElement = document.getElementById(
+    "uniqueVisitorCount"
+  );
+
+  if (!countElement) return;
+
+  try {
+
+    // Get or create a unique browser ID
+    let visitorId = localStorage.getItem(
+      "sitanshu_visitor_id"
+    );
+
+    if (!visitorId) {
+      visitorId = crypto.randomUUID();
+
+      localStorage.setItem(
+        "sitanshu_visitor_id",
+        visitorId
+      );
+    }
+
+    // Register visitor
+    await fetch(
+      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": VISITOR_SUPABASE_KEY,
+          "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
+        },
+        body: JSON.stringify({
+          p_visitor_id: visitorId
+        })
+      }
+    ).then(response => {
+      if (!response.ok) {
+        throw new Error("Visitor registration failed");
+      }
+    });
+
+    // Get total unique visitors
+    const response = await fetch(
+      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": VISITOR_SUPABASE_KEY,
+          "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
+        },
+        body: "{}"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not fetch visitor count");
+    }
+
+    const totalVisitors = await response.json();
+
+    // Display formatted count
+    countElement.textContent =
+      Number(totalVisitors).toLocaleString("en-IN");
+
+  } catch (error) {
+
+    console.error("Visitor Counter Error:", error);
+    countElement.textContent = "Unavailable";
+
+  }
+
+})();
