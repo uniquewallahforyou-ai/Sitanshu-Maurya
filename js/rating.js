@@ -3,7 +3,7 @@
   const SUPABASE_URL = "https://bbyutzjshczlbroshfrp.supabase.co";
 
   // Keep your existing Supabase publishable key here.
-  const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
+  const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
 
   const widget = document.querySelector(".rating-widget");
   if (!widget) return;
