@@ -827,17 +827,21 @@ button {
   font-size: 0.78rem;
 }
 
-/* Reveal animation */
-
+/* Safe reveal animation */
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+html.js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+html.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Responsive */
