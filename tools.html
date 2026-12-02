@@ -13,7 +13,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     .tools-hero {
       padding: 82px 0 55px;
@@ -536,6 +536,88 @@
   }
     }
   
+/* QR CODE GENERATOR */
+
+.qr-generator-box {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.qr-generator-box > label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#qrInput,
+#qrSize {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+#qrInput {
+  resize: vertical;
+}
+
+#generateQRBtn,
+#downloadQRBtn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#qrResult {
+  margin-top: 25px;
+  text-align: center;
+}
+
+#qrCanvas {
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+  margin: 15px auto;
+  background: white;
+  border-radius: 12px;
+  overflow: auto;
+}
+
+#qrCanvas canvas,
+#qrCanvas img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#qrStatus {
+  margin-top: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .qr-generator-box {
+    padding: 17px;
+  }
+    }
+  
   </style>
 </head>
 
@@ -715,13 +797,22 @@
 </article>
 
 
-          <article class="tool-card" data-category="image"
-            data-search="qr code generator create scan link text">
-            <span class="tool-icon">▦</span>
-            <h3>QR Code Generator</h3>
-            <p>Create a QR code from a link, text or other supported information.</p>
-            <span class="tool-status">In development</span>
-          </article>
+          
+<article class="tool-card" data-category="image"
+  data-search="qr code generator create scan url text">
+
+  <span class="tool-icon">▦</span>
+  <h3>QR Code Generator</h3>
+  <p>Create downloadable QR codes from text or website links.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openQRToolBtn">
+    Use Tool →
+  </button>
+
+</article>
+
 
         </div>
       </section>
@@ -1059,6 +1150,52 @@
       <p id="imageResizeStatus" role="status"></p>
 
     </div>
+  </div>
+</section>
+  
+<section class="tool-panel" id="qrGeneratorTool" hidden>
+
+  <div class="tool-panel-heading">
+    <div>
+      <span class="tool-category">IMAGE & QR</span>
+      <h2>QR Code Generator</h2>
+      <p>Turn text or website links into QR codes.</p>
+    </div>
+
+    <button type="button" id="closeQRToolBtn"
+      aria-label="Close QR generator">✕</button>
+  </div>
+
+  <div class="qr-generator-box">
+
+    <label for="qrInput">Enter text or website URL</label>
+
+    <textarea id="qrInput" rows="4"
+      placeholder="https://example.com"></textarea>
+
+    <label for="qrSize">QR Code Size</label>
+
+    <select id="qrSize">
+      <option value="200">200 × 200 px</option>
+      <option value="300" selected>300 × 300 px</option>
+      <option value="400">400 × 400 px</option>
+      <option value="500">500 × 500 px</option>
+    </select>
+
+    <button type="button" id="generateQRBtn">
+      Generate QR Code
+    </button>
+
+    <div id="qrResult" hidden>
+      <div id="qrCanvas"></div>
+
+      <button type="button" id="downloadQRBtn">
+        Download QR Code
+      </button>
+    </div>
+
+    <p id="qrStatus" role="status"></p>
+
   </div>
 </section>
   
@@ -1578,6 +1715,108 @@ displayPomodoroTime();
 
     imagePreview.removeAttribute("src");
     imageResizeStatus.textContent = "Choose another image.";
+  });
+  
+  // QR CODE GENERATOR
+
+  const qrSection = document.getElementById("qrGeneratorTool");
+  const openQRBtn = document.getElementById("openQRToolBtn");
+  const closeQRBtn = document.getElementById("closeQRToolBtn");
+
+  const qrInput = document.getElementById("qrInput");
+  const qrSize = document.getElementById("qrSize");
+  const generateQRBtn = document.getElementById("generateQRBtn");
+  const downloadQRBtn = document.getElementById("downloadQRBtn");
+  const qrResult = document.getElementById("qrResult");
+  const qrCanvas = document.getElementById("qrCanvas");
+  const qrStatus = document.getElementById("qrStatus");
+
+  let currentQRCode = false;
+
+  // OPEN TOOL
+  openQRBtn?.addEventListener("click", () => {
+    qrSection.hidden = false;
+    qrSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
+  // CLOSE TOOL
+  closeQRBtn?.addEventListener("click", () => {
+    qrSection.hidden = true;
+    openQRBtn?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+
+  // GENERATE QR CODE
+  generateQRBtn?.addEventListener("click", () => {
+    const text = qrInput.value.trim();
+
+    if (!text) {
+      qrStatus.textContent = "Please enter some text or a URL.";
+      qrResult.hidden = true;
+      return;
+    }
+
+    if (typeof QRCode === "undefined") {
+      qrStatus.textContent =
+        "QR library is not loaded. Check your internet connection and refresh.";
+      return;
+    }
+
+    qrCanvas.innerHTML = "";
+    qrResult.hidden = false;
+
+    const size = Number(qrSize.value);
+
+    try {
+      currentQRCode = new QRCode(qrCanvas, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      qrStatus.textContent = "QR code generated successfully!";
+    } catch (error) {
+      qrResult.hidden = true;
+      qrStatus.textContent =
+        "Could not generate QR code. Try shorter text.";
+    }
+  });
+
+  // DOWNLOAD QR CODE
+  downloadQRBtn?.addEventListener("click", () => {
+    const qrImage = qrCanvas.querySelector("img");
+    const qrGeneratedCanvas = qrCanvas.querySelector("canvas");
+
+    let imageURL = "";
+
+    if (qrImage && qrImage.src) {
+      imageURL = qrImage.src;
+    } else if (qrGeneratedCanvas) {
+      imageURL = qrGeneratedCanvas.toDataURL("image/png");
+    }
+
+    if (!imageURL) {
+      qrStatus.textContent = "Generate a QR code first.";
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.href = imageURL;
+    link.download = "my-qr-code.png";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    qrStatus.textContent = "QR code downloaded successfully!";
   });
   
 });
