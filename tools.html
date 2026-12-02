@@ -79,6 +79,7 @@
       color: var(--muted);
       font-size: .8rem;
       font-weight: 650;
+      cursor: pointer;
     }
 
     .tool-filter.active,
@@ -166,6 +167,18 @@
       font-weight: 750;
     }
 
+    .tool-button {
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #062d35;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .tools-empty {
       display: none;
       padding: 30px 0;
@@ -181,6 +194,119 @@
       background: var(--surface-soft);
       color: var(--muted);
       font-size: .88rem;
+    }
+
+    /* WORD COUNTER */
+
+    .word-counter-section {
+      padding: 45px 0 70px;
+      scroll-margin-top: 90px;
+    }
+
+    .tool-panel {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 25px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .tool-panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .tool-panel-heading h2 {
+      margin: 8px 0;
+      font-size: 1.7rem;
+    }
+
+    .tool-panel-heading p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .tool-panel textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+    }
+
+    .tool-panel textarea:focus {
+      border-color: var(--accent-dark);
+    }
+
+    .word-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .word-stats div {
+      padding: 17px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .word-stats strong,
+    .word-stats span {
+      display: block;
+    }
+
+    .word-stats strong {
+      font-size: 1.6rem;
+      color: var(--accent-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .word-stats span {
+      color: var(--muted);
+      font-size: .78rem;
+      margin-top: 5px;
+    }
+
+    .word-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .word-actions button,
+    .tool-panel-heading button {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .word-actions button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #062d35;
+      font-weight: 700;
+    }
+
+    .word-counter-section[hidden] {
+      display: none;
     }
 
     @media(max-width:760px) {
@@ -201,13 +327,23 @@
       .tools-hero h1 {
         letter-spacing: -2px;
       }
+
+      .word-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tool-panel {
+        padding: 17px;
+      }
+
+      .tool-panel-heading {
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 
 <body>
-
-<!-- NAVIGATION -->
 
 <header class="site-header">
   <nav class="navbar container" aria-label="Main navigation">
@@ -219,9 +355,7 @@
 
     <button class="menu-toggle" id="menuToggle"
       aria-label="Open navigation menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
 
     <div class="nav-links" id="navLinks">
@@ -240,7 +374,6 @@
 
   </nav>
 </header>
-
 
 <main>
 
@@ -267,9 +400,7 @@
 
       <label class="tools-search" for="toolSearch">
         <span aria-hidden="true">⌕</span>
-        <input
-          id="toolSearch"
-          type="search"
+        <input id="toolSearch" type="search"
           placeholder="Search tools — try PDF, image, timer..."
           autocomplete="off">
       </label>
@@ -277,59 +408,40 @@
     </div>
   </section>
 
-
   <!-- TOOLS DIRECTORY -->
 
   <section class="tools-content">
     <div class="container">
 
-      <!-- CATEGORY FILTERS -->
-
       <div class="tools-filters" role="group"
         aria-label="Filter tools by category">
 
         <button class="tool-filter active"
-          data-filter="all" aria-pressed="true">
-          All Tools
-        </button>
+          data-filter="all" aria-pressed="true">All Tools</button>
 
         <button class="tool-filter"
-          data-filter="documents" aria-pressed="false">
-          PDF & Documents
-        </button>
+          data-filter="documents" aria-pressed="false">PDF & Documents</button>
 
         <button class="tool-filter"
-          data-filter="image" aria-pressed="false">
-          Image & QR
-        </button>
+          data-filter="image" aria-pressed="false">Image & QR</button>
 
         <button class="tool-filter"
-          data-filter="web" aria-pressed="false">
-          Web & Internet
-        </button>
+          data-filter="web" aria-pressed="false">Web & Internet</button>
 
         <button class="tool-filter"
-          data-filter="text" aria-pressed="false">
-          Text & Writing
-        </button>
+          data-filter="text" aria-pressed="false">Text & Writing</button>
 
         <button class="tool-filter"
-          data-filter="everyday" aria-pressed="false">
-          Everyday
-        </button>
+          data-filter="everyday" aria-pressed="false">Everyday</button>
 
         <button class="tool-filter"
-          data-filter="productivity" aria-pressed="false">
-          Productivity
-        </button>
+          data-filter="productivity" aria-pressed="false">Productivity</button>
 
       </div>
 
-
-      <!-- 1. PDF & DOCUMENTS -->
+      <!-- PDF & DOCUMENTS -->
 
       <section class="tool-group" data-group="documents">
-
         <div class="tools-category">
           <h2>PDF & Documents</h2>
           <span>5 tools</span>
@@ -337,69 +449,52 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="documents"
+          <article class="tool-card" data-category="documents"
             data-search="pdf converter convert document file">
-
             <span class="tool-icon">⇄</span>
             <h3>PDF Converter</h3>
             <p>Convert supported document and image formats to or from PDF.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="documents"
+          <article class="tool-card" data-category="documents"
             data-search="pdf merger splitter combine separate pages">
-
             <span class="tool-icon">▤</span>
             <h3>PDF Merger & Splitter</h3>
             <p>Combine PDF files or separate selected pages into a new file.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="documents"
+          <article class="tool-card" data-category="documents"
             data-search="pdf editor annotate rotate pages">
-
             <span class="tool-icon">✎</span>
             <h3>PDF Editor</h3>
             <p>Make basic changes such as adding notes, rotating or arranging pages.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="documents"
+          <article class="tool-card" data-category="documents"
             data-search="file extension converter format change">
-
             <span class="tool-icon">⧉</span>
             <h3>File Format Converter</h3>
             <p>Convert selected common file types between supported formats.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="documents"
+          <article class="tool-card" data-category="documents"
             data-search="file compressor reduce file size zip">
-
             <span class="tool-icon">⌁</span>
             <h3>File Compressor</h3>
             <p>Reduce file sizes or package supported files into an archive.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
         </div>
       </section>
 
-
-      <!-- 2. IMAGE & QR -->
+      <!-- IMAGE & QR -->
 
       <section class="tool-group" data-group="image">
-
         <div class="tools-category">
           <h2>Image & QR</h2>
           <span>2 tools</span>
@@ -407,36 +502,28 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="image"
+          <article class="tool-card" data-category="image"
             data-search="image resizer resize photo dimensions">
-
             <span class="tool-icon">▧</span>
             <h3>Image Resizer</h3>
             <p>Resize images to custom dimensions and export common image formats.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="image"
+          <article class="tool-card" data-category="image"
             data-search="qr code generator create scan link text">
-
             <span class="tool-icon">▦</span>
             <h3>QR Code Generator</h3>
             <p>Create a QR code from a link, text or other supported information.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
         </div>
       </section>
 
-
-      <!-- 3. WEB & INTERNET -->
+      <!-- WEB & INTERNET -->
 
       <section class="tool-group" data-group="web">
-
         <div class="tools-category">
           <h2>Web & Internet</h2>
           <span>2 tools</span>
@@ -444,36 +531,28 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="web"
+          <article class="tool-card" data-category="web"
             data-search="url shortener shorten link website">
-
             <span class="tool-icon">↗</span>
             <h3>URL Shortener</h3>
             <p>Create shorter links that are easier to share and remember.</p>
             <span class="tool-status">Needs a service</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="web"
+          <article class="tool-card" data-category="web"
             data-search="ip address lookup internet network">
-
             <span class="tool-icon">◎</span>
             <h3>IP Address Lookup</h3>
             <p>View basic public IP and network information.</p>
             <span class="tool-status">Needs a service</span>
-
           </article>
 
         </div>
       </section>
 
-
-      <!-- 4. TEXT & WRITING -->
+      <!-- TEXT & WRITING -->
 
       <section class="tool-group" data-group="text">
-
         <div class="tools-category">
           <h2>Text & Writing</h2>
           <span>2 tools</span>
@@ -481,36 +560,36 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="text"
+          <article class="tool-card" data-category="text"
             data-search="text summariser summarize summary">
-
             <span class="tool-icon">≡</span>
             <h3>Text Summariser</h3>
             <p>Turn long text into a shorter summary while keeping its main ideas.</p>
             <span class="tool-status">Needs a service</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="text"
+          <!-- WORKING WORD COUNTER CARD -->
+
+          <article class="tool-card" data-category="text"
             data-search="word counter character sentence count">
 
             <span class="tool-icon">¶</span>
             <h3>Word Counter</h3>
-            <p>Count words, characters and sentences in your text.</p>
-            <span class="tool-status">In development</span>
+            <p>Count words, characters, sentences, paragraphs and reading time.</p>
+
+            <button class="tool-button" type="button"
+              onclick="openWordCounter()">
+              Use Tool →
+            </button>
 
           </article>
 
         </div>
       </section>
 
-
-      <!-- 5. EVERYDAY -->
+      <!-- EVERYDAY -->
 
       <section class="tool-group" data-group="everyday">
-
         <div class="tools-category">
           <h2>Everyday Utilities</h2>
           <span>1 tool</span>
@@ -518,25 +597,20 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="everyday"
+          <article class="tool-card" data-category="everyday"
             data-search="unit converter length weight temperature">
-
             <span class="tool-icon">⇌</span>
             <h3>Unit Converter</h3>
             <p>Convert common units for length, mass, temperature and more.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
         </div>
       </section>
 
-
-      <!-- 6. PRODUCTIVITY -->
+      <!-- PRODUCTIVITY -->
 
       <section class="tool-group" data-group="productivity">
-
         <div class="tools-category">
           <h2>Productivity & Study</h2>
           <span>3 tools</span>
@@ -544,42 +618,32 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card"
-            data-category="productivity"
+          <article class="tool-card" data-category="productivity"
             data-search="pomodoro timer focus study break">
-
             <span class="tool-icon">◷</span>
             <h3>Pomodoro Timer</h3>
             <p>Work in focused sessions with regular short breaks.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="productivity"
+          <article class="tool-card" data-category="productivity"
             data-search="flash cards flashcards study revision">
-
             <span class="tool-icon">▱</span>
             <h3>Flashcards</h3>
             <p>Create question-and-answer cards for quick revision.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
-          <article class="tool-card"
-            data-category="productivity"
+          <article class="tool-card" data-category="productivity"
             data-search="to do list tasks checklist planner">
-
             <span class="tool-icon">☑</span>
             <h3>To-Do List</h3>
             <p>Organise tasks and keep track of what you need to do.</p>
             <span class="tool-status">In development</span>
-
           </article>
 
         </div>
       </section>
-
 
       <p class="tools-empty" id="toolsEmpty">
         No tools match your search. Try another keyword or category.
@@ -595,8 +659,82 @@
     </div>
   </section>
 
-</main>
+  <!-- WORD COUNTER INTERFACE -->
 
+  <section id="wordCounterTool" class="word-counter-section"
+    aria-labelledby="wordCounterTitle" hidden>
+
+    <div class="container">
+      <div class="tool-panel">
+
+        <div class="tool-panel-heading">
+          <div>
+            <span class="eyebrow">TEXT & WRITING</span>
+            <h2 id="wordCounterTitle">Word Counter</h2>
+            <p>Write or paste your text below to analyse it instantly.</p>
+          </div>
+
+          <button type="button" onclick="closeWordCounter()">
+            ✕ Close
+          </button>
+        </div>
+
+        <label for="wordInput" class="eyebrow">
+          YOUR TEXT
+        </label>
+
+        <textarea id="wordInput" rows="10"
+          placeholder="Start typing or paste your text here..."></textarea>
+
+        <div class="word-stats" aria-live="polite">
+
+          <div>
+            <strong id="wordCount">0</strong>
+            <span>Words</span>
+          </div>
+
+          <div>
+            <strong id="charCount">0</strong>
+            <span>Characters</span>
+          </div>
+
+          <div>
+            <strong id="charNoSpace">0</strong>
+            <span>Without spaces</span>
+          </div>
+
+          <div>
+            <strong id="sentenceCount">0</strong>
+            <span>Sentences</span>
+          </div>
+
+          <div>
+            <strong id="paragraphCount">0</strong>
+            <span>Paragraphs</span>
+          </div>
+
+          <div>
+            <strong id="readingTime">0 min</strong>
+            <span>Reading time</span>
+          </div>
+
+        </div>
+
+        <div class="word-actions">
+          <button type="button" class="primary" id="copyText">
+            Copy Text
+          </button>
+
+          <button type="button" id="clearText">
+            Clear
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <!-- FOOTER -->
 
@@ -616,101 +754,12 @@
   </div>
 </footer>
 
-
 <!-- SEARCH AND FILTER SCRIPT -->
 
 <script>
 (() => {
-
   const search = document.getElementById("toolSearch");
-
-  const filters = [
-    ...document.querySelectorAll(".tool-filter")
-  ];
-
-  const cards = [
-    ...document.querySelectorAll(".tool-card")
-  ];
-
-  const groups = [
-    ...document.querySelectorAll(".tool-group")
-  ];
-
-  const empty = document.getElementById("toolsEmpty");
-
-  let activeCategory = "all";
-
-  function updateTools() {
-
-    const query = search.value.trim().toLowerCase();
-
-    let visible = 0;
-
-    cards.forEach(card => {
-
-      const categoryMatch =
-        activeCategory === "all" ||
-        card.dataset.category === activeCategory;
-
-      const searchText =
-        (card.dataset.search + " " + card.textContent)
-        .toLowerCase();
-
-      const searchMatch = searchText.includes(query);
-
-      const show = categoryMatch && searchMatch;
-
-      card.hidden = !show;
-
-      if (show) visible++;
-
-    });
-
-    groups.forEach(group => {
-
-      group.hidden =
-        !group.querySelector(".tool-card:not([hidden])");
-
-    });
-
-    empty.style.display = visible ? "none" : "block";
-
-  }
-
-
-  search.addEventListener("input", updateTools);
-
-
-  filters.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-      activeCategory = button.dataset.filter;
-
-      filters.forEach(item => {
-
-        const selected = item === button;
-
-        item.classList.toggle("active", selected);
-
-        item.setAttribute(
-          "aria-pressed",
-          String(selected)
-        );
-
-      });
-
-      updateTools();
-
-    });
-
-  });
-
-
-  updateTools();
-
-})();
-</script>
-
-</body>
-</html>
+  const filters = [...document.querySelectorAll(".tool-filter")];
+  const cards = [...document.querySelectorAll(".tool-card")];
+  const groups = [...document.querySelectorAll(".tool-group")];
+  const empty = document.
