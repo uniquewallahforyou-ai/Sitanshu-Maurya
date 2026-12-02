@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore free online tools for PDFs, images, text, everyday conversions and productivity.">
+  <meta name="author" content="Sitanshu Maurya">
+  <meta name="theme-color" content="#08cbd0">
+
+  <title>Utility Hub | Sitanshu Maurya</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <style>
+    .tools-hero {
+      padding: 82px 0 55px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(8,203,208,.13), transparent 32%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tools-hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin: 14px 0 18px;
+    }
+
+    .tools-hero p:not(.eyebrow) {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .tools-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 620px;
+      margin-top: 30px;
+      padding: 14px 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .tools-search span {
+      color: var(--accent-dark);
+      font-size: 1.2rem;
+    }
+
+    .tools-search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .tools-content {
+      padding: 55px 0 95px;
+    }
+
+    .tools-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 35px;
+    }
+
+    .tool-filter {
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 650;
+    }
+
+    .tool-filter.active,
+    .tool-filter:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #062d35;
+    }
+
+    .tools-category {
+      margin: 42px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tools-category h2 {
+      font-size: 1.35rem;
+      letter-spacing: -.4px;
+    }
+
+    .tools-category span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .tool-card {
+      min-height: 205px;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .tool-card[hidden],
+    .tool-group[hidden] {
+      display: none;
+    }
+
+    .tool-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: 1.35rem;
+      margin-bottom: 17px;
+    }
+
+    .tool-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 7px;
+    }
+
+    .tool-card p {
+      color: var(--muted);
+      font-size: .84rem;
+      flex: 1;
+    }
+
+    .tool-status {
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: .68rem;
+      font-weight: 750;
+    }
+
+    .tools-empty {
+      display: none;
+      padding: 30px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tools-note {
+      margin-top: 42px;
+      padding: 22px 25px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    @media(max-width:760px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tools-hero {
+        padding: 65px 0 45px;
+      }
+    }
+
+    @media(max-width:500px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-hero h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+
+    <a href="index.html" class="brand">
+      <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
+      <span>Sitanshu <strong>Maurya.</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="thoughts.html" class="nav-link">Thoughts</a>
+      <a href="tools.html" class="nav-link active">Tools</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle"
+      aria-label="Switch colour theme" title="Toggle dark mode">
+      <span id="themeIcon">☾</span>
+    </button>
+
+  </nav>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="tools-hero">
+    <div class="container">
+
+      <p class="eyebrow">
+        <span class="status-dot"></span>
+        THE UTILITY HUB
+      </p>
+
+      <h1>
+        Small tools.<br>
+        <span class="accent-text">Useful solutions.</span>
+      </h1>
+
+      <p>
+        A growing collection of simple tools designed to make
+        everyday digital tasks easier. Search the collection
+        or browse by category.
+      </p>
+
+      <label class="tools-search" for="toolSearch">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="toolSearch"
+          type="search"
+          placeholder="Search tools — try PDF, image, timer..."
+          autocomplete="off">
+      </label>
+
+    </div>
+  </section>
+
+
+  <!-- TOOLS DIRECTORY -->
+
+  <section class="tools-content">
+    <div class="container">
+
+      <!-- CATEGORY FILTERS -->
+
+      <div class="tools-filters" role="group"
+        aria-label="Filter tools by category">
+
+        <button class="tool-filter active"
+          data-filter="all" aria-pressed="true">
+          All Tools
+        </button>
+
+        <button class="tool-filter"
+          data-filter="documents" aria-pressed="false">
+          PDF & Documents
+        </button>
+
+        <button class="tool-filter"
+          data-filter="image" aria-pressed="false">
+          Image & QR
+        </button>
+
+        <button class="tool-filter"
+          data-filter="web" aria-pressed="false">
+          Web & Internet
+        </button>
+
+        <button class="tool-filter"
+          data-filter="text" aria-pressed="false">
+          Text & Writing
+        </button>
+
+        <button class="tool-filter"
+          data-filter="everyday" aria-pressed="false">
+          Everyday
+        </button>
+
+        <button class="tool-filter"
+          data-filter="productivity" aria-pressed="false">
+          Productivity
+        </button>
+
+      </div>
+
+
+      <!-- 1. PDF & DOCUMENTS -->
+
+      <section class="tool-group" data-group="documents">
+
+        <div class="tools-category">
+          <h2>PDF & Documents</h2>
+          <span>5 tools</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="documents"
+            data-search="pdf converter convert document file">
+
+            <span class="tool-icon">⇄</span>
+            <h3>PDF Converter</h3>
+            <p>Convert supported document and image formats to or from PDF.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="documents"
+            data-search="pdf merger splitter combine separate pages">
+
+            <span class="tool-icon">▤</span>
+            <h3>PDF Merger & Splitter</h3>
+            <p>Combine PDF files or separate selected pages into a new file.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="documents"
+            data-search="pdf editor annotate rotate pages">
+
+            <span class="tool-icon">✎</span>
+            <h3>PDF Editor</h3>
+            <p>Make basic changes such as adding notes, rotating or arranging pages.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="documents"
+            data-search="file extension converter format change">
+
+            <span class="tool-icon">⧉</span>
+            <h3>File Format Converter</h3>
+            <p>Convert selected common file types between supported formats.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="documents"
+            data-search="file compressor reduce file size zip">
+
+            <span class="tool-icon">⌁</span>
+            <h3>File Compressor</h3>
+            <p>Reduce file sizes or package supported files into an archive.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- 2. IMAGE & QR -->
+
+      <section class="tool-group" data-group="image">
+
+        <div class="tools-category">
+          <h2>Image & QR</h2>
+          <span>2 tools</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="image"
+            data-search="image resizer resize photo dimensions">
+
+            <span class="tool-icon">▧</span>
+            <h3>Image Resizer</h3>
+            <p>Resize images to custom dimensions and export common image formats.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="image"
+            data-search="qr code generator create scan link text">
+
+            <span class="tool-icon">▦</span>
+            <h3>QR Code Generator</h3>
+            <p>Create a QR code from a link, text or other supported information.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- 3. WEB & INTERNET -->
+
+      <section class="tool-group" data-group="web">
+
+        <div class="tools-category">
+          <h2>Web & Internet</h2>
+          <span>2 tools</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="web"
+            data-search="url shortener shorten link website">
+
+            <span class="tool-icon">↗</span>
+            <h3>URL Shortener</h3>
+            <p>Create shorter links that are easier to share and remember.</p>
+            <span class="tool-status">Needs a service</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="web"
+            data-search="ip address lookup internet network">
+
+            <span class="tool-icon">◎</span>
+            <h3>IP Address Lookup</h3>
+            <p>View basic public IP and network information.</p>
+            <span class="tool-status">Needs a service</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- 4. TEXT & WRITING -->
+
+      <section class="tool-group" data-group="text">
+
+        <div class="tools-category">
+          <h2>Text & Writing</h2>
+          <span>2 tools</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="text"
+            data-search="text summariser summarize summary">
+
+            <span class="tool-icon">≡</span>
+            <h3>Text Summariser</h3>
+            <p>Turn long text into a shorter summary while keeping its main ideas.</p>
+            <span class="tool-status">Needs a service</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="text"
+            data-search="word counter character sentence count">
+
+            <span class="tool-icon">¶</span>
+            <h3>Word Counter</h3>
+            <p>Count words, characters and sentences in your text.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- 5. EVERYDAY -->
+
+      <section class="tool-group" data-group="everyday">
+
+        <div class="tools-category">
+          <h2>Everyday Utilities</h2>
+          <span>1 tool</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="everyday"
+            data-search="unit converter length weight temperature">
+
+            <span class="tool-icon">⇌</span>
+            <h3>Unit Converter</h3>
+            <p>Convert common units for length, mass, temperature and more.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- 6. PRODUCTIVITY -->
+
+      <section class="tool-group" data-group="productivity">
+
+        <div class="tools-category">
+          <h2>Productivity & Study</h2>
+          <span>3 tools</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"
+            data-category="productivity"
+            data-search="pomodoro timer focus study break">
+
+            <span class="tool-icon">◷</span>
+            <h3>Pomodoro Timer</h3>
+            <p>Work in focused sessions with regular short breaks.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="productivity"
+            data-search="flash cards flashcards study revision">
+
+            <span class="tool-icon">▱</span>
+            <h3>Flashcards</h3>
+            <p>Create question-and-answer cards for quick revision.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+          <article class="tool-card"
+            data-category="productivity"
+            data-search="to do list tasks checklist planner">
+
+            <span class="tool-icon">☑</span>
+            <h3>To-Do List</h3>
+            <p>Organise tasks and keep track of what you need to do.</p>
+            <span class="tool-status">In development</span>
+
+          </article>
+
+        </div>
+      </section>
+
+
+      <p class="tools-empty" id="toolsEmpty">
+        No tools match your search. Try another keyword or category.
+      </p>
+
+      <div class="tools-note">
+        <strong>Privacy first:</strong>
+        Wherever practical, files will be processed directly
+        in your browser instead of being uploaded to an external
+        server. Some features will need a third-party service to work.
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+  <div class="container footer-content">
+
+    <a href="index.html" class="footer-brand">
+      Sitanshu Maurya.
+    </a>
+
+    <p>Simple tools for everyday tasks.</p>
+
+    <span>
+      © <span id="currentYear"></span> Sitanshu Maurya
+    </span>
+
+  </div>
+</footer>
+
+
+<!-- SEARCH AND FILTER SCRIPT -->
+
+<script>
+(() => {
+
+  const search = document.getElementById("toolSearch");
+
+  const filters = [
+    ...document.querySelectorAll(".tool-filter")
+  ];
+
+  const cards = [
+    ...document.querySelectorAll(".tool-card")
+  ];
+
+  const groups = [
+    ...document.querySelectorAll(".tool-group")
+  ];
+
+  const empty = document.getElementById("toolsEmpty");
+
+  let activeCategory = "all";
+
+  function updateTools() {
+
+    const query = search.value.trim().toLowerCase();
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+      const categoryMatch =
+        activeCategory === "all" ||
+        card.dataset.category === activeCategory;
+
+      const searchText =
+        (card.dataset.search + " " + card.textContent)
+        .toLowerCase();
+
+      const searchMatch = searchText.includes(query);
+
+      const show = categoryMatch && searchMatch;
+
+      card.hidden = !show;
+
+      if (show) visible++;
+
+    });
+
+    groups.forEach(group => {
+
+      group.hidden =
+        !group.querySelector(".tool-card:not([hidden])");
+
+    });
+
+    empty.style.display = visible ? "none" : "block";
+
+  }
+
+
+  search.addEventListener("input", updateTools);
+
+
+  filters.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      activeCategory = button.dataset.filter;
+
+      filters.forEach(item => {
+
+        const selected = item === button;
+
+        item.classList.toggle("active", selected);
+
+        item.setAttribute(
+          "aria-pressed",
+          String(selected)
+        );
+
+      });
+
+      updateTools();
+
+    });
+
+  });
+
+
+  updateTools();
+
+})();
+</script>
+
+</body>
+</html>
