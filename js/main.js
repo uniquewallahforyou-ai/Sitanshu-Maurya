@@ -380,35 +380,91 @@ if (contactForm) {
       }
     });
 
-    // Get total unique visitors
-    const response = await fetch(
+
+// =====================================
+// UNIQUE VISITORS COUNTER
+// =====================================
+
+(async function () {
+
+  const VISITOR_SUPABASE_URL =
+    "https://bbyutzjshczlbroshfrp.supabase.co";
+
+  const VISITOR_SUPABASE_KEY =
+    "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
+
+  const countElement =
+    document.getElementById("uniqueVisitorCount");
+
+  if (!countElement) return;
+
+  try {
+
+    let visitorId = localStorage.getItem(
+      "sitanshu_visitor_id"
+    );
+
+    if (!visitorId) {
+      visitorId = crypto.randomUUID();
+
+      localStorage.setItem(
+        "sitanshu_visitor_id",
+        visitorId
+      );
+    }
+
+    const headers = {
+      "Content-Type": "application/json",
+      "apikey": VISITOR_SUPABASE_KEY,
+      "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
+    };
+
+    // Register visitor
+    const registerResponse = await fetch(
+      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          p_visitor_id: visitorId
+        })
+      }
+    );
+
+    if (!registerResponse.ok) {
+      throw new Error(
+        "Registration: " + await registerResponse.text()
+      );
+    }
+
+    // Get visitor count
+    const countResponse = await fetch(
       `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": VISITOR_SUPABASE_KEY,
-          "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
-        },
+        headers,
         body: "{}"
       }
     );
 
-    if (!response.ok) {
-      throw new Error("Could not fetch visitor count");
+    if (!countResponse.ok) {
+      throw new Error(
+        "Count: " + await countResponse.text()
+      );
     }
 
-    const totalVisitors = await response.json();
+    const totalVisitors = await countResponse.json();
 
-    // Display formatted count
     countElement.textContent =
       Number(totalVisitors).toLocaleString("en-IN");
 
   } catch (error) {
 
     console.error("Visitor Counter Error:", error);
-    countElement.textContent = "Unavailable";
 
-  }
+    countElement.textContent = "--";
 
-})();
+  
+
+}();
+
