@@ -340,6 +340,70 @@
         align-items: flex-start;
       }
     }
+  
+/* POMODORO TIMER */
+
+.pomodoro-box {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.pomodoro-modes,
+.pomodoro-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pomodoro-mode,
+#pomodoroStart,
+#pomodoroReset {
+  padding: 11px 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.pomodoro-mode.active,
+#pomodoroStart {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.pomodoro-time {
+  margin: 30px 0 10px;
+  color: var(--accent-dark);
+  font-size: clamp(55px, 15vw, 85px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#pomodoroStatus {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.pomodoro-sessions {
+  margin-top: 25px;
+  color: var(--muted);
+}
+
+#pomodoroStart,
+#pomodoroReset {
+  min-width: 110px;
+}
+
   </style>
 </head>
 
@@ -617,13 +681,22 @@
 
         <div class="tools-grid">
 
-          <article class="tool-card" data-category="productivity"
-            data-search="pomodoro timer focus study break">
-            <span class="tool-icon">◷</span>
-            <h3>Pomodoro Timer</h3>
-            <p>Work in focused sessions with regular short breaks.</p>
-            <span class="tool-status">In development</span>
-          </article>
+          
+<article class="tool-card" data-category="productivity"
+  data-search="pomodoro timer focus study break">
+
+  <span class="tool-icon">◷</span>
+  <h3>Pomodoro Timer</h3>
+  <p>Work in focused sessions with regular short breaks.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openPomodoroBtn">
+    Use Tool →
+  </button>
+
+</article>
+
 
           <article class="tool-card" data-category="productivity"
             data-search="flash cards flashcards study revision">
@@ -732,6 +805,48 @@
       </div>
     </div>
   </section>
+
+<section class="tool-panel" id="pomodoroTool" hidden>
+
+  <div class="tool-panel-heading">
+    <div>
+      <span class="tool-category">PRODUCTIVITY & STUDY</span>
+      <h2>Pomodoro Timer</h2>
+      <p>Focus on one task at a time.</p>
+    </div>
+    <button type="button" id="closePomodoroBtn"
+      aria-label="Close timer">✕</button>
+  </div>
+
+  <div class="pomodoro-box">
+
+    <div class="pomodoro-modes">
+      <button class="pomodoro-mode active"
+        data-minutes="25" data-mode="Focus">Focus</button>
+
+      <button class="pomodoro-mode"
+        data-minutes="5" data-mode="Short Break">Short Break</button>
+
+      <button class="pomodoro-mode"
+        data-minutes="15" data-mode="Long Break">Long Break</button>
+    </div>
+
+    <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+
+    <p id="pomodoroStatus">Ready to focus?</p>
+
+    <div class="pomodoro-actions">
+      <button type="button" id="pomodoroStart">Start</button>
+      <button type="button" id="pomodoroReset">Reset</button>
+    </div>
+
+    <p class="pomodoro-sessions">
+      Completed focus sessions:
+      <strong id="pomodoroSessions">0</strong>
+    </p>
+
+  </div>
+</section>
 
 </main>
 
@@ -897,6 +1012,148 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();
 
+// POMODORO TIMER
+
+const pomodoroSection = document.getElementById("pomodoroTool");
+const openPomodoroBtn = document.getElementById("openPomodoroBtn");
+const closePomodoroBtn = document.getElementById("closePomodoroBtn");
+
+const timeDisplay = document.getElementById("pomodoroTime");
+const statusDisplay = document.getElementById("pomodoroStatus");
+const startBtn = document.getElementById("pomodoroStart");
+const resetBtn = document.getElementById("pomodoroReset");
+const sessionsDisplay = document.getElementById("pomodoroSessions");
+const modeButtons = document.querySelectorAll(".pomodoro-mode");
+
+let selectedMinutes = 25;
+let remainingSeconds = 25 * 60;
+let timerInterval = null;
+let isRunning = false;
+let completedSessions = 0;
+
+function displayPomodoroTime() {
+  const minutes = Math.floor(remainingSeconds / 60);
+  const seconds = remainingSeconds % 60;
+
+  timeDisplay.textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+function stopPomodoro() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  isRunning = false;
+  startBtn.textContent = "Start";
+}
+
+function selectPomodoroMode(button) {
+  stopPomodoro();
+
+  modeButtons.forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+
+  selectedMinutes = Number(button.dataset.minutes);
+  remainingSeconds = selectedMinutes * 60;
+
+  statusDisplay.textContent = button.dataset.mode + " selected";
+  displayPomodoroTime();
+}
+
+modeButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    selectPomodoroMode(button);
+  });
+});
+
+function finishPomodoro() {
+  stopPomodoro();
+  remainingSeconds = 0;
+  displayPomodoroTime();
+
+  const activeMode = document.querySelector(".pomodoro-mode.active");
+
+  if (activeMode?.dataset.mode === "Focus") {
+    completedSessions++;
+    sessionsDisplay.textContent = completedSessions;
+  }
+
+  statusDisplay.textContent =
+    "Session complete! Take a moment to reset.";
+
+  try {
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.frequency.value = 700;
+    gain.gain.value = 0.08;
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.25);
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    console.log("Audio notification unavailable.");
+  }
+}
+
+startBtn?.addEventListener("click", () => {
+  if (isRunning) {
+    stopPomodoro();
+    statusDisplay.textContent = "Timer paused";
+    return;
+  }
+
+  if (remainingSeconds <= 0) {
+    remainingSeconds = selectedMinutes * 60;
+  }
+
+  isRunning = true;
+  startBtn.textContent = "Pause";
+  statusDisplay.textContent = "Timer is running...";
+
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    displayPomodoroTime();
+
+    if (remainingSeconds <= 0) {
+      finishPomodoro();
+    }
+  }, 1000);
+});
+
+resetBtn?.addEventListener("click", () => {
+  stopPomodoro();
+  remainingSeconds = selectedMinutes * 60;
+  statusDisplay.textContent = "Timer reset";
+  displayPomodoroTime();
+});
+
+openPomodoroBtn?.addEventListener("click", () => {
+  if (!pomodoroSection) return;
+
+  pomodoroSection.hidden = false;
+  pomodoroSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+closePomodoroBtn?.addEventListener("click", () => {
+  stopPomodoro();
+  pomodoroSection.hidden = true;
+
+  openPomodoroBtn?.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
+displayPomodoroTime();
+
+  
 });
 </script>
 
