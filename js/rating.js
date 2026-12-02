@@ -102,8 +102,7 @@
     message.textContent = "Submitting your rating...";
 
     try {
-      const response = await fetch(
-        `${SUPABASE_URL}/functions/v1/submit-rating`,
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/clever-endpoint`, {,
         {
           method: "POST",
           headers: {
