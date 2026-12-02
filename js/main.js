@@ -52,7 +52,7 @@ document.querySelectorAll(".nav-link").forEach((link) => {
     link.classList.remove("active");
     link.removeAttribute("aria-current");
   }
-});
+});)
 
 
 // --------------------------------
