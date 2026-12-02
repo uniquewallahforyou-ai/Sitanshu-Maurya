@@ -4,23 +4,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Welcome to the personal website and portfolio of Sitanshu Maurya. Explore his background, projects, interests and ideas.">
+
+  <meta name="description" content="Welcome to Sitanshu Maurya's personal portfolio. Explore projects, thoughts, creative work and a growing collection of free online tools.">
+
   <meta name="author" content="Sitanshu Maurya">
   <meta name="theme-color" content="#08cbd0">
+
   <meta property="og:title" content="Sitanshu Maurya | Personal Portfolio">
-  <meta property="og:description" content="My work, interests, projects and journey.">
+  <meta property="og:description" content="Explore my work, interests, projects, ideas and free online tools.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/profile.jpg">
-  <title>Sitanshu Maurya | Home</title>
+
+  <title>Sitanshu Maurya | Portfolio, Projects & Free Tools</title>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+
+  <style>
+    /* HOMEPAGE ADDITIONS */
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tools-home-section {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(8,203,208,.10), transparent 35%),
+        var(--surface-soft);
+    }
+
+    .home-tools-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .home-tools-heading .section-heading {
+      margin-bottom: 0;
+    }
+
+    .home-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .home-tool-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform .22s, box-shadow .22s,
+                  border-color .22s;
+    }
+
+    .home-tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .home-tool-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: 1.35rem;
+    }
+
+    .home-tool-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .home-tool-card p {
+      color: var(--muted);
+      font-size: .85rem;
+      flex: 1;
+    }
+
+    .home-tool-card small {
+      margin-top: 15px;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .home-tools-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 27px;
+      padding: 23px 25px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .home-tools-footer p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .home-tools-footer strong {
+      color: var(--text);
+    }
+
+    .home-tool-tag {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: var(--accent-dark);
+      font-size: .7rem;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+
+    .preview-card {
+      text-decoration: none;
+    }
+
+    @media(max-width:760px) {
+      .home-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .home-tools-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media(max-width:500px) {
+      .home-tools-grid,
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-tools-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="site-header">
   <nav class="navbar container" aria-label="Main navigation">
+
     <a href="index.html" class="brand">
-      <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
+      <img src="assets/images/logo.jpg"
+        alt="SM logo" class="brand-logo">
       <span>Sitanshu <strong>Maurya.</strong></span>
     </a>
 
@@ -30,41 +182,54 @@
     </button>
 
     <div class="nav-links" id="navLinks">
-      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html" class="nav-link active">Home</a>
       <a href="about.html" class="nav-link">About</a>
       <a href="projects.html" class="nav-link">Projects</a>
       <a href="thoughts.html" class="nav-link">Thoughts</a>
+      <a href="tools.html" class="nav-link">Tools</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
 
     <button class="theme-toggle" id="themeToggle"
-      aria-label="Switch colour theme" title="Toggle dark mode">
+      aria-label="Switch colour theme"
+      title="Toggle dark mode">
       <span id="themeIcon">☾</span>
     </button>
+
   </nav>
 </header>
 
 <main>
+
+  <!-- HERO -->
+
   <section class="hero section" id="home">
     <div class="container hero-grid">
+
       <div class="hero-content reveal">
+
         <p class="eyebrow">
           <span class="status-dot"></span>
           PERSONAL WEBSITE & PORTFOLIO
         </p>
 
-        <h1>Hi, I'm<br><span class="accent-text">Sitanshu Maurya.</span></h1>
+        <h1>
+          Hi, I'm<br>
+          <span class="accent-text">Sitanshu Maurya.</span>
+        </h1>
 
         <p class="hero-description">
-          I'm a Mechanical Engineering student at Government Engineering
-          College, Valsad. This is my space to share what I learn,
-          what I create, and the things I explore along the way.
+          I'm a Mechanical Engineering student at Government
+          Engineering College, Valsad. This is my space to share
+          what I learn, what I create, and the things I explore
+          along the way.
         </p>
 
         <div class="hero-actions">
           <a href="projects.html" class="btn btn-primary">
             Explore my work <span>↗</span>
           </a>
+
           <a href="about.html" class="btn btn-outline">
             More about me
           </a>
@@ -74,13 +239,16 @@
           <span class="note-line"></span>
           Learning, creating and moving forward.
         </div>
+
       </div>
 
       <div class="hero-visual reveal">
+
         <div class="photo-frame">
           <img src="assets/images/profile.jpg"
             alt="Portrait photograph of Sitanshu Maurya"
             class="hero-photo">
+
           <div class="photo-caption">
             <span class="caption-dot"></span>
             A little corner of my world
@@ -98,6 +266,7 @@
         </div>
 
         <div class="hero-circle"></div>
+
       </div>
     </div>
 
@@ -108,50 +277,71 @@
     </div>
   </section>
 
+
+  <!-- ABOUT PREVIEW -->
+
   <section class="section about-section">
     <div class="container">
+
       <div class="section-heading reveal">
         <p class="eyebrow">A LITTLE INTRODUCTION</p>
         <h2>A bit about <span class="accent-text">me.</span></h2>
       </div>
 
       <div class="about-grid">
+
         <div class="about-image-wrap reveal">
           <img src="assets/images/moment-2.jpg"
-            alt="Portrait photograph"
+            alt="A personal photograph"
             class="about-photo" loading="lazy">
+
           <span class="image-label">A moment, captured.</span>
         </div>
 
         <div class="about-copy reveal">
+
           <p class="large-copy">
             I'm a student who enjoys learning about the world
             from different perspectives.
           </p>
+
           <p>
-            My academic journey is in Mechanical Engineering, but my
-            interests go beyond the classroom. I enjoy exploring science,
-            technology, psychology, books and creative work.
+            My academic journey is in Mechanical Engineering,
+            but my interests go beyond the classroom. I enjoy
+            exploring science, technology, psychology, books
+            and creative work.
           </p>
+
           <a href="about.html" class="text-link">
             Get to know me <span>→</span>
           </a>
+
         </div>
       </div>
     </div>
   </section>
 
+
+  <!-- EXPLORE WEBSITE -->
+
   <section class="section">
     <div class="container">
+
       <div class="section-heading reveal">
         <p class="eyebrow">EXPLORE</p>
-        <h2>Discover different <span class="accent-text">sides.</span></h2>
+
+        <h2>
+          Discover different
+          <span class="accent-text">sides.</span>
+        </h2>
+
         <p class="section-subtitle">
           Each page has its own space. Choose where you'd like to begin.
         </p>
       </div>
 
       <div class="preview-grid">
+
         <a href="about.html" class="preview-card reveal">
           <span>01 / ABOUT</span>
           <h3>My background</h3>
@@ -169,84 +359,227 @@
           <h3>Ideas & articles</h3>
           <p>Reading notes, topics and ideas worth exploring.</p>
         </a>
+
+        <a href="tools.html" class="preview-card reveal">
+          <span>04 / UTILITY HUB</span>
+          <h3>Useful online tools</h3>
+          <p>Explore simple tools designed to make everyday digital tasks easier.</p>
+        </a>
+
       </div>
     </div>
   </section>
 
+
+  <!-- UTILITY HUB FEATURE -->
+
+  <section class="section tools-home-section" id="utility-hub">
+
+    <div class="container">
+
+      <div class="home-tools-heading">
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">
+            THE UTILITY HUB
+          </p>
+
+          <h2>
+            Small tools.<br>
+            <span class="accent-text">Useful solutions.</span>
+          </h2>
+
+          <p class="section-subtitle">
+            A growing collection of free tools for everyday
+            digital tasks, productivity and learning.
+          </p>
+        </div>
+
+        <a href="tools.html" class="btn btn-outline reveal">
+          Explore all tools ↗
+        </a>
+
+      </div>
+
+
+      <div class="home-tools-grid">
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">¶</span>
+          <span class="home-tool-tag">TEXT & WRITING</span>
+          <h3>Word Counter</h3>
+          <p>Count words, characters, sentences and reading time.</p>
+          <small>Explore tool →</small>
+        </a>
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">▤</span>
+          <span class="home-tool-tag">PDF & DOCUMENTS</span>
+          <h3>PDF Tools</h3>
+          <p>Explore document conversion, merging and editing tools.</p>
+          <small>Explore tools →</small>
+        </a>
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">▧</span>
+          <span class="home-tool-tag">IMAGE & QR</span>
+          <h3>Image Resizer</h3>
+          <p>Explore image resizing and other image utilities.</p>
+          <small>Explore tool →</small>
+        </a>
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">▦</span>
+          <span class="home-tool-tag">IMAGE & QR</span>
+          <h3>QR Code Generator</h3>
+          <p>Explore QR code creation for links and text.</p>
+          <small>Explore tool →</small>
+        </a>
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">⇌</span>
+          <span class="home-tool-tag">EVERYDAY</span>
+          <h3>Unit Converter</h3>
+          <p>Explore common length, mass and temperature conversions.</p>
+          <small>Explore tool →</small>
+        </a>
+
+        <a href="tools.html" class="home-tool-card reveal">
+          <span class="home-tool-icon">◷</span>
+          <span class="home-tool-tag">PRODUCTIVITY</span>
+          <h3>Pomodoro Timer</h3>
+          <p>Explore focused study sessions and break planning.</p>
+          <small>Explore tool →</small>
+        </a>
+
+      </div>
+
+
+      <div class="home-tools-footer reveal">
+
+        <div>
+          <strong>A useful little corner of the internet.</strong>
+          <p>
+            More tools and features will be added as the collection grows.
+          </p>
+        </div>
+
+        <a href="tools.html" class="btn btn-primary">
+          Visit Utility Hub ↗
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT CTA -->
+
   <section class="section">
     <div class="container page-cta reveal">
+
       <p class="eyebrow">LET'S CONNECT</p>
-      <h2>Thanks for stopping <span class="accent-text">by.</span></h2>
+
+      <h2>
+        Thanks for stopping
+        <span class="accent-text">by.</span>
+      </h2>
+
       <p>
         Take a look around, explore my work or get in touch.
       </p>
+
       <a href="contact.html" class="btn btn-primary">
         Visit contact page ↗
       </a>
+
     </div>
   </section>
+
 </main>
 
-  <section class="rating-section">
+
+<!-- RATING SECTION -->
+
+<section class="rating-section">
   <div class="rating-widget">
 
-  <div class="rating-heading">
-    <span class="rating-eyebrow">YOUR FEEDBACK MATTERS</span>
-    <h2>Your experience matters.</h2>
-    <p>What did you think of this website?</p>
-  </div>
-
-  <div class="rating-criterion" data-criterion="design">
-    <div>
-      <h3>Visual design</h3>
-      <p>Colours, layout and appearance</p>
+    <div class="rating-heading">
+      <span class="rating-eyebrow">YOUR FEEDBACK MATTERS</span>
+      <h2>Your experience matters.</h2>
+      <p>What did you think of this website?</p>
     </div>
-    <div class="rating-stars"></div>
-  </div>
 
-  <div class="rating-criterion" data-criterion="content">
-    <div>
-      <h3>Content quality</h3>
-      <p>Information and usefulness</p>
+    <div class="rating-criterion" data-criterion="design">
+      <div>
+        <h3>Visual design</h3>
+        <p>Colours, layout and appearance</p>
+      </div>
+      <div class="rating-stars"></div>
     </div>
-    <div class="rating-stars"></div>
-  </div>
 
-  <div class="rating-criterion" data-criterion="experience">
-    <div>
-      <h3>User experience</h3>
-      <p>Navigation and ease of use</p>
+    <div class="rating-criterion" data-criterion="content">
+      <div>
+        <h3>Content quality</h3>
+        <p>Information and usefulness</p>
+      </div>
+      <div class="rating-stars"></div>
     </div>
-    <div class="rating-stars"></div>
-  </div>
 
-  <button class="rating-submit" disabled>
-    Submit your rating →
-  </button>
-
-  <p class="rating-message" role="status"></p>
-
-  <div class="rating-summary">
-    <div>
-      <strong class="rating-average">—</strong>
-      <span>/ 5</span>
+    <div class="rating-criterion" data-criterion="experience">
+      <div>
+        <h3>User experience</h3>
+        <p>Navigation and ease of use</p>
+      </div>
+      <div class="rating-stars"></div>
     </div>
-    <p>
-      <span class="rating-count">0</span>
-      visitor ratings
-    </p>
-  </div>
+
+    <button class="rating-submit" disabled>
+      Submit your rating →
+    </button>
+
+    <p class="rating-message" role="status"></p>
+
+    <div class="rating-summary">
+      <div>
+        <strong class="rating-average">—</strong>
+        <span>/ 5</span>
+      </div>
+
+      <p>
+        <span class="rating-count">0</span>
+        visitor ratings
+      </p>
+    </div>
 
   </div>
-  </section>
+</section>
+
+
+<!-- FOOTER -->
+
 <footer class="site-footer">
   <div class="container footer-content">
-    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
+
+    <a href="index.html" class="footer-brand">
+      Sitanshu Maurya.
+    </a>
+
     <p>Made with care, curiosity and a little bit of code.</p>
-    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
+
+    <span>
+      © <span id="currentYear"></span> Sitanshu Maurya
+    </span>
+
   </div>
 </footer>
+
+
+<!-- RATING SYSTEM -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/rating.js"></script>
+
 </body>
 </html>
