@@ -1,3 +1,4 @@
+
 (() => {
   const SUPABASE_URL =
     "https://bbyutzjshczlbroshfrp.supabase.co";
@@ -23,6 +24,11 @@
   const average = widget.querySelector(".rating-average");
   const count = widget.querySelector(".rating-count");
 
+  if (!submit || !message || !average || !count) {
+    console.error("Rating widget HTML elements are missing.");
+    return;
+  }
+
   const ratings = {
     design: 0,
     content: 0,
@@ -35,6 +41,11 @@
   widget.querySelectorAll(".rating-criterion").forEach(row => {
     const category = row.dataset.criterion;
     const container = row.querySelector(".rating-stars");
+
+    if (!Object.prototype.hasOwnProperty.call(ratings, category) ||
+        !container) {
+      return;
+    }
 
     for (let n = 1; n <= 5; n++) {
       const star = document.createElement("button");
@@ -64,37 +75,47 @@
     }
   });
 
-  // LOAD PUBLIC SUMMARY
+  submit.disabled = true;
+
+  // LOAD PUBLIC RATING SUMMARY
   async function loadSummary() {
-    const { data, error } =
-      await db.rpc("get_website_rating");
+    try {
+      const { data, error } =
+        await db.rpc("get_website_rating");
 
-    if (error) {
+      if (error) throw error;
+
+      const result = Array.isArray(data) ? data[0] : data;
+
+      if (!result) {
+        count.textContent = "0";
+        average.textContent = "—";
+        return;
+      }
+
+      const total = Number(result.total_ratings);
+      const score = Number(result.overall_average);
+
+      count.textContent =
+        Number.isFinite(total) ? total.toLocaleString() : "0";
+
+      average.textContent =
+        total > 0 && Number.isFinite(score)
+          ? score.toFixed(1)
+          : "—";
+
+    } catch (error) {
       console.error("Summary error:", error);
-      return;
     }
-
-    const result = Array.isArray(data) ? data[0] : data;
-
-    if (!result) return;
-
-    const total = Number(result.total_ratings);
-    const score = Number(result.overall_average);
-
-    count.textContent = total.toLocaleString();
-
-    average.textContent =
-      total > 0 && Number.isFinite(score)
-        ? score.toFixed(1)
-        : "—";
   }
 
-  // SUBMIT RATING THROUGH EDGE FUNCTION
+  // SUBMIT RATING THROUGH SUPABASE EDGE FUNCTION
   submit.addEventListener("click", async () => {
     if (submitted) return;
 
     if (!Object.values(ratings).every(value => value >= 1)) {
-      message.textContent = "Please rate all three categories.";
+      message.textContent =
+        "Please rate all three categories.";
       return;
     }
 
@@ -102,29 +123,35 @@
     message.textContent = "Submitting your rating...";
 
     try {
-      const response = await fetch(`${SUPABASE_URL}/functions/v1/clever-endpoint`, {,
+      const response = await fetch(
+        `${SUPABASE_URL}/functions/v1/clever-endpoint`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
           },
           body: JSON.stringify(ratings)
         }
       );
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (response.status === 409) {
         submitted = true;
+
         message.textContent =
           "This internet connection has already submitted a rating.";
+
         return;
       }
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Rating submission failed."
+          result.error ||
+          result.message ||
+          `Rating submission failed (${response.status}).`
         );
       }
 
@@ -136,7 +163,7 @@
       await loadSummary();
 
     } catch (error) {
-      console.error("Rating error:", error);
+      console.error("Rating submission error:", error);
 
       message.textContent =
         error.message || "Something went wrong. Please try again.";
@@ -145,5 +172,7 @@
     }
   });
 
+  // INITIALIZE
   loadSummary();
+
 })();
