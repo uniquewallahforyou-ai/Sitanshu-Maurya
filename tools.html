@@ -577,9 +577,8 @@
             <h3>Word Counter</h3>
             <p>Count words, characters, sentences, paragraphs and reading time.</p>
 
-            <button class="tool-button" type="button"
-              onclick="openWordCounter()">
-              Use Tool →
+            <button class="tool-button" type="button" id="openWordCounterBtn">
+  Use Tool →
             </button>
 
           </article>
@@ -755,10 +754,12 @@
 </footer>
 
 <!-- SEARCH AND FILTER SCRIPT -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  // ELEMENTS
+        
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // SEARCH AND FILTER
   const search = document.getElementById("toolSearch");
   const filters = document.querySelectorAll(".tool-filter");
   const cards = document.querySelectorAll(".tool-card");
@@ -767,199 +768,141 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let activeFilter = "all";
 
-  // SEARCH AND CATEGORY FILTER
   function filterTools() {
     const query = search.value.toLowerCase().trim();
-    let visibleCount = 0;
+    let count = 0;
 
-    cards.forEach(function (card) {
+    cards.forEach(card => {
       const category = card.dataset.category;
-      const searchText =
+      const text = (
         (card.dataset.search || "") + " " +
-        (card.querySelector("h3")?.textContent || "") + " " +
-        (card.querySelector("p")?.textContent || "");
+        card.textContent
+      ).toLowerCase();
 
-      const matchesCategory =
-        activeFilter === "all" || category === activeFilter;
-
-      const matchesSearch =
-        searchText.toLowerCase().includes(query);
-
-      const visible = matchesCategory && matchesSearch;
+      const visible =
+        (activeFilter === "all" || category === activeFilter) &&
+        text.includes(query);
 
       card.hidden = !visible;
-
-      if (visible) visibleCount++;
+      if (visible) count++;
     });
 
-    groups.forEach(function (group) {
-      const visibleCards = group.querySelectorAll(
-        ".tool-card:not([hidden])"
-      );
-
-      group.hidden = visibleCards.length === 0;
+    groups.forEach(group => {
+      group.hidden =
+        group.querySelectorAll(".tool-card:not([hidden])").length === 0;
     });
 
-    empty.style.display = visibleCount === 0 ? "block" : "none";
+    empty.style.display = count === 0 ? "block" : "none";
   }
 
-  if (search) {
-    search.addEventListener("input", filterTools);
-  }
+  search?.addEventListener("input", filterTools);
 
-  filters.forEach(function (button) {
-    button.addEventListener("click", function () {
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
 
-      filters.forEach(function (filter) {
-        const active = filter === button;
-        filter.classList.toggle("active", active);
-        filter.setAttribute("aria-pressed", active);
+      filters.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
       });
 
       filterTools();
     });
   });
 
-  // WORD COUNTER ELEMENTS
-  const wordSection = document.getElementById("wordCounterTool");
-  const wordInput = document.getElementById("wordInput");
-  const openButton = document.querySelector(
-    '[onclick="openWordCounter()"]'
-  );
+  // WORD COUNTER
+  const section = document.getElementById("wordCounterTool");
+  const input = document.getElementById("wordInput");
 
-  const wordCount = document.getElementById("wordCount");
-  const charCount = document.getElementById("charCount");
-  const charNoSpace = document.getElementById("charNoSpace");
-  const sentenceCount = document.getElementById("sentenceCount");
-  const paragraphCount = document.getElementById("paragraphCount");
-  const readingTime = document.getElementById("readingTime");
+  const openButton = document.getElementById("openWordCounterBtn");
+  const closeButton = section?.querySelector(".tool-panel-heading button");
 
-  // OPEN WORD COUNTER
   function openWordCounter() {
-    if (!wordSection) return;
+    if (!section || !input) return;
 
-    wordSection.hidden = false;
-
-    wordSection.scrollIntoView({
+    section.hidden = false;
+    section.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
 
-    if (wordInput) {
-      wordInput.focus({ preventScroll: true });
-    }
+    input.focus({ preventScroll: true });
   }
 
-  // Keep compatibility with the existing HTML onclick
-  window.openWordCounter = openWordCounter;
+  function closeWordCounter() {
+    if (!section) return;
 
-  // CLOSE WORD COUNTER
-  window.closeWordCounter = function () {
-    if (!wordSection) return;
+    section.hidden = true;
+    openButton?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
 
-    wordSection.hidden = true;
+  openButton?.addEventListener("click", openWordCounter);
+  closeButton?.addEventListener("click", closeWordCounter);
 
-    const card = document.querySelector(
-      '.tool-card[data-search*="word counter"]'
-    );
+  // LIVE STATISTICS
+  function updateCounts() {
+    const text = input.value;
+    const trimmed = text.trim();
 
-    if (card) {
-      card.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-    }
-  };
-
-  // LIVE WORD COUNT
-  function updateWordCount() {
-    const text = wordInput.value;
-
-    const words = text.trim()
-      ? text.trim().split(/\s+/).length
-      : 0;
-
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
     const characters = text.length;
-
-    const charactersWithoutSpaces =
-      text.replace(/\s/g, "").length;
-
-    const sentences = text.trim()
-      ? (text.match(/[.!?]+(?=\s|$)/g) || []).length
+    const noSpaces = text.replace(/\s/g, "").length;
+    const sentences = trimmed
+      ? (trimmed.match(/[.!?]+(?=\s|$)/g) || []).length
       : 0;
-
-    const paragraphs = text.trim()
-      ? text.trim().split(/\n\s*\n/).filter(Boolean).length
+    const paragraphs = trimmed
+      ? trimmed.split(/\n\s*\n/).filter(Boolean).length
       : 0;
+    const minutes = words ? Math.max(1, Math.ceil(words / 200)) : 0;
 
-    const minutes = words === 0
-      ? 0
-      : Math.max(1, Math.ceil(words / 200));
-
-    wordCount.textContent = words;
-    charCount.textContent = characters;
-    charNoSpace.textContent = charactersWithoutSpaces;
-    sentenceCount.textContent = sentences;
-    paragraphCount.textContent = paragraphs;
-    readingTime.textContent = minutes + " min";
+    document.getElementById("wordCount").textContent = words;
+    document.getElementById("charCount").textContent = characters;
+    document.getElementById("charNoSpace").textContent = noSpaces;
+    document.getElementById("sentenceCount").textContent = sentences;
+    document.getElementById("paragraphCount").textContent = paragraphs;
+    document.getElementById("readingTime").textContent = minutes + " min";
   }
 
-  if (wordInput) {
-    wordInput.addEventListener("input", updateWordCount);
-  }
+  input?.addEventListener("input", updateCounts);
 
-  // COPY TEXT
-  const copyButton = document.getElementById("copyText");
+  // COPY
+  document.getElementById("copyText")?.addEventListener("click", async () => {
+    if (!input.value.trim()) {
+      alert("Please enter some text first.");
+      return;
+    }
 
-  if (copyButton) {
-    copyButton.addEventListener("click", async function () {
-      const text = wordInput.value;
+    try {
+      await navigator.clipboard.writeText(input.value);
+      alert("Text copied successfully!");
+    } catch (error) {
+      input.select();
+      document.execCommand("copy");
+      alert("Text copied!");
+    }
+  });
 
-      if (!text.trim()) {
-        copyButton.textContent = "Nothing to copy";
-        setTimeout(() => {
-          copyButton.textContent = "Copy Text";
-        }, 1500);
-        return;
-      }
+  // CLEAR
+  document.getElementById("clearText")?.addEventListener("click", () => {
+    input.value = "";
+    updateCounts();
+    input.focus();
+  });
 
-      try {
-        await navigator.clipboard.writeText(text);
-        copyButton.textContent = "Copied!";
-
-      } catch (error) {
-        wordInput.select();
-        document.execCommand("copy");
-        copyButton.textContent = "Copied!";
-      }
-
-      setTimeout(() => {
-        copyButton.textContent = "Copy Text";
-      }, 1800);
-    });
-  }
-
-  // CLEAR TEXT
-  const clearButton = document.getElementById("clearText");
-
-  if (clearButton) {
-    clearButton.addEventListener("click", function () {
-      wordInput.value = "";
-      updateWordCount();
-      wordInput.focus();
-    });
-  }
-
-  // CURRENT YEAR
+  // FOOTER YEAR
   const year = document.getElementById("currentYear");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
 });
 </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
