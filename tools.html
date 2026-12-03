@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
   <style>
     .tools-hero {
       padding: 82px 0 55px;
@@ -1028,6 +1029,113 @@
     font-size: 19px;
   }
     }
+  /* PDF MERGER & SPLITTER */
+
+.pdf-tool-container {
+  max-width: 700px;
+  margin: 25px auto;
+  display: grid;
+  gap: 20px;
+}
+
+.pdf-upload-box,
+.pdf-operation-box,
+.pdf-download-box {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.pdf-upload-box h3,
+.pdf-operation-box h3,
+.pdf-download-box h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+.pdf-upload-box p,
+.pdf-download-box p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pdf-upload-box input,
+.pdf-operation-box input,
+.pdf-operation-box select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.pdf-operation-box label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pdf-operation-box small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.pdf-file-list {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pdf-file-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pdf-file-item:last-child {
+  border-bottom: none;
+}
+
+#processPDFBtn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+#pdfStatus {
+  min-height: 20px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.pdf-download-box {
+  text-align: center;
+}
+
+.pdf-download-box a {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+}
+
+@media (max-width: 500px) {
+  .pdf-upload-box,
+  .pdf-operation-box,
+  .pdf-download-box {
+    padding: 16px;
+  }
+  }
   </style>
 </head>
 
@@ -1145,13 +1253,21 @@
             <span class="tool-status">In development</span>
           </article>
 
-          <article class="tool-card" data-category="documents"
-            data-search="pdf merger splitter combine separate pages">
-            <span class="tool-icon">▤</span>
-            <h3>PDF Merger & Splitter</h3>
-            <p>Combine PDF files or separate selected pages into a new file.</p>
-            <span class="tool-status">In development</span>
-          </article>
+          <!-- PDF MERGER & SPLITTER -->
+<article class="tool-card" data-category="documents"
+  data-search="pdf merger splitter combine extract pages documents">
+
+  <span class="tool-icon">📄</span>
+  <h3>PDF Merger & Splitter</h3>
+  <p>Combine PDF files or extract selected pages.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openPDFToolBtn">
+    Use Tool →
+  </button>
+
+</article>
 
           <article class="tool-card" data-category="documents"
             data-search="pdf editor annotate rotate pages">
@@ -1860,6 +1976,76 @@
         </button>
       </div>
 
+    </div>
+
+  </div>
+</section>
+  <!-- PDF MERGER & SPLITTER -->
+<section class="tool-panel" id="pdfTool" hidden>
+
+  <div class="tool-panel-header">
+    <div>
+      <span class="tool-status">Free Tool</span>
+      <h2>PDF Merger & Splitter</h2>
+      <p>Combine multiple PDFs or extract selected pages.</p>
+    </div>
+
+    <button class="tool-close" type="button" id="closePDFToolBtn">
+      ✕
+    </button>
+  </div>
+
+  <div class="pdf-tool-container">
+
+    <div class="pdf-upload-box">
+      <h3>Select PDF Files</h3>
+      <p>Select one or more PDF files from your device.</p>
+
+      <input
+        type="file"
+        id="pdfFilesInput"
+        accept="application/pdf,.pdf"
+        multiple
+      >
+
+      <div id="pdfFileList" class="pdf-file-list">
+        No files selected.
+      </div>
+    </div>
+
+    <div class="pdf-operation-box">
+      <h3>Choose Operation</h3>
+
+      <label for="pdfOperation">PDF Operation</label>
+      <select id="pdfOperation">
+        <option value="merge">Merge PDFs</option>
+        <option value="split">Extract Pages from First PDF</option>
+      </select>
+
+      <div id="pdfSplitOptions" hidden>
+        <label for="pdfPageRange">Pages to Extract</label>
+        <input
+          type="text"
+          id="pdfPageRange"
+          placeholder="Example: 1-3, 5, 8-10"
+        >
+        <small>Enter page numbers separated by commas or ranges.</small>
+      </div>
+
+      <button type="button" id="processPDFBtn" class="tool-button">
+        Process PDF
+      </button>
+
+      <p id="pdfStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="pdf-download-box" id="pdfDownloadBox" hidden>
+      <h3>PDF Ready!</h3>
+      <p>Your processed PDF is ready to download.</p>
+
+      <a id="downloadPDFLink" class="tool-button" download="processed.pdf">
+        Download PDF
+      </a>
     </div>
 
   </div>
@@ -3046,6 +3232,224 @@ document.getElementById("deleteFlashcardBtn").addEventListener("click", () => {
 });
 
 renderFlashcard();
+  // --------------------------------
+// PDF MERGER & SPLITTER
+// --------------------------------
+
+const pdfTool = document.getElementById("pdfTool");
+const openPDFToolBtn = document.getElementById("openPDFToolBtn");
+const closePDFToolBtn = document.getElementById("closePDFToolBtn");
+
+const pdfFilesInput = document.getElementById("pdfFilesInput");
+const pdfFileList = document.getElementById("pdfFileList");
+const pdfOperation = document.getElementById("pdfOperation");
+const pdfSplitOptions = document.getElementById("pdfSplitOptions");
+const pdfPageRange = document.getElementById("pdfPageRange");
+const processPDFBtn = document.getElementById("processPDFBtn");
+const pdfStatus = document.getElementById("pdfStatus");
+const pdfDownloadBox = document.getElementById("pdfDownloadBox");
+const downloadPDFLink = document.getElementById("downloadPDFLink");
+
+let processedPDFUrl = null;
+
+if (openPDFToolBtn) {
+  openPDFToolBtn.addEventListener("click", () => {
+    pdfTool.hidden = false;
+
+    pdfTool.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+if (closePDFToolBtn) {
+  closePDFToolBtn.addEventListener("click", () => {
+    pdfTool.hidden = true;
+  });
+}
+
+function clearPDFDownload() {
+  if (processedPDFUrl) {
+    URL.revokeObjectURL(processedPDFUrl);
+    processedPDFUrl = null;
+  }
+
+  pdfDownloadBox.hidden = true;
+  downloadPDFLink.removeAttribute("href");
+}
+
+pdfOperation.addEventListener("change", () => {
+  pdfSplitOptions.hidden = pdfOperation.value !== "split";
+  pdfStatus.textContent = "";
+  clearPDFDownload();
+});
+
+pdfFilesInput.addEventListener("change", () => {
+  const files = Array.from(pdfFilesInput.files);
+
+  clearPDFDownload();
+
+  if (files.length === 0) {
+    pdfFileList.textContent = "No files selected.";
+    return;
+  }
+
+  pdfFileList.innerHTML = "";
+
+  files.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "pdf-file-item";
+
+    const size = (file.size / (1024 * 1024)).toFixed(2);
+
+    item.textContent = `${index + 1}. ${file.name} (${size} MB)`;
+
+    pdfFileList.appendChild(item);
+  });
+
+  pdfStatus.textContent = `${files.length} PDF file(s) selected.`;
+});
+
+function parsePDFPageRange(range, totalPages) {
+  const pages = [];
+
+  const parts = range.split(",").map(part => part.trim());
+
+  if (!range.trim() || parts.some(part => !part)) {
+    throw new Error("Enter a valid page range.");
+  }
+
+  for (const part of parts) {
+    const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+
+    if (!match) {
+      throw new Error("Invalid page range. Example: 1-3, 5, 8-10");
+    }
+
+    const start = Number(match[1]);
+    const end = match[2] ? Number(match[2]) : start;
+
+    if (
+      start < 1 ||
+      end < start ||
+      end > totalPages
+    ) {
+      throw new Error(`Pages must be between 1 and ${totalPages}.`);
+    }
+
+    for (let page = start; page <= end; page++) {
+      if (pages.includes(page - 1)) {
+        throw new Error("A page has been selected more than once.");
+      }
+
+      pages.push(page - 1);
+    }
+  }
+
+  return pages;
+}
+
+async function processPDF() {
+  const files = Array.from(pdfFilesInput.files);
+
+  if (files.length === 0) {
+    pdfStatus.textContent = "Please select PDF files first.";
+    return;
+  }
+
+  if (!window.PDFLib) {
+    pdfStatus.textContent = "PDF library not loaded. Check your internet connection and refresh.";
+    return;
+  }
+
+  if (files.some(file => !file.name.toLowerCase().endsWith(".pdf"))) {
+    pdfStatus.textContent = "Please select valid PDF files.";
+    return;
+  }
+
+  clearPDFDownload();
+
+  processPDFBtn.disabled = true;
+  processPDFBtn.textContent = "Processing...";
+  pdfStatus.textContent = "Please wait while your PDF is processed.";
+
+  try {
+    const { PDFDocument } = PDFLib;
+    const newPDF = await PDFDocument.create();
+
+    if (pdfOperation.value === "merge") {
+
+      for (const file of files) {
+        const bytes = await file.arrayBuffer();
+
+        const sourcePDF = await PDFDocument.load(bytes);
+        const pageIndices = sourcePDF.getPageIndices();
+
+        const copiedPages = await newPDF.copyPages(
+          sourcePDF,
+          pageIndices
+        );
+
+        copiedPages.forEach(page => newPDF.addPage(page));
+      }
+
+    } else {
+
+      const bytes = await files[0].arrayBuffer();
+      const sourcePDF = await PDFDocument.load(bytes);
+
+      const totalPages = sourcePDF.getPageCount();
+
+      const selectedPages = parsePDFPageRange(
+        pdfPageRange.value,
+        totalPages
+      );
+
+      const copiedPages = await newPDF.copyPages(
+        sourcePDF,
+        selectedPages
+      );
+
+      copiedPages.forEach(page => newPDF.addPage(page));
+    }
+
+    const pdfBytes = await newPDF.save();
+
+    const pdfBlob = new Blob(
+      [pdfBytes],
+      { type: "application/pdf" }
+    );
+
+    processedPDFUrl = URL.createObjectURL(pdfBlob);
+
+    downloadPDFLink.href = processedPDFUrl;
+
+    downloadPDFLink.download =
+      pdfOperation.value === "merge"
+        ? "merged-document.pdf"
+        : "extracted-pages.pdf";
+
+    pdfDownloadBox.hidden = false;
+
+    pdfStatus.textContent = "PDF processed successfully!";
+    pdfDownloadBox.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+  } catch (error) {
+    console.error("PDF processing error:", error);
+
+    pdfStatus.textContent =
+      error.message || "Unable to process this PDF.";
+  } finally {
+    processPDFBtn.disabled = false;
+    processPDFBtn.textContent = "Process PDF";
+  }
+}
+
+processPDFBtn.addEventListener("click", processPDF);
 });
 </script>
 
