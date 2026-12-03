@@ -389,17 +389,20 @@ if (contactForm) {
 
   if (!countElement) return;
 
-  // Make the number interactive
+  // Clickable visitor number
   countElement.style.cursor = "pointer";
   countElement.setAttribute("role", "button");
   countElement.setAttribute("tabindex", "0");
   countElement.setAttribute("aria-label", "Visitor count");
 
-  let thankYouMessage = document.getElementById("visitorThankYou");
+  // Thank-you message
+  let thankYouMessage =
+    document.getElementById("visitorThankYou");
 
   if (!thankYouMessage) {
     thankYouMessage = document.createElement("div");
     thankYouMessage.id = "visitorThankYou";
+
     thankYouMessage.textContent =
       "✨ You made this little corner of the internet brighter. Thank you for visiting! 💙";
 
@@ -422,13 +425,17 @@ if (contactForm) {
   }
 
   function toggleThankYou() {
+    const isHidden =
+      thankYouMessage.style.display === "none";
+
     thankYouMessage.style.display =
-      thankYouMessage.style.display === "none"
-        ? "block"
-        : "none";
+      isHidden ? "block" : "none";
   }
 
-  countElement.addEventListener("click", toggleThankYou);
+  countElement.addEventListener(
+    "click",
+    toggleThankYou
+  );
 
   countElement.addEventListener("keydown", function (event) {
     if (event.key === "Enter" || event.key === " ") {
@@ -438,17 +445,36 @@ if (contactForm) {
   });
 
   try {
-    // Get or create a valid UUID visitor ID
-let visitorId = localStorage.getItem("sitanshu_visitor_uuid");
+    // Generate a UUID compatible with older browsers
+    function createVisitorUUID() {
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"
+        .replace(/[xy]/g, function (character) {
+          const random = Math.random() * 16 | 0;
+          const value =
+            character === "x"
+              ? random
+              : (random & 3 | 8);
 
-if (!visitorId) {
-  visitorId = crypto.randomUUID();
+          return value.toString(16);
+        });
+    }
 
-  localStorage.setItem(
-    "sitanshu_visitor_uuid",
-    visitorId
-  );
-}
+    // Reuse a valid saved visitor ID
+    let visitorId = localStorage.getItem(
+      "sitanshu_visitor_uuid"
+    );
+
+    const uuidPattern =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+    if (!visitorId || !uuidPattern.test(visitorId)) {
+      visitorId = createVisitorUUID();
+
+      localStorage.setItem(
+        "sitanshu_visitor_uuid",
+        visitorId
+      );
+    }
 
     const headers = {
       "Content-Type": "application/json",
@@ -456,7 +482,7 @@ if (!visitorId) {
       "Authorization": `Bearer ${SUPABASE_KEY}`
     };
 
-    // Register visitor
+    // Register unique visitor
     const registerResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
       {
@@ -469,13 +495,10 @@ if (!visitorId) {
     );
 
     if (!registerResponse.ok) {
-      throw new Error(
-        "Registration failed: " +
-        await registerResponse.text()
-      );
+      throw new Error(await registerResponse.text());
     }
 
-    // Get total unique visitors
+    // Fetch total visitor count
     const countResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
       {
@@ -486,26 +509,21 @@ if (!visitorId) {
     );
 
     if (!countResponse.ok) {
-      throw new Error(
-        "Count failed: " +
-        await countResponse.text()
-      );
+      throw new Error(await countResponse.text());
     }
 
     const total = Number(await countResponse.json());
 
     if (!Number.isFinite(total)) {
-      throw new Error("Invalid visitor count received.");
+      throw new Error("Invalid visitor count.");
     }
 
     countElement.textContent =
       total.toLocaleString("en-IN");
 
-} catch (error) {
-  console.error("Visitor Counter Error:", error);
-  countElement.textContent = "--";
-
-  alert("Visitor Counter Error:\n" + error.message);
+  } catch (error) {
+    console.error("Visitor Counter Error:", error);
+    countElement.textContent = "--";
   }
 })();
 
