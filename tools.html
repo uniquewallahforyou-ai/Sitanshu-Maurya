@@ -1233,6 +1233,20 @@
 .compression-option small {
   color: var(--muted);
 }
+  .compression-preview {
+  margin: 15px 0;
+  padding: 15px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.compression-preview p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
   </style>
 </head>
 
@@ -2236,6 +2250,11 @@
     <p id="pdfCompressorStatus" class="pdf-compressor-status"></p>
 
   </div>
+  <!-- COMPRESSION PREVIEW -->
+<div id="compressionPreview" class="compression-preview">
+  <strong>Compression guide</strong>
+  <p>Select a compression level to see its description.</p>
+</div>
 </section>
 </main>
 
@@ -3676,6 +3695,24 @@ const compressionSettings = {
   low: { scale: 1.5, quality: 0.85 },
   medium: { scale: 1.2, quality: 0.65 },
   high: { scale: 0.9, quality: 0.40 }
+// COMPRESSION LEVEL PREVIEW
+
+const compressionPreview = document.getElementById("compressionPreview");
+
+const compressionDescriptions = {
+  low: "<strong>Low Compression</strong><p>Higher image quality with a larger output file.</p>",
+  medium: "<strong>Recommended Compression</strong><p>A balance between image quality and file size.</p>",
+  high: "<strong>High Compression</strong><p>Lower image quality with a smaller output file.</p>"
+};
+
+document.querySelectorAll('input[name="compressionLevel"]').forEach(option => {
+  option.addEventListener("change", () => {
+    if (compressionPreview) {
+      compressionPreview.innerHTML =
+        compressionDescriptions[option.value];
+    }
+  });
+});
 };
 
 function formatPDFSize(bytes) {
