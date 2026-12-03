@@ -1,15 +1,52 @@
 
-document.querySelectorAll(".nav-link").forEach((link) => {
-  const linkPage = link.getAttribute("href");
+document.documentElement.classList.add("js");
 
-  if (linkPage === currentPage) {
-    link.classList.add("active");
-    link.setAttribute("aria-current", "page");
-  } else {
-    link.classList.remove("active");
-    link.removeAttribute("aria-current");
-  }
-});
+// --------------------------------
+// SITANSHU MAURYA — WEBSITE
+// Shared interactions for all pages
+// --------------------------------
+
+
+// --------------------------------
+// MOBILE NAVIGATION
+// --------------------------------
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  // Close menu after selecting a navigation link
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
+  });
+
+  // Close menu when clicking outside it
+  document.addEventListener("click", (event) => {
+    const clickedInsideMenu =
+      navLinks.contains(event.target) ||
+      menuToggle.contains(event.target);
+
+    if (!clickedInsideMenu) {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
+  });
+}
 
 
 // --------------------------------
@@ -29,7 +66,7 @@ document.querySelectorAll(".nav-link").forEach((link) => {
     link.classList.remove("active");
     link.removeAttribute("aria-current");
   }
-});)
+});
 
 
 // --------------------------------
@@ -86,7 +123,10 @@ if (filterButtons.length && projectCards.length) {
     button.addEventListener("click", () => {
       const selectedFilter = button.dataset.filter;
 
-      filterButtons.forEach((item) => item.classList.remove("active"));
+      filterButtons.forEach((item) => {
+        item.classList.remove("active");
+      });
+
       button.classList.add("active");
 
       projectCards.forEach((card) => {
@@ -161,7 +201,9 @@ function filterThoughtTopics() {
 
     card.classList.toggle("hidden", !isVisible);
 
-    if (isVisible) visibleCount++;
+    if (isVisible) {
+      visibleCount++;
+    }
   });
 
   if (searchEmpty) {
@@ -336,7 +378,7 @@ if (contactForm) {
 
 (async function () {
   const VISITOR_SUPABASE_URL =
-  "https://bbyutzjshczlbroshfrp.supabase.co";
+    "https://bbyutzjshczlbroshfrp.supabase.co";
 
   const VISITOR_SUPABASE_KEY =
     "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
@@ -351,7 +393,11 @@ if (contactForm) {
     let visitorId = localStorage.getItem("sitanshu_visitor_id");
 
     if (!visitorId) {
-      visitorId = crypto.randomUUID();
+      if (crypto.randomUUID) {
+        visitorId = crypto.randomUUID();
+      } else {
+        throw new Error("This browser does not support randomUUID.");
+      }
 
       localStorage.setItem("sitanshu_visitor_id", visitorId);
     }
@@ -398,8 +444,14 @@ if (contactForm) {
 
     const totalVisitors = await countResponse.json();
 
+    const visitorTotal = Number(totalVisitors);
+
+    if (!Number.isFinite(visitorTotal)) {
+      throw new Error("The visitor count response is not a valid number.");
+    }
+
     countElement.textContent =
-      Number(totalVisitors).toLocaleString("en-IN");
+      visitorTotal.toLocaleString("en-IN");
 
   } catch (error) {
     console.error("Visitor Counter Error:", error);
