@@ -1,4 +1,4 @@
-alert("Website JavaScript is working!");
+
 document.documentElement.classList.add("js");
 
 // --------------------------------
