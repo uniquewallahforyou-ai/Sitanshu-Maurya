@@ -501,9 +501,11 @@ if (contactForm) {
     countElement.textContent =
       total.toLocaleString("en-IN");
 
-  } catch (error) {
-    console.error("Visitor Counter Error:", error);
-    countElement.textContent = "--";
+} catch (error) {
+  console.error("Visitor Counter Error:", error);
+  countElement.textContent = "--";
+
+  alert("Visitor Counter Error:\n" + error.message);
   }
 })();
 
