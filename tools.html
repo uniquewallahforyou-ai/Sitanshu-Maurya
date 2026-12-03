@@ -2862,6 +2862,190 @@ document.getElementById("clearCompletedTodos").addEventListener("click", () => {
 });
 
 renderTodos();
+  // --------------------------------
+// FLASHCARDS
+// --------------------------------
+
+const flashcardsTool = document.getElementById("flashcardsTool");
+const openFlashcardsBtn = document.getElementById("openFlashcardsBtn");
+const closeFlashcardsBtn = document.getElementById("closeFlashcardsBtn");
+
+const flashQuestion = document.getElementById("flashQuestion");
+const flashAnswer = document.getElementById("flashAnswer");
+const addFlashcardBtn = document.getElementById("addFlashcardBtn");
+
+const flashcardDisplay = document.getElementById("flashcardDisplay");
+const flashcardSide = document.getElementById("flashcardSide");
+const flashcardContent = document.getElementById("flashcardContent");
+const flashcardHint = document.getElementById("flashcardHint");
+const flashCardCounter = document.getElementById("flashCardCounter");
+const flashStatus = document.getElementById("flashStatus");
+
+let flashcards = [];
+let currentFlashcardIndex = 0;
+let showingAnswer = false;
+
+try {
+  flashcards = JSON.parse(localStorage.getItem("sitanshuFlashcards")) || [];
+  if (!Array.isArray(flashcards)) flashcards = [];
+} catch (error) {
+  flashcards = [];
+}
+
+function saveFlashcards() {
+  try {
+    localStorage.setItem("sitanshuFlashcards", JSON.stringify(flashcards));
+  } catch (error) {
+    flashStatus.textContent = "Unable to save flashcards in this browser.";
+  }
+}
+
+function renderFlashcard() {
+  const total = flashcards.length;
+
+  flashCardCounter.textContent = total
+    ? `${currentFlashcardIndex + 1} / ${total} cards`
+    : "0 / 0 cards";
+
+  if (total === 0) {
+    flashcardSide.textContent = "QUESTION";
+    flashcardContent.textContent = "Create your first flashcard!";
+    flashcardHint.textContent = "Your cards will appear here.";
+    flashcardDisplay.disabled = true;
+    return;
+  }
+
+  flashcardDisplay.disabled = false;
+
+  const card = flashcards[currentFlashcardIndex];
+
+  flashcardSide.textContent = showingAnswer ? "ANSWER" : "QUESTION";
+  flashcardContent.textContent = showingAnswer ? card.answer : card.question;
+
+  flashcardHint.textContent = showingAnswer
+    ? "Tap to see question again"
+    : "Tap to reveal answer";
+}
+
+function addFlashcard() {
+  const question = flashQuestion.value.trim();
+  const answer = flashAnswer.value.trim();
+
+  if (!question || !answer) {
+    flashStatus.textContent = "Please enter both a question and an answer.";
+    return;
+  }
+
+  flashcards.push({
+    id: Date.now() + Math.random(),
+    question,
+    answer
+  });
+
+  saveFlashcards();
+
+  currentFlashcardIndex = flashcards.length - 1;
+  showingAnswer = false;
+
+  flashQuestion.value = "";
+  flashAnswer.value = "";
+
+  renderFlashcard();
+  flashStatus.textContent = "Flashcard added successfully!";
+}
+
+if (openFlashcardsBtn) {
+  openFlashcardsBtn.addEventListener("click", () => {
+    flashcardsTool.hidden = false;
+    renderFlashcard();
+
+    flashcardsTool.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+if (closeFlashcardsBtn) {
+  closeFlashcardsBtn.addEventListener("click", () => {
+    flashcardsTool.hidden = true;
+  });
+}
+
+if (addFlashcardBtn) {
+  addFlashcardBtn.addEventListener("click", addFlashcard);
+}
+
+if (flashcardDisplay) {
+  flashcardDisplay.addEventListener("click", () => {
+    if (!flashcards.length) return;
+
+    showingAnswer = !showingAnswer;
+    renderFlashcard();
+  });
+}
+
+document.getElementById("prevFlashcardBtn").addEventListener("click", () => {
+  if (!flashcards.length) return;
+
+  currentFlashcardIndex =
+    (currentFlashcardIndex - 1 + flashcards.length) % flashcards.length;
+
+  showingAnswer = false;
+  renderFlashcard();
+});
+
+document.getElementById("nextFlashcardBtn").addEventListener("click", () => {
+  if (!flashcards.length) return;
+
+  currentFlashcardIndex =
+    (currentFlashcardIndex + 1) % flashcards.length;
+
+  showingAnswer = false;
+  renderFlashcard();
+});
+
+document.getElementById("shuffleFlashcardsBtn").addEventListener("click", () => {
+  if (flashcards.length < 2) {
+    flashStatus.textContent = "Add at least two cards to shuffle.";
+    return;
+  }
+
+  for (let i = flashcards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+  }
+
+  currentFlashcardIndex = 0;
+  showingAnswer = false;
+
+  saveFlashcards();
+  renderFlashcard();
+
+  flashStatus.textContent = "Flashcards shuffled!";
+});
+
+document.getElementById("deleteFlashcardBtn").addEventListener("click", () => {
+  if (!flashcards.length) {
+    flashStatus.textContent = "No flashcard to delete.";
+    return;
+  }
+
+  flashcards.splice(currentFlashcardIndex, 1);
+
+  if (currentFlashcardIndex >= flashcards.length) {
+    currentFlashcardIndex = Math.max(0, flashcards.length - 1);
+  }
+
+  showingAnswer = false;
+
+  saveFlashcards();
+  renderFlashcard();
+
+  flashStatus.textContent = "Flashcard deleted.";
+});
+
+renderFlashcard();
 });
 </script>
 
