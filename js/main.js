@@ -438,17 +438,17 @@ if (contactForm) {
   });
 
   try {
-    // Get or create a unique browser ID
-    let visitorId = localStorage.getItem("sitanshu_visitor_id");
+    // Get or create a valid UUID visitor ID
+let visitorId = localStorage.getItem("sitanshu_visitor_uuid");
 
-    if (!visitorId) {
-      visitorId =
-        (crypto.randomUUID && crypto.randomUUID()) ||
-        "visitor-" + Date.now() + "-" +
-        Math.random().toString(36).slice(2);
+if (!visitorId) {
+  visitorId = crypto.randomUUID();
 
-      localStorage.setItem("sitanshu_visitor_id", visitorId);
-    }
+  localStorage.setItem(
+    "sitanshu_visitor_uuid",
+    visitorId
+  );
+}
 
     const headers = {
       "Content-Type": "application/json",
