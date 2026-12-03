@@ -1247,6 +1247,71 @@
   margin: 6px 0 0;
   color: var(--muted);
 }
+  
+/* PDF CONVERTER */
+
+.converter-area {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.converter-area label {
+  display: block;
+  margin: 12px 0 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.converter-area input,
+.converter-area select,
+#pdfConversionType {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.converter-hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 14px;
+  line-height: 1.5;
+}
+
+.pdf-converter-status {
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pdf-converter-results {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.pdf-converter-results img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.converter-download {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
   </style>
 </head>
 
@@ -1411,6 +1476,24 @@
   </button>
 
 </article>
+
+          
+<!-- PDF CONVERTER -->
+<article class="tool-card" data-category="documents"
+  data-search="pdf converter pdf to jpg png image to pdf convert">
+
+  <span class="tool-icon">🔄</span>
+  <h3>PDF Converter</h3>
+  <p>Convert PDF pages into images or turn images into PDF files.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openPDFConverterBtn">
+    Use Tool →
+  </button>
+
+</article>
+
         </div>
       </section>
 
@@ -2256,6 +2339,75 @@
   <p>Select a compression level to see its description.</p>
 </div>
 </section>
+  
+<!-- PDF CONVERTER TOOL -->
+<section class="tool-panel" id="pdfConverterTool" style="display: none;">
+
+  <div class="tool-panel-header">
+    <div>
+      <h2>🔄 PDF Converter</h2>
+      <p>Convert PDF pages into images or images into PDF.</p>
+    </div>
+    <button class="tool-close" id="closePDFConverterBtn" type="button">✕</button>
+  </div>
+
+  <div class="tool-content">
+
+    <h3>Choose Conversion Type</h3>
+
+    <select id="pdfConversionType">
+      <option value="pdfToImage">PDF to JPG / PNG</option>
+      <option value="imageToPdf">JPG / PNG to PDF</option>
+    </select>
+
+    <div id="pdfToImageArea" class="converter-area">
+
+      <label for="converterPDFInput">Choose PDF file</label>
+      <input
+        type="file"
+        id="converterPDFInput"
+        accept=".pdf,application/pdf"
+      >
+
+      <label for="converterImageFormat">Output image format</label>
+      <select id="converterImageFormat">
+        <option value="image/jpeg">JPG</option>
+        <option value="image/png">PNG</option>
+      </select>
+
+      <button class="tool-button" id="convertPDFToImagesBtn" type="button">
+        Convert PDF to Images
+      </button>
+
+    </div>
+
+    <div id="imageToPdfArea" class="converter-area" style="display: none;">
+
+      <label for="converterImagesInput">Choose images</label>
+      <input
+        type="file"
+        id="converterImagesInput"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      >
+
+      <p class="converter-hint">
+        Select multiple images to combine them into one PDF.
+      </p>
+
+      <button class="tool-button" id="convertImagesToPDFBtn" type="button">
+        Convert Images to PDF
+      </button>
+
+    </div>
+
+    <div id="pdfConverterStatus" class="pdf-converter-status"></div>
+
+    <div id="pdfConverterResults" class="pdf-converter-results"></div>
+
+  </div>
+</section>
+  
 </main>
 
 <!-- FOOTER -->
@@ -3919,7 +4071,306 @@ if (compressPDFBtn) {
     }
   });
           }
-});
+
+// --------------------------------
+// PDF CONVERTER
+// --------------------------------
+
+const openPDFConverterBtn =
+  document.getElementById("openPDFConverterBtn");
+
+const pdfConverterTool =
+  document.getElementById("pdfConverterTool");
+
+const closePDFConverterBtn =
+  document.getElementById("closePDFConverterBtn");
+
+const pdfConversionType =
+  document.getElementById("pdfConversionType");
+
+const pdfToImageArea =
+  document.getElementById("pdfToImageArea");
+
+const imageToPdfArea =
+  document.getElementById("imageToPdfArea");
+
+const converterPDFInput =
+  document.getElementById("converterPDFInput");
+
+const converterImagesInput =
+  document.getElementById("converterImagesInput");
+
+const converterImageFormat =
+  document.getElementById("converterImageFormat");
+
+const convertPDFToImagesBtn =
+  document.getElementById("convertPDFToImagesBtn");
+
+const convertImagesToPDFBtn =
+  document.getElementById("convertImagesToPDFBtn");
+
+const pdfConverterStatus =
+  document.getElementById("pdfConverterStatus");
+
+const pdfConverterResults =
+  document.getElementById("pdfConverterResults");
+
+let converterObjectURLs = [];
+
+function clearConverterResults() {
+  converterObjectURLs.forEach(url => URL.revokeObjectURL(url));
+  converterObjectURLs = [];
+  pdfConverterResults.innerHTML = "";
+}
+
+function converterDownload(blob, filename, label) {
+  const url = URL.createObjectURL(blob);
+  converterObjectURLs.push(url);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.className = "converter-download";
+  link.textContent = "Download " + label;
+
+  pdfConverterResults.appendChild(link);
+  pdfConverterResults.appendChild(document.createElement("br"));
+}
+
+if (openPDFConverterBtn) {
+  openPDFConverterBtn.addEventListener("click", () => {
+    pdfConverterTool.style.display = "block";
+    pdfConverterTool.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+if (closePDFConverterBtn) {
+  closePDFConverterBtn.addEventListener("click", () => {
+    pdfConverterTool.style.display = "none";
+  });
+}
+
+// SWITCH CONVERSION MODE
+
+if (pdfConversionType) {
+  pdfConversionType.addEventListener("change", () => {
+    const pdfMode = pdfConversionType.value === "pdfToImage";
+
+    pdfToImageArea.style.display = pdfMode ? "block" : "none";
+    imageToPdfArea.style.display = pdfMode ? "none" : "block";
+
+    pdfConverterStatus.textContent = "";
+    clearConverterResults();
+  });
+}
+
+// PDF TO JPG / PNG
+
+if (convertPDFToImagesBtn) {
+  convertPDFToImagesBtn.addEventListener("click", async () => {
+
+    const file = converterPDFInput.files[0];
+
+    if (!file) {
+      pdfConverterStatus.textContent = "Please select a PDF file.";
+      return;
+    }
+
+    if (!window.pdfjsLib) {
+      pdfConverterStatus.textContent =
+        "PDF.js is unavailable. Please refresh the page.";
+      return;
+    }
+
+    clearConverterResults();
+    convertPDFToImagesBtn.disabled = true;
+    convertPDFToImagesBtn.textContent = "Converting...";
+
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      const pdf = await pdfjsLib.getDocument({
+        data: new Uint8Array(await file.arrayBuffer())
+      }).promise;
+
+      const format = converterImageFormat.value;
+      const extension = format === "image/png" ? "png" : "jpg";
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+
+        pdfConverterStatus.textContent =
+          "Converting page " + i + " of " + pdf.numPages + "...";
+
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.5 });
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        const blob = await new Promise(resolve => {
+          canvas.toBlob(resolve, format, 0.92);
+        });
+
+        if (!blob) {
+          throw new Error("Could not convert page " + i);
+        }
+
+        const filename =
+          file.name.replace(/\.pdf$/i, "") +
+          "-page-" + i + "." + extension;
+
+        const url = URL.createObjectURL(blob);
+        converterObjectURLs.push(url);
+
+        const preview = document.createElement("div");
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Converted PDF page " + i;
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.className = "converter-download";
+        link.textContent = "Download Page " + i;
+
+        preview.appendChild(img);
+        preview.appendChild(link);
+
+        pdfConverterResults.appendChild(preview);
+
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+
+      pdf.destroy();
+
+      pdfConverterStatus.textContent =
+        "Success! All PDF pages have been converted.";
+
+    } catch (error) {
+      console.error("PDF conversion error:", error);
+      pdfConverterStatus.textContent =
+        "Conversion failed. Please try another PDF.";
+    } finally {
+      convertPDFToImagesBtn.disabled = false;
+      convertPDFToImagesBtn.textContent = "Convert PDF to Images";
+    }
+  });
+}
+
+// JPG / PNG / WEBP TO PDF
+
+if (convertImagesToPDFBtn) {
+  convertImagesToPDFBtn.addEventListener("click", async () => {
+
+    const files = Array.from(converterImagesInput.files || []);
+
+    if (!files.length) {
+      pdfConverterStatus.textContent = "Please select at least one image.";
+      return;
+    }
+
+    clearConverterResults();
+    convertImagesToPDFBtn.disabled = true;
+    convertImagesToPDFBtn.textContent = "Creating PDF...";
+
+    try {
+      const newPDF = await PDFLib.PDFDocument.create();
+
+      for (let i = 0; i < files.length; i++) {
+
+        const file = files[i];
+
+        if (!file.type.startsWith("image/")) {
+          throw new Error("Unsupported file: " + file.name);
+        }
+
+        pdfConverterStatus.textContent =
+          "Adding image " + (i + 1) + " of " + files.length + "...";
+
+        const bitmap = await createImageBitmap(file);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(bitmap, 0, 0);
+
+        const isPNG = file.type === "image/png";
+
+        const blob = await new Promise(resolve => {
+          canvas.toBlob(
+            resolve,
+            isPNG ? "image/png" : "image/jpeg",
+            0.92
+          );
+        });
+
+        bitmap.close();
+        canvas.width = 0;
+        canvas.height = 0;
+
+        if (!blob) {
+          throw new Error("Could not process " + file.name);
+        }
+
+        const imageBytes = await blob.arrayBuffer();
+
+        const image = isPNG
+          ? await newPDF.embedPng(imageBytes)
+          : await newPDF.embedJpg(imageBytes);
+
+        const page = newPDF.addPage([
+          image.width,
+          image.height
+        ]);
+
+        page.drawImage(image, {
+          x: 0,
+          y: 0,
+          width: image.width,
+          height: image.height
+        });
+      }
+
+      const pdfBytes = await newPDF.save();
+
+      const outputBlob = new Blob([pdfBytes], {
+        type: "application/pdf"
+      });
+
+      converterDownload(
+        outputBlob,
+        "converted-images.pdf",
+        "Converted PDF"
+      );
+
+      pdfConverterStatus.textContent =
+        "Success! Your images have been combined into one PDF.";
+
+    } catch (error) {
+      console.error("Image to PDF error:", error);
+      pdfConverterStatus.textContent =
+        "Conversion failed. Please check your image files.";
+    } finally {
+      convertImagesToPDFBtn.disabled = false;
+      convertImagesToPDFBtn.textContent = "Convert Images to PDF";
+    }
+  });
+  }
+    
+  });
 </script>
 
 </body>
