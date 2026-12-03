@@ -897,7 +897,137 @@
     align-items: flex-start;
     flex-direction: column;
   }
-    
+    /* FLASHCARDS */
+
+.flashcard-container {
+  max-width: 750px;
+  margin: 25px auto;
+  display: grid;
+  gap: 25px;
+}
+
+.flashcard-create,
+.flashcard-study {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.flashcard-create h3 {
+  margin-top: 0;
+}
+
+.flashcard-create label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.flashcard-create textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.flashcard-create button {
+  margin-top: 15px;
+}
+
+#flashStatus {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.flashcard-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.flashcard-display {
+  width: 100%;
+  min-height: 230px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+
+.flashcard-display span {
+  color: var(--accent-dark);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.flashcard-display strong {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-display small {
+  color: var(--muted);
+}
+
+.flashcard-controls,
+.flashcard-extra-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.flashcard-controls button,
+.flashcard-extra-controls button {
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.flashcard-controls button:hover,
+.flashcard-extra-controls button:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 500px) {
+  .flashcard-create,
+  .flashcard-study {
+    padding: 15px;
+  }
+
+  .flashcard-display {
+    min-height: 190px;
+  }
+
+  .flashcard-display strong {
+    font-size: 19px;
+  }
+    }
   </style>
 </head>
 
@@ -1288,13 +1418,21 @@
 </article>
 
 
-          <article class="tool-card" data-category="productivity"
-            data-search="flash cards flashcards study revision">
-            <span class="tool-icon">▱</span>
-            <h3>Flashcards</h3>
-            <p>Create question-and-answer cards for quick revision.</p>
-            <span class="tool-status">In development</span>
-          </article>
+          <!-- FLASHCARDS -->
+<article class="tool-card" data-category="productivity"
+  data-search="flashcards study learning revision memory questions answers">
+
+  <span class="tool-icon">▤</span>
+  <h3>Flashcards</h3>
+  <p>Create digital flashcards and revise topics effectively.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openFlashcardsBtn">
+    Use Tool →
+  </button>
+
+</article>
 
           <!-- TO-DO LIST -->
 <article class="tool-card" data-category="productivity"
@@ -1637,6 +1775,92 @@
     </div>
 
     <p id="unitStatus" class="unit-status" aria-live="polite"></p>
+
+  </div>
+</section>
+  <!-- FLASHCARDS TOOL -->
+<section class="tool-panel" id="flashcardsTool" hidden>
+
+  <div class="tool-panel-header">
+    <div>
+      <span class="tool-status">Free Tool</span>
+      <h2>My Flashcards</h2>
+      <p>Learn, revise and remember important concepts.</p>
+    </div>
+
+    <button class="tool-close" type="button" id="closeFlashcardsBtn">
+      ✕
+    </button>
+  </div>
+
+  <div class="flashcard-container">
+
+    <!-- CREATE CARD -->
+    <div class="flashcard-create">
+
+      <h3>Create a Flashcard</h3>
+
+      <label for="flashQuestion">Question</label>
+      <textarea
+        id="flashQuestion"
+        placeholder="Enter your question..."
+        rows="3"
+        maxlength="500"
+      ></textarea>
+
+      <label for="flashAnswer">Answer</label>
+      <textarea
+        id="flashAnswer"
+        placeholder="Enter the answer..."
+        rows="3"
+        maxlength="1000"
+      ></textarea>
+
+      <button type="button" id="addFlashcardBtn" class="tool-button">
+        + Add Flashcard
+      </button>
+
+      <p id="flashStatus" aria-live="polite"></p>
+
+    </div>
+
+    <!-- FLASHCARD DISPLAY -->
+    <div class="flashcard-study">
+
+      <div class="flashcard-info">
+        <span id="flashCardCounter">0 / 0 cards</span>
+        <span>Tap the card to flip</span>
+      </div>
+
+      <button
+        type="button"
+        id="flashcardDisplay"
+        class="flashcard-display"
+        aria-label="Flip flashcard"
+      >
+        <span id="flashcardSide">QUESTION</span>
+        <strong id="flashcardContent">
+          Create your first flashcard!
+        </strong>
+        <small id="flashcardHint">Tap to reveal answer</small>
+      </button>
+
+      <div class="flashcard-controls">
+        <button type="button" id="prevFlashcardBtn">← Previous</button>
+        <button type="button" id="nextFlashcardBtn">Next →</button>
+      </div>
+
+      <div class="flashcard-extra-controls">
+        <button type="button" id="shuffleFlashcardsBtn">
+          ⇄ Shuffle
+        </button>
+
+        <button type="button" id="deleteFlashcardBtn">
+          Delete Card
+        </button>
+      </div>
+
+    </div>
 
   </div>
 </section>
