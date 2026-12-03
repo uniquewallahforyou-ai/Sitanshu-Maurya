@@ -728,6 +728,176 @@
     flex-direction: column;
   }
     }
+
+    /* TO-DO LIST */
+
+.todo-container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.todo-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.todo-progress {
+  margin: 25px 0;
+}
+
+.todo-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.todo-progress-track {
+  height: 9px;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 20px;
+}
+
+#todoProgressBar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.todo-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.todo-filter {
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.todo-filter.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-item span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-delete {
+  border: none;
+  background: transparent;
+  color: #dc5555;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.todo-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.todo-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#clearCompletedTodos {
+  border: none;
+  background: transparent;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font: inherit;
+}
+
+.todo-status {
+  min-height: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+  .todo-container {
+    padding: 15px;
+  }
+
+  .todo-input-row {
+    flex-direction: column;
+  }
+
+  .todo-input-row button {
+    width: 100%;
+  }
+
+  .todo-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+    
   </style>
 </head>
 
@@ -1022,6 +1192,75 @@
         </div>
       </section>
 
+    <!-- TO-DO LIST TOOL -->
+<section class="tool-panel" id="todoTool" hidden>
+
+  <div class="tool-panel-header">
+    <div>
+      <span class="tool-status">Free Tool</span>
+      <h2>My To-Do List</h2>
+      <p>Plan your day, one task at a time.</p>
+    </div>
+
+    <button class="tool-close" type="button" id="closeTodoBtn">
+      ✕
+    </button>
+  </div>
+
+  <div class="todo-container">
+
+    <div class="todo-input-row">
+      <input
+        type="text"
+        id="todoInput"
+        placeholder="What do you need to do?"
+        maxlength="150"
+      >
+
+      <button type="button" id="addTodoBtn" class="tool-button">
+        + Add
+      </button>
+    </div>
+
+    <div class="todo-progress">
+      <div class="todo-progress-info">
+        <span>Task Progress</span>
+        <strong id="todoProgressText">0 / 0 completed</strong>
+      </div>
+
+      <div class="todo-progress-track">
+        <div id="todoProgressBar"></div>
+      </div>
+    </div>
+
+    <div class="todo-filters">
+      <button type="button" class="todo-filter active" data-filter="all">
+        All
+      </button>
+
+      <button type="button" class="todo-filter" data-filter="active">
+        Pending
+      </button>
+
+      <button type="button" class="todo-filter" data-filter="completed">
+        Completed
+      </button>
+    </div>
+
+    <ul id="todoList" class="todo-list"></ul>
+
+    <div class="todo-bottom">
+      <span id="todoRemaining">0 tasks remaining</span>
+
+      <button type="button" id="clearCompletedTodos">
+        Clear Completed
+      </button>
+    </div>
+
+    <p id="todoStatus" class="todo-status" aria-live="polite"></p>
+
+  </div>
+</section>
       <!-- PRODUCTIVITY -->
 
       <section class="tool-group" data-group="productivity">
@@ -1057,13 +1296,21 @@
             <span class="tool-status">In development</span>
           </article>
 
-          <article class="tool-card" data-category="productivity"
-            data-search="to do list tasks checklist planner">
-            <span class="tool-icon">☑</span>
-            <h3>To-Do List</h3>
-            <p>Organise tasks and keep track of what you need to do.</p>
-            <span class="tool-status">In development</span>
-          </article>
+          <!-- TO-DO LIST -->
+<article class="tool-card" data-category="productivity"
+  data-search="todo to do list task manager daily planner checklist">
+
+  <span class="tool-icon">✓</span>
+  <h3>To-Do List</h3>
+  <p>Organise your tasks, track progress and stay productive.</p>
+
+  <span class="tool-status">Available</span>
+
+  <button class="tool-button" type="button" id="openTodoBtn">
+    Use Tool →
+  </button>
+
+</article>
 
         </div>
       </section>
