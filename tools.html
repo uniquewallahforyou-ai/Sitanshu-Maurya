@@ -2441,6 +2441,203 @@ document.getElementById("copyUnitResultBtn").addEventListener("click", async () 
 });
 
 populateUnits();
+  // --------------------------------
+// TO-DO LIST
+// --------------------------------
+
+const todoTool = document.getElementById("todoTool");
+const openTodoBtn = document.getElementById("openTodoBtn");
+const closeTodoBtn = document.getElementById("closeTodoBtn");
+
+const todoInput = document.getElementById("todoInput");
+const addTodoBtn = document.getElementById("addTodoBtn");
+const todoList = document.getElementById("todoList");
+
+const todoProgressText = document.getElementById("todoProgressText");
+const todoProgressBar = document.getElementById("todoProgressBar");
+const todoRemaining = document.getElementById("todoRemaining");
+const todoStatus = document.getElementById("todoStatus");
+
+let todos = [];
+
+try {
+  todos = JSON.parse(localStorage.getItem("sitanshuTodos")) || [];
+  if (!Array.isArray(todos)) todos = [];
+} catch (error) {
+  todos = [];
+}
+
+let currentTodoFilter = "all";
+
+function saveTodos() {
+  try {
+    localStorage.setItem("sitanshuTodos", JSON.stringify(todos));
+  } catch (error) {
+    todoStatus.textContent = "Unable to save tasks in this browser.";
+  }
+}
+
+function renderTodos() {
+  todoList.innerHTML = "";
+
+  const completed = todos.filter(todo => todo.completed).length;
+  const remaining = todos.length - completed;
+
+  const progress = todos.length
+    ? (completed / todos.length) * 100
+    : 0;
+
+  todoProgressText.textContent = `${completed} / ${todos.length} completed`;
+  todoProgressBar.style.width = `${progress}%`;
+  todoRemaining.textContent = `${remaining} tasks remaining`;
+
+  const filteredTodos = todos.filter(todo => {
+    if (currentTodoFilter === "active") return !todo.completed;
+    if (currentTodoFilter === "completed") return todo.completed;
+    return true;
+  });
+
+  if (filteredTodos.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "todo-empty";
+    empty.textContent = todos.length === 0
+      ? "Your task list is empty. Add your first task!"
+      : "No tasks found in this category.";
+
+    todoList.appendChild(empty);
+    return;
+  }
+
+  filteredTodos.forEach(todo => {
+    const item = document.createElement("li");
+    item.className = "todo-item";
+
+    if (todo.completed) {
+      item.classList.add("completed");
+    }
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.completed;
+    checkbox.setAttribute("aria-label", "Mark task completed");
+
+    checkbox.addEventListener("change", () => {
+      todo.completed = checkbox.checked;
+      saveTodos();
+      renderTodos();
+    });
+
+    const text = document.createElement("span");
+    text.textContent = todo.text;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "todo-delete";
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.setAttribute("aria-label", "Delete task");
+
+    deleteButton.addEventListener("click", () => {
+      todos = todos.filter(task => task.id !== todo.id);
+      saveTodos();
+      renderTodos();
+      todoStatus.textContent = "Task deleted.";
+    });
+
+    item.append(checkbox, text, deleteButton);
+    todoList.appendChild(item);
+  });
+}
+
+function addTodo() {
+  const text = todoInput.value.trim();
+
+  if (!text) {
+    todoStatus.textContent = "Please enter a task first.";
+    todoInput.focus();
+    return;
+  }
+
+  todos.push({
+    id: Date.now() + Math.random(),
+    text: text,
+    completed: false
+  });
+
+  saveTodos();
+
+  todoInput.value = "";
+  currentTodoFilter = "all";
+
+  document.querySelectorAll(".todo-filter").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === "all"
+    );
+  });
+
+  renderTodos();
+  todoStatus.textContent = "Task added successfully!";
+  todoInput.focus();
+}
+
+if (openTodoBtn) {
+  openTodoBtn.addEventListener("click", () => {
+    todoTool.hidden = false;
+    renderTodos();
+    todoTool.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+if (closeTodoBtn) {
+  closeTodoBtn.addEventListener("click", () => {
+    todoTool.hidden = true;
+  });
+}
+
+if (addTodoBtn) {
+  addTodoBtn.addEventListener("click", addTodo);
+}
+
+if (todoInput) {
+  todoInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      addTodo();
+    }
+  });
+}
+
+document.querySelectorAll(".todo-filter").forEach(button => {
+  button.addEventListener("click", () => {
+    currentTodoFilter = button.dataset.filter;
+
+    document.querySelectorAll(".todo-filter").forEach(filter => {
+      filter.classList.toggle("active", filter === button);
+    });
+
+    renderTodos();
+  });
+});
+
+document.getElementById("clearCompletedTodos").addEventListener("click", () => {
+  const completedCount = todos.filter(todo => todo.completed).length;
+
+  if (completedCount === 0) {
+    todoStatus.textContent = "No completed tasks to clear.";
+    return;
+  }
+
+  todos = todos.filter(todo => !todo.completed);
+
+  saveTodos();
+  renderTodos();
+
+  todoStatus.textContent = "Completed tasks cleared.";
+});
+
+renderTodos();
 });
 </script>
 
