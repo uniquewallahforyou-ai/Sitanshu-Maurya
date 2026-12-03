@@ -372,15 +372,16 @@ if (contactForm) {
 }
 
 
+
 // =====================================
 // UNIQUE VISITORS COUNTER — SUPABASE
 // =====================================
 
 (async function () {
-  const VISITOR_SUPABASE_URL =
+  const SUPABASE_URL =
     "https://bbyutzjshczlbroshfrp.supabase.co";
 
-  const VISITOR_SUPABASE_KEY =
+  const SUPABASE_KEY =
     "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
 
   const countElement =
@@ -388,29 +389,76 @@ if (contactForm) {
 
   if (!countElement) return;
 
+  // Make the number interactive
+  countElement.style.cursor = "pointer";
+  countElement.setAttribute("role", "button");
+  countElement.setAttribute("tabindex", "0");
+  countElement.setAttribute("aria-label", "Visitor count");
+
+  let thankYouMessage = document.getElementById("visitorThankYou");
+
+  if (!thankYouMessage) {
+    thankYouMessage = document.createElement("div");
+    thankYouMessage.id = "visitorThankYou";
+    thankYouMessage.textContent =
+      "✨ You made this little corner of the internet brighter. Thank you for visiting! 💙";
+
+    thankYouMessage.style.cssText = `
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    `;
+
+    countElement.insertAdjacentElement(
+      "afterend",
+      thankYouMessage
+    );
+  }
+
+  function toggleThankYou() {
+    thankYouMessage.style.display =
+      thankYouMessage.style.display === "none"
+        ? "block"
+        : "none";
+  }
+
+  countElement.addEventListener("click", toggleThankYou);
+
+  countElement.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleThankYou();
+    }
+  });
+
   try {
     // Get or create a unique browser ID
     let visitorId = localStorage.getItem("sitanshu_visitor_id");
 
     if (!visitorId) {
-      if (crypto.randomUUID) {
-        visitorId = crypto.randomUUID();
-      } else {
-        throw new Error("This browser does not support randomUUID.");
-      }
+      visitorId =
+        (crypto.randomUUID && crypto.randomUUID()) ||
+        "visitor-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2);
 
       localStorage.setItem("sitanshu_visitor_id", visitorId);
     }
 
     const headers = {
       "Content-Type": "application/json",
-      "apikey": VISITOR_SUPABASE_KEY,
-      "Authorization": `Bearer ${VISITOR_SUPABASE_KEY}`
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`
     };
 
-    // Register this visitor
+    // Register visitor
     const registerResponse = await fetch(
-      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
+      `${SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
       {
         method: "POST",
         headers,
@@ -422,13 +470,14 @@ if (contactForm) {
 
     if (!registerResponse.ok) {
       throw new Error(
-        "Registration: " + await registerResponse.text()
+        "Registration failed: " +
+        await registerResponse.text()
       );
     }
 
-    // Retrieve total unique visitors
+    // Get total unique visitors
     const countResponse = await fetch(
-      `${VISITOR_SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
+      `${SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
       {
         method: "POST",
         headers,
@@ -438,23 +487,23 @@ if (contactForm) {
 
     if (!countResponse.ok) {
       throw new Error(
-        "Count: " + await countResponse.text()
+        "Count failed: " +
+        await countResponse.text()
       );
     }
 
-    const totalVisitors = await countResponse.json();
+    const total = Number(await countResponse.json());
 
-    const visitorTotal = Number(totalVisitors);
-
-    if (!Number.isFinite(visitorTotal)) {
-      throw new Error("The visitor count response is not a valid number.");
+    if (!Number.isFinite(total)) {
+      throw new Error("Invalid visitor count received.");
     }
 
     countElement.textContent =
-      visitorTotal.toLocaleString("en-IN");
+      total.toLocaleString("en-IN");
 
   } catch (error) {
     console.error("Visitor Counter Error:", error);
     countElement.textContent = "--";
   }
 })();
+
