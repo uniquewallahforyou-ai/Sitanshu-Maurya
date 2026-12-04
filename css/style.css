@@ -4693,3 +4693,21 @@ body > :not(.cosmic-scene) {
     animation: none !important;
   }
 }
+/* SLOW ROTATING NEBULA */
+.showpiece-nebula img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  animation: nebula-spin 45s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes nebula-spin {
+  from {
+    transform: rotate(0deg) scale(1.15);
+  }
+  to {
+    transform: rotate(360deg) scale(1.15);
+  }
+}
