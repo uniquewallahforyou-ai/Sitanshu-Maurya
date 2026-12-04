@@ -588,3 +588,57 @@ if (contactForm) {
 
   updateCounter();
 })();
+/* COSMIC PROJECT CAROUSEL — ACTIVE CARD */
+(() => {
+  const carousel = document.querySelector(".project-carousel");
+  if (!carousel) return;
+
+  const cards = () =>
+    [...carousel.querySelectorAll(".creative-project")]
+      .filter(card => !card.classList.contains("hidden"));
+
+  function updateActiveCard() {
+    const visibleCards = cards();
+    const center = carousel.getBoundingClientRect().left +
+                   carousel.getBoundingClientRect().width / 2;
+
+    let closestCard = null;
+    let closestDistance = Infinity;
+
+    visibleCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(center - cardCenter);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestCard = card;
+      }
+    });
+
+    visibleCards.forEach(card => {
+      card.classList.toggle("is-active", card === closestCard);
+    });
+  }
+
+  let ticking = false;
+
+  carousel.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateActiveCard();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  document.querySelectorAll(".portfolio-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      setTimeout(updateActiveCard, 100);
+    });
+  });
+
+  window.addEventListener("resize", updateActiveCard);
+  updateActiveCard();
+})();
