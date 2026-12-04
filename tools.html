@@ -5016,24 +5016,23 @@ if (convertImagesToPDFBtn) {
 </script>
 
 
+
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-
   const groups = [...document.querySelectorAll(".tool-group")];
   const cards = groups.flatMap(group =>
     [...group.querySelectorAll(".tool-card")]
   );
 
-  if (!cards.length || !groups.length) return;
+  if (!cards.length) return;
 
-  // Create one unified orbit
   const shell = document.createElement("div");
   shell.className = "tool-orbit-shell";
 
   shell.innerHTML = `
-    <div class="tool-orbit-stage" aria-label="Draggable circular tool carousel">
+    <div class="tool-orbit-stage">
       <div class="tool-orbit-ring"></div>
-
       <div class="tool-orbit-center">
         <strong>TOOL STUDIO</strong>
         <span>EXPLORE • CREATE</span>
@@ -5041,57 +5040,67 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     <div class="tool-orbit-controls">
-      <button type="button" class="orbit-prev" aria-label="Rotate left">‹</button>
-      <span>DRAG OR SWIPE TO EXPLORE</span>
-      <button type="button" class="orbit-next" aria-label="Rotate right">›</button>
+      <button type="button" class="orbit-prev">‹</button>
+      <span>SWIPE OR ROTATE</span>
+      <button type="button" class="orbit-next">›</button>
     </div>
   `;
 
-  const firstGroup = groups[0];
-  firstGroup.parentNode.insertBefore(shell, firstGroup);
+  groups[0].parentNode.insertBefore(shell, groups[0]);
 
   const stage = shell.querySelector(".tool-orbit-stage");
 
-  // Move every existing card into the same orbit
   cards.forEach(card => {
     card.classList.add("tool-orbit-card");
     stage.appendChild(card);
   });
 
-  // Hide the old category sections
-  groups.forEach(group => {
-    group.hidden = true;
-  });
+  groups.forEach(group => group.hidden = true);
 
   let rotation = 0;
   let dragging = false;
   let startX = 0;
   let startRotation = 0;
-
-  const radius = () =>
-    window.innerWidth <= 600 ? 174 : 255;
+  let lastTime = 0;
+  let paused = false;
 
   function arrangeCards() {
-    const visibleCards = cards.filter(card => !card.hidden);
-    const total = visibleCards.length;
-    const r = radius();
+    const visible = cards.filter(card => !card.hidden);
+    const total = visible.length;
 
-    visibleCards.forEach((card, index) => {
+    if (!total) return;
+
+    const mobile = window.innerWidth <= 600;
+    const radiusX = Math.min(
+      stage.clientWidth * (mobile ? 0.43 : 0.36),
+      mobile ? 165 : 280
+    );
+
+    const depth = mobile ? 155 : 210;
+    const height = mobile ? 75 : 95;
+
+    visible.forEach((card, index) => {
       const angle =
         (index / total) * Math.PI * 2 +
-        rotation * Math.PI / 180;
+        rotation;
 
-      const x = Math.sin(angle) * r;
-      const y = -Math.cos(angle) * r;
+      const front = Math.cos(angle);
+      const x = Math.sin(angle) * radiusX;
+      const y = Math.sin(angle) * height;
+      const z = front * depth;
+
+      const scale = 0.68 + (front + 1) * 0.20;
+      const opacity = Math.max(0, Math.min(1, (front + 0.35) / 0.75));
 
       card.style.left = "50%";
       card.style.top = "50%";
 
       card.style.transform =
-        `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+        `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) scale(${scale})`;
 
-      card.style.zIndex =
-        String(Math.round(100 + Math.cos(angle) * 20));
+      card.style.opacity = opacity;
+      card.style.zIndex = String(Math.round(100 + front * 50));
+      card.style.pointerEvents = front > -0.15 ? "auto" : "none";
     });
   }
 
@@ -5101,16 +5110,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   shell.querySelector(".orbit-prev")
-    .addEventListener("click", () => rotate(-24));
+    .addEventListener("click", () => rotate(-0.42));
 
   shell.querySelector(".orbit-next")
-    .addEventListener("click", () => rotate(24));
+    .addEventListener("click", () => rotate(0.42));
 
-  // Touch and mouse dragging
   stage.addEventListener("pointerdown", event => {
     if (event.target.closest("button, a, input")) return;
 
     dragging = true;
+    paused = true;
     startX = event.clientX;
     startRotation = rotation;
 
@@ -5121,14 +5130,15 @@ document.addEventListener("DOMContentLoaded", () => {
   stage.addEventListener("pointermove", event => {
     if (!dragging) return;
 
-    rotation =
-      startRotation + (event.clientX - startX) * 0.55;
+    rotation = startRotation +
+      (event.clientX - startX) * 0.006;
 
     arrangeCards();
   });
 
   function stopDragging() {
     dragging = false;
+    paused = false;
     stage.classList.remove("is-dragging");
   }
 
@@ -5136,9 +5146,9 @@ document.addEventListener("DOMContentLoaded", () => {
   stage.addEventListener("pointercancel", stopDragging);
   stage.addEventListener("lostpointercapture", stopDragging);
 
-  window.addEventListener("resize", arrangeCards);
+  shell.addEventListener("mouseenter", () => paused = true);
+  shell.addEventListener("mouseleave", () => paused = false);
 
-  // Re-arrange when search or category filters hide cards
   const observer = new MutationObserver(arrangeCards);
 
   cards.forEach(card => {
@@ -5148,11 +5158,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function animate(time) {
+    if (!lastTime) lastTime = time;
+
+    const delta = time - lastTime;
+    lastTime = time;
+
+    if (!paused && !dragging) {
+      rotation += delta * 0.00012;
+      arrangeCards();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
   arrangeCards();
+  requestAnimationFrame(animate);
 
+  window.addEventListener("resize", arrangeCards);
 });
-</script>
-
+      </script>
+  
   
 </body>
 </html>
