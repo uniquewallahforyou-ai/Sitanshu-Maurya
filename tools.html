@@ -1716,6 +1716,229 @@
   }
 }
   
+/* =========================================
+   COSMIC TOOL ORBIT — UNIFIED CIRCULAR DESIGN
+========================================= */
+
+.tool-orbit-shell {
+  position: relative;
+  width: 100%;
+  margin: 35px auto 60px;
+  overflow: hidden;
+  border: 1px solid rgba(110, 130, 255, .22);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at center,
+      rgba(75, 100, 255, .13), transparent 34%),
+    radial-gradient(circle at center,
+      rgba(30, 220, 255, .07), transparent 65%),
+    var(--surface);
+}
+
+.tool-orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 690px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.tool-orbit-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.tool-orbit-ring {
+  position: absolute;
+  width: 490px;
+  height: 490px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(65, 220, 255, .22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 35px rgba(50, 180, 255, .08),
+    inset 0 0 35px rgba(130, 90, 255, .06);
+  pointer-events: none;
+}
+
+.tool-orbit-ring::before,
+.tool-orbit-ring::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px dashed rgba(150, 120, 255, .28);
+  border-radius: 50%;
+}
+
+.tool-orbit-ring::after {
+  inset: 52px;
+  border-style: solid;
+  border-color: rgba(50, 220, 255, .12);
+}
+
+.tool-orbit-center {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #17264c, #090e20 72%);
+  border: 1px solid rgba(65, 220, 255, .5);
+  box-shadow:
+    0 0 25px rgba(45, 220, 255, .22),
+    0 0 65px rgba(135, 90, 255, .14);
+  pointer-events: none;
+}
+
+.tool-orbit-center strong {
+  color: #eafaff;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.tool-orbit-center span {
+  color: #55eaff;
+  font-size: 10px;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+.tool-orbit-card {
+  position: absolute !important;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  min-height: 125px;
+  padding: 12px 8px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  border-radius: 18px !important;
+  border: 1px solid rgba(75, 210, 255, .35) !important;
+  background: linear-gradient(145deg,
+    rgba(24, 38, 75, .97),
+    rgba(10, 15, 35, .98)) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.3);
+  transform: translate(-50%, -50%);
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.tool-orbit-card .tool-icon {
+  width: 35px !important;
+  height: 35px !important;
+  font-size: 20px !important;
+  border-radius: 12px !important;
+}
+
+.tool-orbit-card h3 {
+  margin: 0 !important;
+  color: #f0f7ff;
+  font-size: 11px !important;
+  line-height: 1.3;
+}
+
+.tool-orbit-card p,
+.tool-orbit-card .tool-status {
+  display: none;
+}
+
+.tool-orbit-card .tool-button {
+  margin: 3px 0 0 !important;
+  padding: 6px 10px !important;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.tool-orbit-card[hidden] {
+  display: none !important;
+}
+
+.tool-orbit-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 0 15px 22px;
+}
+
+.tool-orbit-controls button {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid rgba(65, 220, 255, .4);
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.tool-orbit-controls button:hover {
+  box-shadow: 0 0 20px rgba(65, 220, 255, .25);
+}
+
+.tool-orbit-controls span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .tool-orbit-stage {
+    height: 530px;
+  }
+
+  .tool-orbit-ring {
+    width: 360px;
+    height: 360px;
+  }
+
+  .tool-orbit-center {
+    width: 112px;
+    height: 112px;
+  }
+
+  .tool-orbit-center strong {
+    font-size: 14px;
+  }
+
+  .tool-orbit-card {
+    width: 82px;
+    min-height: 94px;
+    padding: 7px 4px !important;
+    border-radius: 13px !important;
+  }
+
+  .tool-orbit-card .tool-icon {
+    width: 27px !important;
+    height: 27px !important;
+    font-size: 16px !important;
+  }
+
+  .tool-orbit-card h3 {
+    font-size: 9px !important;
+  }
+
+  .tool-orbit-card .tool-button {
+    padding: 5px 7px !important;
+    font-size: 9px;
+  }
+  }
+  
   
   </style>
 </head>
