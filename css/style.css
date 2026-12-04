@@ -4,23 +4,6 @@
 --------------------------------- */
 
 :root {
-  --bg: #f8fbfc;
-  --surface: #ffffff;
-  --surface-soft: #edf8fa;
-  --text: #172a35;
-  --muted: #647780;
-  --accent: #08cbd0;
-  --accent-dark: #087f91;
-  --border: #dce9ec;
-  --shadow: 0 18px 50px rgba(21, 65, 79, 0.09);
-  --header-bg: rgba(248, 251, 252, 0.88);
-}
-
-/* =================================
-   COSMIC NEON — GLOBAL DARK THEME
-================================= */
-
-body.dark {
   --bg: #050711;
   --surface: #0b1020;
   --surface-soft: #111a30;
@@ -39,7 +22,8 @@ body.dark {
   --header-bg: rgba(5, 7, 17, 0.88);
 }
 
-body.dark {
+body {
+  background-color: var(--bg);
   background-image:
     radial-gradient(
       circle at 15% 15%,
@@ -51,9 +35,9 @@ body.dark {
       rgba(135, 55, 210, 0.10),
       transparent 30%
     );
-
   background-attachment: fixed;
 }
+
 
 
 * {
