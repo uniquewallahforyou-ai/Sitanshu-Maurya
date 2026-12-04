@@ -73,42 +73,6 @@ document.querySelectorAll(".nav-link").forEach((link) => {
 // DARK / LIGHT THEME
 // --------------------------------
 
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-
-function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-
-  if (themeIcon) {
-    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-  }
-
-  try {
-    localStorage.setItem("portfolio-theme", theme);
-  } catch (error) {
-    // Theme still works if storage is unavailable.
-  }
-}
-
-let savedTheme = "light";
-
-try {
-  savedTheme = localStorage.getItem("portfolio-theme") || "light";
-} catch (error) {
-  savedTheme = "light";
-}
-
-applyTheme(savedTheme);
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const nextTheme = document.body.classList.contains("dark")
-      ? "light"
-      : "dark";
-
-    applyTheme(nextTheme);
-  });
-}
 
 
 // --------------------------------
