@@ -3929,3 +3929,90 @@ body > :not(.cosmic-scene) {
     scroll-behavior: auto;
   }
 }
+
+/* PROJECT CAROUSEL — MOBILE VISUAL FIX */
+
+.project-carousel-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  margin: 20px 0 14px !important;
+}
+
+.carousel-caption {
+  font-size: 11px !important;
+  letter-spacing: 1.5px !important;
+}
+
+.carousel-buttons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+
+.carousel-buttons button {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(130, 150, 255, .35) !important;
+  border-radius: 50% !important;
+  background: rgba(20, 30, 65, .85) !important;
+  color: #dceaff !important;
+  font-size: 19px !important;
+  box-shadow: none !important;
+}
+
+#projectCount {
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+/* Compact, focused cards */
+.project-carousel .creative-project {
+  flex: 0 0 84% !important;
+  width: 84% !important;
+  min-width: 0 !important;
+  max-width: 360px !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+}
+
+.project-carousel .creative-art {
+  height: 190px !important;
+  min-height: 190px !important;
+  overflow: hidden !important;
+}
+
+.project-carousel .creative-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.project-carousel .creative-info {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  justify-content: flex-start !important;
+}
+
+.project-carousel .creative-info > p {
+  min-height: 0 !important;
+  margin-bottom: 5px !important;
+}
+
+@media (max-width: 760px) {
+  .project-carousel {
+    gap: 14px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .project-carousel .creative-project {
+    flex-basis: 84% !important;
+  }
+}
