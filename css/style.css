@@ -3317,58 +3317,56 @@ thoughts-search {
   left: auto !important;
   right: auto !important;
 }
+
+
+
 /* =====================================
    COSMIC GLASS — GLOBAL COMPONENT STYLE
 ===================================== */
 
-body.dark .site-header {
+.site-header {
   border-bottom-color: rgba(90, 125, 255, .22);
   box-shadow: 0 5px 30px rgba(0, 0, 0, .25);
 }
 
-body.dark .brand strong,
-body.dark .eyebrow,
-body.dark .interest-icon {
+.brand strong,
+.eyebrow,
+.interest-icon {
   color: #45eaff;
 }
 
-body.dark .nav-link:hover,
-body.dark .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: #45eaff;
   text-shadow: 0 0 14px rgba(69, 234, 255, .55);
 }
 
 /* Glass cards */
 
-body.dark .interest-card,
-body.dark .project-card,
-body.dark .article-card,
-body.dark .tool-card {
+.interest-card,
+.project-card,
+.article-card,
+.tool-card {
   background: linear-gradient(
     145deg,
     rgba(17, 27, 52, .92),
     rgba(9, 13, 30, .96)
   );
-
   border: 1px solid rgba(111, 135, 255, .24);
-
   box-shadow:
     0 12px 35px rgba(0, 0, 0, .22),
     inset 0 1px 0 rgba(255, 255, 255, .045);
-
   backdrop-filter: blur(14px);
-  transition:
-    transform .35s ease,
+  transition: transform .35s ease,
     border-color .35s ease,
     box-shadow .35s ease;
 }
 
-body.dark .interest-card:hover,
-body.dark .project-card:hover,
-body.dark .article-card:hover,
-body.dark .tool-card:hover {
+.interest-card:hover,
+.project-card:hover,
+.article-card:hover,
+.tool-card:hover {
   border-color: rgba(69, 234, 255, .65);
-
   box-shadow:
     0 16px 42px rgba(0, 0, 0, .32),
     0 0 24px rgba(69, 234, 255, .10);
@@ -3376,25 +3374,17 @@ body.dark .tool-card:hover {
 
 /* Neon buttons */
 
-body.dark .btn-primary,
-body.dark .tool-button {
+.btn-primary,
+.tool-button {
   color: #04101c;
-  background: linear-gradient(
-    110deg,
-    #35e8ff,
-    #8b7cff
-  );
-
+  background: linear-gradient(110deg, #35e8ff, #8b7cff);
   border: 0;
-
-  box-shadow:
-    0 5px 20px rgba(53, 232, 255, .20);
-
+  box-shadow: 0 5px 20px rgba(53, 232, 255, .20);
   transition: all .3s ease;
 }
 
-body.dark .btn-primary:hover,
-body.dark .tool-button:hover {
+.btn-primary:hover,
+.tool-button:hover {
   box-shadow:
     0 0 18px rgba(53, 232, 255, .38),
     0 0 35px rgba(139, 124, 255, .20);
@@ -3402,46 +3392,41 @@ body.dark .tool-button:hover {
 
 /* Outline buttons */
 
-body.dark .btn-outline {
+.btn-outline {
   background: rgba(18, 25, 48, .75);
   border: 1px solid rgba(69, 234, 255, .35);
   color: #eaf6ff;
 }
 
-body.dark .btn-outline:hover {
+.btn-outline:hover {
   border-color: #45eaff;
   box-shadow: 0 0 18px rgba(69, 234, 255, .15);
 }
 
-/* Theme and menu controls */
+/* Menu control */
 
-body.dark .theme-toggle,
-body.dark .menu-toggle {
+.menu-toggle {
   background: rgba(17, 27, 52, .85);
   border-color: rgba(111, 135, 255, .3);
   color: #45eaff;
 }
 
-body.dark .theme-toggle:hover {
-  box-shadow: 0 0 18px rgba(69, 234, 255, .25);
-}
-
 /* Keyboard accessibility */
 
-body.dark button:focus-visible,
-body.dark a:focus-visible,
-body.dark input:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
   outline: 2px solid #45eaff;
   outline-offset: 4px;
 }
 
 /* Subtle cosmic section backgrounds */
 
-body.dark .projects-section {
+.projects-section {
   background: rgba(12, 18, 38, .65);
 }
 
-body.dark .top-visitor-counter {
+.top-visitor-counter {
   background: rgba(53, 232, 255, .07);
   border-color: rgba(53, 232, 255, .25);
   box-shadow: 0 0 22px rgba(53, 232, 255, .07);
