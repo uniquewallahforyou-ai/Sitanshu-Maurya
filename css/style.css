@@ -3719,3 +3719,116 @@ body > :not(.cosmic-scene) {
     grid-template-columns: 1fr !important;
   }
 }
+/* ULTRA-COMPACT PROJECT CARDS */
+
+.creative-project-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.creative-project {
+  border-radius: 10px !important;
+}
+
+.creative-art {
+  height: 100px !important;
+  min-height: 100px !important;
+  padding: 8px !important;
+}
+
+.art-overline {
+  top: 7px !important;
+  left: 8px !important;
+  font-size: 7px !important;
+  letter-spacing: .5px !important;
+}
+
+.art-decoration {
+  font-size: 2rem !important;
+}
+
+.blog-art-content h3 {
+  font-size: 1.35rem !important;
+  margin: 4px 0 !important;
+}
+
+.blog-art-content p,
+.youtube-art-content p,
+.store-art-content p,
+.book-art-content p {
+  font-size: .6rem !important;
+}
+
+.youtube-play {
+  width: 25px !important;
+  height: 25px !important;
+  margin-bottom: 4px !important;
+}
+
+.youtube-art-content h3 {
+  font-size: 1rem !important;
+}
+
+.store-art-content h3,
+.book-art-content h3 {
+  font-size: 1.2rem !important;
+  margin: 5px 0 !important;
+}
+
+.book-author {
+  margin-top: 5px !important;
+  font-size: .5rem !important;
+}
+
+.creative-info {
+  padding: 9px !important;
+}
+
+.creative-tags {
+  gap: 4px !important;
+  margin-bottom: 5px !important;
+}
+
+.creative-tags span {
+  font-size: 8px !important;
+  padding: 3px 5px !important;
+}
+
+.creative-info h3 {
+  font-size: .88rem !important;
+  margin-bottom: 4px !important;
+}
+
+.creative-info > p {
+  font-size: .68rem !important;
+  line-height: 1.4 !important;
+  min-height: 0 !important;
+}
+
+.project-details {
+  margin-top: 5px !important;
+}
+
+.project-details summary,
+.project-visit {
+  font-size: .68rem !important;
+}
+
+@media (max-width: 1100px) {
+  .creative-project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .creative-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .creative-project-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
