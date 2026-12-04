@@ -3,310 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Contact | Sitanshu Maurya — Let's Connect</title>
-  <meta name="description" content="Connect with Sitanshu Maurya for collaborations, project discussions, creative ideas and professional opportunities.">
+  <meta name="description" content="Contact Sitanshu Maurya for creative collaborations, project discussions and conversations.">
   <meta name="author" content="Sitanshu Maurya">
-  <meta name="theme-color" content="#08cbd0">
-
+  <meta name="theme-color" content="#030817">
+  <title>Contact | Sitanshu Maurya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <style>
+    :root{--space:#030817;--cyan:#13d9e8;--blue:#4b9cff;--violet:#a36cff;--white:#f1f7ff;--muted:#aabbd8;--line:rgba(96,190,255,.32)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--space);color:var(--white);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+    .container{width:min(1240px,90%);margin:auto}.cosmic-backdrop{position:fixed;z-index:-5;inset:-35%;pointer-events:none;overflow:hidden;background:#030817}
+    .cosmic-backdrop:before{content:"";position:absolute;inset:-10%;background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center/cover;opacity:.34;filter:saturate(1.3) contrast(1.12);animation:nebula-revolve 150s linear infinite}
+    .cosmic-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(12,38,91,.16),rgba(2,7,22,.42) 55%,rgba(2,7,19,.88))}
+    @keyframes nebula-revolve{from{transform:rotate(0deg) scale(1.12)}to{transform:rotate(360deg) scale(1.12)}}
+    .starfield,.starfield:before,.starfield:after{position:absolute;inset:0;content:"";pointer-events:none;background-image:radial-gradient(2px 2px at 25px 40px,#fff,transparent),radial-gradient(1px 1px at 130px 110px,#8feaff,transparent),radial-gradient(2px 2px at 220px 60px,#fff,transparent),radial-gradient(1px 1px at 300px 170px,#b9a7ff,transparent);background-size:370px 260px;opacity:.55;animation:stars-drift 65s linear infinite}
+    .starfield:before{transform:translate(120px,80px) scale(1.2);opacity:.4;animation-duration:95s}.starfield:after{transform:translate(-70px,140px) scale(.8);opacity:.3;animation-duration:120s}@keyframes stars-drift{to{background-position:370px 260px}}
+    .site-header{position:sticky;top:0;z-index:1000;background:rgba(2,8,23,.86)!important;border-bottom:1px solid rgba(84,176,255,.25)!important;backdrop-filter:blur(18px)}
+    .navbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:13px;font-weight:700;white-space:nowrap}.brand-logo{width:54px;height:54px;object-fit:cover;border-radius:16px;box-shadow:0 0 22px rgba(19,217,232,.24)}.brand strong{color:var(--cyan)}
+    .nav-links{display:flex;align-items:center;gap:34px}.nav-link{position:relative;color:#d5e0f5;font-size:15px;padding:28px 0;transition:.25s}.nav-link:hover,.nav-link.active{color:var(--cyan)}.nav-link.active:after,.nav-link:hover:after{content:"";position:absolute;bottom:15px;left:0;width:100%;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.menu-toggle{display:none}
+    main{position:relative;isolation:isolate}.gradient-text{background:linear-gradient(100deg,#1ce3ed,#7ba8ff 55%,#b48aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;color:#d5eaff;font:600 11px "Orbitron",sans-serif;letter-spacing:3px;margin:0 0 18px}.eyebrow:before{content:"";width:34px;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .hero{position:relative;min-height:570px;padding:90px 0 65px;display:flex;align-items:center;overflow:hidden}.hero:after{content:"";position:absolute;right:-100px;top:-170px;width:680px;height:680px;background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85") center/cover;border-radius:50%;opacity:.27;filter:saturate(1.4);mask-image:radial-gradient(circle,#000 20%,transparent 72%);animation:nebula-revolve 100s linear infinite;z-index:-1}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.hero-copy{position:relative;z-index:1}.page-number{font:600 12px "Orbitron",sans-serif;letter-spacing:3px;color:var(--cyan);margin-bottom:22px}.hero h1{font-size:clamp(3.2rem,7vw,6rem);line-height:1.02;letter-spacing:-3px;margin:0 0 22px}.hero-description{max-width:630px;color:#c0cce3;font-size:18px;line-height:1.8;margin:0}
+    .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid rgba(19,217,232,.7);border-radius:30px;color:#effdff;font-weight:700;background:rgba(4,18,42,.55);transition:.25s;cursor:pointer}.pill-btn.primary{background:linear-gradient(110deg,#12d5e2,#37aaff);color:#031426;border:0;box-shadow:0 0 25px rgba(19,217,232,.22)}.pill-btn:hover{transform:translateY(-3px);box-shadow:0 0 28px rgba(19,217,232,.25)}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.hero-note{display:flex;align-items:center;gap:12px;margin-top:34px;color:#aabbd8;font-size:13px}.hero-note:before{content:"";width:36px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+    .contact-visual{min-height:420px;position:relative;display:grid;place-items:center;isolation:isolate}.orbit{position:absolute;border:1px solid rgba(49,216,255,.52);border-radius:50%;box-shadow:0 0 18px rgba(49,216,255,.14);animation:orbit-spin 24s linear infinite}.orbit.one{width:360px;height:165px;transform:rotate(-32deg)}.orbit.two{width:355px;height:225px;transform:rotate(45deg);border-color:rgba(175,105,255,.6);animation-direction:reverse}.orbit.three{width:270px;height:350px;transform:rotate(65deg);border-color:rgba(68,178,255,.34);animation-duration:32s}@keyframes orbit-spin{to{rotate:360deg}}
+    .contact-core{width:175px;height:175px;display:grid;place-items:center;position:relative;z-index:2;border:1px solid #9b8cff;transform:rotate(45deg);background:linear-gradient(135deg,rgba(23,222,238,.22),rgba(149,82,255,.3));box-shadow:0 0 38px rgba(128,95,255,.4),inset 0 0 30px rgba(80,205,255,.18);animation:core-pulse 4s ease-in-out infinite}.contact-core span{transform:rotate(-45deg);font:800 48px "Orbitron",sans-serif;color:#eafaff;text-shadow:0 0 22px #7fcbff}@keyframes core-pulse{50%{scale:1.08;filter:brightness(1.3)}}
+    .float-label{position:absolute;z-index:3;padding:10px 15px;border:1px solid rgba(93,190,255,.4);border-radius:22px;background:rgba(4,17,43,.8);backdrop-filter:blur(10px);font:10px "Orbitron",sans-serif;letter-spacing:1px;color:#d8faff;box-shadow:0 0 20px rgba(19,217,232,.12)}.float-one{top:56px;left:5%}.float-two{right:1%;top:44%}.float-three{bottom:50px;left:12%}
+    .section{padding:78px 0}.section-heading{margin-bottom:30px}.section-heading h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-1.5px;margin:0}.section-heading p.sub{color:var(--muted);margin:10px 0 0;line-height:1.7}
+    .social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.social-card{display:flex;align-items:center;gap:17px;min-width:0;padding:22px;border:1px solid rgba(99,174,255,.32);border-radius:19px;background:linear-gradient(130deg,rgba(8,26,61,.88),rgba(5,13,36,.92));transition:.28s}.social-card:hover{transform:translateY(-5px);border-color:#4deaff;box-shadow:0 0 27px rgba(19,217,232,.13)}.social-icon{flex:0 0 55px;width:55px;height:55px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#9beaff,#48b6ff);color:#06223e;font-size:25px;box-shadow:0 0 20px rgba(73,196,255,.15)}.social-card:nth-child(2n) .social-icon{background:linear-gradient(145deg,#e9a9ff,#a36aff);color:#251044}.social-copy{min-width:0;display:grid;gap:4px}.social-copy strong{font-size:17px}.social-copy small{color:#aabbd8;font-size:12px}.social-copy em{font-style:normal;color:#65e9f1;font-size:12px;overflow-wrap:anywhere}.social-arrow{margin-left:auto;color:var(--cyan);font-size:20px}
+    .message-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px;align-items:start}.message-copy{position:sticky;top:125px}.message-copy h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-1.5px;margin:0 0 18px}.message-copy>p:not(.eyebrow){color:#b8c8e2;line-height:1.8;max-width:440px}.topic-list{display:grid;gap:13px;margin-top:30px}.topic-list div{display:flex;align-items:center;gap:14px;color:#d7e4f7;font-size:14px}.topic-list span{font:10px "Orbitron",sans-serif;color:var(--cyan);letter-spacing:1px}
+    .form-card{padding:32px;border:1px solid rgba(133,190,255,.43);border-radius:25px;background:linear-gradient(130deg,rgba(6,20,49,.94),rgba(5,13,35,.92));box-shadow:0 20px 60px rgba(0,0,0,.28);position:relative;overflow:hidden}.form-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(139,89,255,.13),transparent 42%);pointer-events:none}.form-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;position:relative}.form-heading span:first-child{font:600 11px "Orbitron",sans-serif;letter-spacing:2px;color:#8defff}.form-heading span:last-child{font-size:26px;color:#a98aff}
+    .field{position:relative;z-index:1;margin-bottom:18px}.field label{display:block;color:#dceaff;font-size:13px;font-weight:600;margin-bottom:9px}.field input,.field select,.field textarea{width:100%;padding:14px 15px;border:1px solid rgba(105,174,255,.3);border-radius:12px;background:rgba(2,10,29,.72);color:#eff7ff;outline:none;transition:.2s}.field input::placeholder,.field textarea::placeholder{color:#7186a8}.field select{color:#dceaff}.field select option{background:#07152e;color:#fff}.field textarea{resize:vertical;min-height:140px;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(19,217,232,.1)}.field small{display:block;color:#7f93b2;font-size:11px;margin-top:7px}
+    .submit-btn{width:100%;margin-top:4px}.form-note{color:#8ea4c5;font-size:11px;line-height:1.6;margin:14px 0 0}.form-status{color:#75edf2;font-size:12px;min-height:18px;margin:10px 0 0;line-height:1.5}
+    .closing{padding:48px 25px;text-align:center;border:1px solid rgba(105,180,255,.35);border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(24,119,201,.2),transparent 60%),rgba(5,17,43,.8)}.closing-symbol{font-size:28px;color:var(--cyan);text-shadow:0 0 22px var(--cyan)}.closing h2{font-size:clamp(2rem,4vw,3.2rem);margin:12px 0}.closing p{color:#b8c8e2;margin:0 auto 22px;max-width:580px;line-height:1.7}
+    .site-footer{border-top:1px solid rgba(83,174,255,.22);padding:28px 0;background:rgba(2,8,22,.72)}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#9fb2d1;font-size:13px}.footer-brand{color:#eef8ff;font-weight:700}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:var(--cyan)}
+    @media(max-width:900px){.nav-links{gap:19px}.hero-grid{grid-template-columns:1fr  .8fr;gap:8px}.contact-visual{min-height:340px}.orbit.one,.orbit.two{width:290px}.orbit.three{height:280px}.message-layout{gap:25px}}
+    @media(max-width:700px){.navbar{min-height:72px}.brand-logo{width:43px;height:43px}.menu-toggle{display:flex!important;flex-direction:column;justify-content:center;gap:4px;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:rgba(5,17,42,.8);padding:10px}.menu-toggle span{display:block;width:19px;height:2px;background:#eafaff}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:20px 6%;background:rgba(3,12,31,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:10px}.nav-links.open{display:flex}.nav-link{padding:8px 0}.nav-link.active:after,.nav-link:hover:after{bottom:0}
+      .hero{padding:70px 0 35px;min-height:0}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.8rem,12vw,4.3rem);letter-spacing:-2px}.hero-description{font-size:15px}.contact-visual{min-height:320px;margin-top:4px}.orbit.one,.orbit.two{width:280px}.orbit.three{height:260px}.contact-core{width:135px;height:135px}.contact-core span{font-size:39px}.float-one{top:28px;left:5%}.float-two{right:2%;top:43%}.float-three{bottom:25px;left:8%}
+      .section{padding:58px 0}.social-grid{grid-template-columns:1fr}.social-card{padding:18px}.message-layout{grid-template-columns:1fr;gap:25px}.message-copy{position:static}.form-card{padding:24px 18px}.footer-content{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
 </head>
-
 <body>
+  <div class="cosmic-backdrop" aria-hidden="true"><div class="starfield"></div></div>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="index.html" class="brand"><img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo"><span>Sitanshu <strong>Maurya.</strong></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">⌂ &nbsp;Home</a><a href="about.html" class="nav-link">♙ &nbsp;About</a><a href="projects.html" class="nav-link">‹/› &nbsp;Projects</a><a href="tools.html" class="nav-link">▦ &nbsp;Tools</a><a href="contact.html" class="nav-link active">✉ &nbsp;Contact</a>
+      </div>
+    </nav>
+  </header>
 
-<header class="site-header">
-  <nav class="navbar container" aria-label="Main navigation">
-
-    <a href="index.html" class="brand">
-      <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
-      <span>Sitanshu <strong>Maurya.</strong></span>
-    </a>
-
-    
-
-    <div class="nav-links" id="navLinks">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="about.html" class="nav-link">About</a>
-      <a href="projects.html" class="nav-link">Projects</a>
-      <a href="tools.html" class="nav-link">Tools</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-    </div>
-<button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-</button>
-    
-
-  </nav>
-</header>
-
-<main>
-
-  <!-- CONTACT HERO -->
-  <section class="contact-hero">
-    <div class="container contact-hero-grid">
-
-      <div class="contact-hero-copy reveal">
-        <span class="contact-kicker">
-          <span class="contact-kicker-dot"></span>
-          CONTACT & CONVERSATIONS
-        </span>
-
-        <p class="eyebrow">A LITTLE SPACE FOR NEW IDEAS</p>
-
-        <h1>
-          Let's make<br>
-          <span class="contact-gradient-text">something meaningful.</span>
-        </h1>
-
-        <p class="contact-intro">
-          For collaborations, conversations and everything in between.
-          If you have an interesting idea, a project to discuss, or simply
-          want to connect, I'd be glad to hear from you.
-        </p>
-
-        <a href="#send-message" class="btn btn-primary contact-main-btn">
-          Start a conversation <span>↗</span>
-        </a>
-
-        <div class="contact-small-note">
-          <span class="contact-note-line"></span>
-          Good things often begin with a simple hello.
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="page-number">05 / OPEN CHANNEL</div>
+          <p class="eyebrow">CONTACT & CONVERSATIONS</p>
+          <h1>Let's make<br><span class="gradient-text">something meaningful.</span></h1>
+          <p class="hero-description">For collaborations, conversations and everything in between. Have an interesting idea, a project to discuss, or simply want to connect? I'd be glad to hear from you.</p>
+          <div class="hero-actions"><a href="#send-message" class="pill-btn primary">Start a conversation <span>↘</span></a><a href="mailto:sitanshumaurya463@gmail.com" class="pill-btn">Email me <span>↗</span></a></div>
+          <div class="hero-note">Good things often begin with a simple hello.</div>
+        </div>
+        <div class="contact-visual" aria-hidden="true">
+          <div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
+          <div class="contact-core"><span>SM</span></div>
+          <span class="float-label float-one">IDEAS ↗</span><span class="float-label float-two">CREATE ✦</span><span class="float-label float-three">CONNECT ∞</span>
         </div>
       </div>
+    </section>
 
-      <!-- Decorative visual -->
-      <div class="contact-hero-art reveal" aria-hidden="true">
-        <div class="contact-art-orbit orbit-one"></div>
-        <div class="contact-art-orbit orbit-two"></div>
-        <div class="contact-art-orbit orbit-three"></div>
-
-        <div class="contact-art-center">
-          <span class="contact-art-symbol">SM</span>
-          <span class="contact-art-caption">OPEN TO IDEAS</span>
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">FIND ME AROUND THE INTERNET</p><h2>Choose your <span class="gradient-text">way to connect.</span></h2><p class="sub">Different platforms, different interests — find me wherever you prefer.</p></div>
+        <div class="social-grid">
+          <a class="social-card" href="mailto:sitanshumaurya463@gmail.com"><span class="social-icon">✉</span><span class="social-copy"><strong>Email</strong><small>For direct conversations</small><em>sitanshumaurya463@gmail.com</em></span><span class="social-arrow">↗</span></a>
+          <a class="social-card" href="https://www.instagram.com/sitanshu_maurya/" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span><span class="social-copy"><strong>Instagram</strong><small>Everyday moments & interests</small><em>@sitanshu_maurya</em></span><span class="social-arrow">↗</span></a>
+          <a class="social-card" href="https://www.youtube.com/@sitanshu-maurya" target="_blank" rel="noopener noreferrer"><span class="social-icon">▷</span><span class="social-copy"><strong>YouTube</strong><small>Videos, ideas & explorations</small><em>Visit my channel</em></span><span class="social-arrow">↗</span></a>
+          <a class="social-card" href="https://www.chess.com/member/iota78" target="_blank" rel="noopener noreferrer"><span class="social-icon">♞</span><span class="social-copy"><strong>Chess.com</strong><small>For a game of chess</small><em>Find me as iota78</em></span><span class="social-arrow">↗</span></a>
+          <a class="social-card" href="https://t.me/sitanshumaurya" target="_blank" rel="noopener noreferrer"><span class="social-icon">➤</span><span class="social-copy"><strong>Telegram</strong><small>Another way to get in touch</small><em>@sitanshumaurya</em></span><span class="social-arrow">↗</span></a>
         </div>
-
-        <span class="contact-floating contact-float-one">Ideas ↗</span>
-        <span class="contact-floating contact-float-two">Create ✦</span>
-        <span class="contact-floating contact-float-three">Connect ∞</span>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-
-  <!-- SOCIAL LINKS -->
-  <section class="section contact-social-section">
-    <div class="container">
-
-      <div class="section-heading reveal">
-        <p class="eyebrow">FIND ME AROUND THE INTERNET</p>
-        <h2>Choose your <span class="accent-text">way to connect.</span></h2>
-        <p class="section-subtitle">
-          Different platforms, different interests — feel free to find me
-          wherever you prefer.
-        </p>
-      </div>
-
-      <div class="contact-social-grid">
-
-        <a class="social-card reveal"
-          href="mailto:sitanshumaurya463@gmail.com">
-          <span class="social-card-icon">✉</span>
-          <span class="social-card-content">
-            <strong>Email</strong>
-            <small>For direct conversations</small>
-            <span class="social-card-address">Send an email ↗</span>
-          </span>
-          <span class="social-card-arrow">↗</span>
-        </a>
-
-        <a class="social-card reveal"
-          href="https://www.instagram.com/sitanshu_maurya/"
-          target="_blank" rel="noopener noreferrer">
-          <span class="social-card-icon">◎</span>
-          <span class="social-card-content">
-            <strong>Instagram</strong>
-            <small>Everyday moments & interests</small>
-            <span class="social-card-address">@sitanshu_maurya</span>
-          </span>
-          <span class="social-card-arrow">↗</span>
-        </a>
-
-        <a class="social-card reveal"
-          href="https://www.youtube.com/@sitanshu-maurya"
-          target="_blank" rel="noopener noreferrer">
-          <span class="social-card-icon">▷</span>
-          <span class="social-card-content">
-            <strong>YouTube</strong>
-            <small>Videos, ideas & explorations</small>
-            <span class="social-card-address">Visit my channel</span>
-          </span>
-          <span class="social-card-arrow">↗</span>
-        </a>
-
-        <a class="social-card reveal"
-          href="https://www.chess.com/member/iota78"
-          target="_blank" rel="noopener noreferrer">
-          <span class="social-card-icon">♞</span>
-          <span class="social-card-content">
-            <strong>Chess.com</strong>
-            <small>For a game of chess</small>
-            <span class="social-card-address">Find me as iota78</span>
-          </span>
-          <span class="social-card-arrow">↗</span>
-        </a>
-
-        <a class="social-card reveal"
-          href="https://t.me/sitanshumaurya"
-          target="_blank" rel="noopener noreferrer">
-          <span class="social-card-icon">➤</span>
-          <span class="social-card-content">
-            <strong>Telegram</strong>
-            <small>Another way to get in touch</small>
-            <span class="social-card-address">@sitanshumaurya</span>
-          </span>
-          <span class="social-card-arrow">↗</span>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- MESSAGE FORM -->
-  <section class="section contact-message-section" id="send-message">
-    <div class="container">
-
-      <div class="contact-message-layout">
-
-        <div class="contact-message-copy reveal">
+    <section class="section" id="send-message">
+      <div class="container message-layout">
+        <div class="message-copy">
           <p class="eyebrow">YOUR TURN</p>
-
-          <h2>
-            Have something<br>
-            <span class="accent-text">on your mind?</span>
-          </h2>
-
-          <p>
-            Whether you're reaching out about a creative collaboration,
-            a project, an opportunity or an interesting conversation,
-            you can leave a message here.
-          </p>
-
-          <div class="contact-topic-list">
-            <div><span>01</span> Creative collaborations</div>
-            <div><span>02</span> Project discussions</div>
-            <div><span>03</span> Professional opportunities</div>
-            <div><span>04</span> Ideas and conversations</div>
-          </div>
+          <h2>Have something<br><span class="gradient-text">on your mind?</span></h2>
+          <p>Whether it's a creative collaboration, project, opportunity or an interesting conversation, leave a message here. Your email app will prepare a draft for you to review and send.</p>
+          <div class="topic-list"><div><span>01</span> Creative collaborations</div><div><span>02</span> Project discussions</div><div><span>03</span> Professional opportunities</div><div><span>04</span> Ideas and conversations</div></div>
         </div>
-
-
-        <div class="contact-form-card reveal">
-
-          <div class="contact-form-heading">
-            <span class="contact-form-label">WRITE A MESSAGE</span>
-            <span class="contact-form-decoration">✳</span>
-          </div>
-
+        <div class="form-card">
+          <div class="form-heading"><span>WRITE A MESSAGE</span><span>✳</span></div>
           <form id="contactForm">
-
-            <div class="contact-form-field">
-              <label for="senderName">Your name</label>
-              <input
-                type="text"
-                id="senderName"
-                name="name"
-                placeholder="What should I call you?"
-                maxlength="80"
-                autocomplete="name"
-                required>
-            </div>
-
-            <div class="contact-form-field">
-              <label for="senderEmail">Your email</label>
-              <input
-                type="email"
-                id="senderEmail"
-                name="email"
-                placeholder="you@example.com"
-                maxlength="120"
-                autocomplete="email"
-                required>
-            </div>
-
-            <div class="contact-form-field">
-              <label for="messageSubject">What's this about?</label>
-              <select id="messageSubject" name="subject" required>
-                <option value="" disabled selected>Select a topic</option>
-                <option value="Collaboration">Creative collaboration</option>
-                <option value="Project discussion">Project discussion</option>
-                <option value="Professional opportunity">Professional opportunity</option>
-                <option value="General conversation">General conversation</option>
-                <option value="Other">Something else</option>
-              </select>
-            </div>
-
-            <div class="contact-form-field">
-              <label for="senderMessage">Your message</label>
-              <textarea
-                id="senderMessage"
-                name="message"
-                rows="5"
-                maxlength="3000"
-                placeholder="Write what's on your mind..."
-                required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary contact-submit-btn">
-              Prepare email <span>↗</span>
-            </button>
-
-            <p class="contact-form-note">
-              Your email app will open with the message prepared.
-              You can review it before sending.
-            </p>
-
-            <p id="contactFormStatus"
-              class="contact-form-status"
-              role="status"
-              aria-live="polite"></p>
-
+            <div class="field"><label for="senderName">Your name</label><input id="senderName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="What should I call you?" required></div>
+            <div class="field"><label for="senderEmail">Your email</label><input id="senderEmail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="messageSubject">What's this about?</label><select id="messageSubject" name="subject" required><option value="" disabled selected>Select a topic</option><option>Creative collaboration</option><option>Project discussion</option><option>Professional opportunity</option><option>General conversation</option><option>Something else</option></select></div>
+            <div class="field"><label for="senderMessage">Your message</label><textarea id="senderMessage" name="message" rows="5" maxlength="3000" placeholder="Write what's on your mind..." required></textarea><small id="charCount">0 / 3000 characters</small></div>
+            <button type="submit" class="pill-btn primary submit-btn">Prepare email <span>↗</span></button>
+            <p class="form-note">This form does not send or store your message. It opens your default email app with a draft addressed to Sitanshu Maurya.</p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
-
       </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="closing"><span class="closing-symbol">✳</span><p class="eyebrow">UNTIL THEN</p><h2>Stay curious. <span class="gradient-text">Keep creating.</span></h2><p>Thanks for taking the time to visit my little corner of the internet. Hope our paths cross again.</p><a href="index.html" class="pill-btn primary">Back to home ↑</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div><a href="index.html" class="footer-brand">Sitanshu Maurya.</a><br><span>Made with care, curiosity and a little bit of code.</span></div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="tools.html">Tools</a></div>
+      <span>© <span id="year"></span> Sitanshu Maurya</span>
     </div>
-  </section>
+  </footer>
 
-
-  <!-- CLOSING NOTE -->
-  <section class="contact-closing-section">
-    <div class="container reveal">
-      <span class="contact-closing-symbol">✳</span>
-      <p class="eyebrow">UNTIL THEN</p>
-      <h2>Stay curious. Keep creating.</h2>
-      <p>
-        Thank you for taking the time to visit my little corner of the internet.
-      </p>
-      <a href="index.html" class="text-link">
-        Back to the beginning ↑
-      </a>
-    </div>
-  </section>
-
-</main>
-
-
-<footer class="site-footer">
-  <div class="container footer-content">
-    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
-    <p>Made with care, curiosity and a little bit of code.</p>
-    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
-  </div>
-</footer>
-
+  <script>
+    const menuButton=document.getElementById("menuToggle");
+    const navLinks=document.getElementById("navLinks");
+    if(menuButton&&navLinks){
+      menuButton.addEventListener("click",()=>{const opened=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));});
+      navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}));
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const message=document.getElementById("senderMessage");
+    const count=document.getElementById("charCount");
+    message.addEventListener("input",()=>{count.textContent=`${message.value.length} / 3000 characters`;});
+    document.getElementById("contactForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      const form=event.currentTarget;
+      if(!form.reportValidity()) return;
+      const name=document.getElementById("senderName").value.trim();
+      const email=document.getElementById("senderEmail").value.trim();
+      const subject=document.getElementById("messageSubject").value;
+      const body=document.getElementById("senderMessage").value.trim();
+      const mailSubject=encodeURIComponent(`${subject} — from ${name}`);
+      const mailBody=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${body}`);
+      document.getElementById("formStatus").textContent="Opening your email app with a prepared draft…";
+      window.location.href=`mailto:sitanshumaurya463@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    });
+  </script>
 </body>
-                </html>
+</html>
