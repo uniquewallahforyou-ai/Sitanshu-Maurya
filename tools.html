@@ -1312,6 +1312,233 @@
   overflow-wrap: anywhere;
 }
 
+/* =================================
+   UTILITY STUDIO — VISUAL UPGRADE
+================================= */
+
+.tools-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 95px 0 75px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(8,203,208,.20), transparent 30%),
+    radial-gradient(circle at 5% 90%, rgba(80,160,255,.12), transparent 32%),
+    var(--bg);
+}
+
+.tools-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.tools-hero h1 {
+  max-width: 750px;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -3.5px;
+  font-weight: 850;
+}
+
+.tools-hero p:not(.eyebrow) {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 570px;
+}
+
+.tools-search {
+  margin-top: 35px;
+  padding: 17px 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.045);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.tools-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(8,203,208,.13);
+  transform: translateY(-2px);
+}
+
+.tools-content {
+  padding: 42px 0 100px;
+}
+
+.tools-filters {
+  position: sticky;
+  top: 75px;
+  z-index: 5;
+  padding: 13px;
+  margin-bottom: 45px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 25px rgba(0,0,0,.045);
+}
+
+.tool-filter {
+  padding: 11px 18px;
+  transition: all .22s ease;
+}
+
+.tool-filter:hover {
+  transform: translateY(-2px);
+}
+
+.tool-filter.active {
+  box-shadow: 0 5px 15px rgba(8,203,208,.22);
+}
+
+.tools-category {
+  margin: 48px 0 22px;
+}
+
+.tools-category h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.tools-category span {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--surface-soft);
+}
+
+.tools-grid {
+  gap: 20px;
+}
+
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 245px;
+  padding: 25px;
+  border-radius: 19px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.035);
+  transition: transform .25s ease, box-shadow .25s ease,
+              border-color .25s ease;
+}
+
+.tool-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #72aaff);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 35px rgba(8,203,208,.12);
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+.tool-icon {
+  width: 49px;
+  height: 49px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,
+    rgba(8,203,208,.17),
+    rgba(100,160,255,.13));
+  font-size: 1.55rem;
+}
+
+.tool-card h3 {
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.tool-card p {
+  line-height: 1.7;
+}
+
+.tool-status {
+  letter-spacing: .2px;
+}
+
+.tool-button {
+  border-radius: 11px;
+  padding: 12px 19px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tool-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(8,203,208,.25);
+}
+
+.tool-button:focus-visible,
+.tool-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+  .tools-hero {
+    padding: 65px 0 42px;
+  }
+
+  .tools-hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -2.5px;
+  }
+
+  .tools-hero p:not(.eyebrow) {
+    font-size: .95rem;
+  }
+
+  .tools-content {
+    padding-top: 25px;
+  }
+
+  .tools-filters {
+    position: static;
+    padding: 10px;
+    gap: 8px;
+    margin-bottom: 32px;
+    border-radius: 15px;
+  }
+
+  .tool-filter {
+    padding: 9px 13px;
+    font-size: .76rem;
+  }
+
+  .tools-category {
+    margin-top: 35px;
+  }
+
+  .tools-grid {
+    gap: 14px;
+  }
+
+  .tool-card {
+    min-height: 215px;
+    padding: 21px;
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card,
+  .tool-button,
+  .tool-filter,
+  .tools-search {
+    transition: none;
+  }
+}
+  
+  
   </style>
 </head>
 
