@@ -12,7 +12,7 @@
   <meta property="og:title" content="Sitanshu Maurya | Personal Universe">
   <meta property="og:description" content="A little space for my work, interests and ideas.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/profile.jpg">
+  <meta property="og:image" content="https://sitanshu.qd.je/assets/images/profile.jpg">
 
   <title>Sitanshu Maurya </title>
 
@@ -574,6 +574,94 @@
   border-radius: 20px;
 }
   
+
+
+    /* REFINED HERO — visual first, introduction second */
+    .redesigned-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 0 22px;
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(72,91,190,.18), transparent 42%),
+        radial-gradient(ellipse at 12% 70%, rgba(13,188,198,.09), transparent 34%);
+    }
+    .redesigned-hero .hero-grain {
+      position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.16;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    }
+    .redesigned-hero-inner {
+      position:relative; z-index:1; display:flex; flex-direction:column;
+      align-items:center; gap:4px;
+    }
+    .redesigned-art {
+      width:min(100%,760px); min-height:490px; margin:0 auto 6px;
+      overflow:hidden; isolation:isolate;
+    }
+    .redesigned-art .showpiece-nebula {
+      width:clamp(270px,43vw,420px); height:clamp(270px,43vw,420px);
+      opacity:.78; filter:saturate(1.25) contrast(1.08);
+      box-shadow:0 0 90px rgba(94,105,255,.26),0 0 150px rgba(20,203,212,.10);
+      -webkit-mask-image:radial-gradient(circle,#000 48%,rgba(0,0,0,.8) 68%,transparent 76%);
+      mask-image:radial-gradient(circle,#000 48%,rgba(0,0,0,.8) 68%,transparent 76%);
+    }
+    .redesigned-art .showpiece-nebula img { animation:nebula-drift 70s linear infinite; }
+    @keyframes nebula-drift { from{transform:rotate(0) scale(1.12)} to{transform:rotate(360deg) scale(1.12)} }
+    .nebula-label {
+      position:absolute; top:12px; left:50%; transform:translateX(-50%);
+      z-index:5; white-space:nowrap; display:flex; align-items:center; gap:9px;
+      color:#b9d7ed; font:9px 'Orbitron',sans-serif; letter-spacing:2px;
+      padding:10px 14px; border:1px solid rgba(143,199,255,.18);
+      border-radius:30px; background:rgba(7,15,36,.55); backdrop-filter:blur(12px);
+    }
+    .nebula-halo {position:absolute; border:1px solid rgba(116,193,255,.16); border-radius:50%; pointer-events:none}
+    .halo-one {width:500px;height:500px}
+    .halo-two {width:560px;height:360px;transform:rotate(-25deg);border-style:dashed;opacity:.55}
+    .redesigned-art .showpiece-portrait {
+      width:clamp(175px,22vw,225px); height:clamp(235px,29vw,300px);
+      border-radius:20px; padding:4px; background:linear-gradient(145deg,#d5fbff,#6389ff 48%,#b08cff);
+      box-shadow:0 0 25px rgba(79,209,255,.32),0 18px 55px rgba(0,0,0,.55);
+    }
+    .redesigned-art .showpiece-portrait img {border-radius:16px; object-position:center 25%}
+    .redesigned-art .portrait-caption {border-radius:0 0 16px 16px;left:4px;right:4px;bottom:4px}
+    .redesigned-art .showpiece-tag {font-size:8px;letter-spacing:1.2px}
+    .redesigned-art .tag-one {right:7%;top:28%}
+    .redesigned-art .tag-two {left:7%;bottom:22%}
+    .orbit-dot {position:absolute;z-index:4;width:7px;height:7px;border-radius:50%;background:#a9efff;box-shadow:0 0 15px 4px rgba(100,204,255,.65)}
+    .dot-a {top:26%;left:23%}.dot-b {right:19%;bottom:27%;width:5px;height:5px}.dot-c {right:27%;top:18%;width:4px;height:4px}
+    .hand-note {position:absolute;z-index:4;color:#b7c9e9;font:italic 12px 'Space Grotesk',sans-serif;opacity:.8;letter-spacing:.3px}
+    .note-one {left:13%;top:34%;transform:rotate(-9deg)}.note-two {right:13%;bottom:34%;transform:rotate(7deg)}
+    .redesigned-copy {width:min(100%,760px);text-align:center;margin:0 auto;padding:10px 20px 18px}
+    .redesigned-copy .cosmic-kicker {display:flex;align-items:center;justify-content:center;gap:10px}
+    .kicker-line {width:25px;height:1px;background:var(--accent,#08cbd0);display:inline-block}
+    .redesigned-copy h1 {font-size:clamp(2.2rem,5.5vw,4.5rem);line-height:1.12;letter-spacing:-1.8px;margin:12px 0 18px}
+    .redesigned-copy .cosmic-home-description {max-width:620px;margin:0 auto;line-height:1.85}
+    .hero-interest-row {display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px auto 24px}
+    .hero-interest-row span {font-size:11px;color:#c8d7ee;padding:7px 11px;border:1px solid rgba(150,190,230,.18);border-radius:30px;background:rgba(12,25,54,.45)}
+    .redesigned-copy .cosmic-home-actions {justify-content:center}
+    .redesigned-copy .cosmic-home-meta {justify-content:center;margin-top:25px}
+    .hero-bottom-note {position:relative;z-index:1;display:flex;align-items:center;gap:14px;justify-content:center;padding-top:12px;color:var(--muted);font:9px 'Orbitron',sans-serif;letter-spacing:2px}
+    .hero-bottom-rule {width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+    @media(max-width:600px) {
+      .redesigned-hero {padding-top:22px}
+      .redesigned-art {min-height:365px;width:100%;margin-bottom:0}
+      .redesigned-art .showpiece-nebula {width:270px;height:270px}
+      .halo-one {width:330px;height:330px}.halo-two{width:360px;height:250px}
+      .redesigned-art .showpiece-portrait {width:165px;height:225px}
+      .redesigned-art .tag-one {right:0;top:24%}
+      .redesigned-art .tag-two {left:0;bottom:17%}
+      .redesigned-art .showpiece-tag {font-size:7px;padding:8px 9px}
+      .note-one {left:2%;top:36%;font-size:10px}.note-two{right:2%;bottom:31%;font-size:10px}
+      .nebula-label {font-size:7px;letter-spacing:1.2px;top:2px}
+      .redesigned-copy {padding:8px 8px 16px}
+      .redesigned-copy h1 {letter-spacing:-1px}
+      .hero-interest-row {gap:6px;margin:16px auto 20px}
+      .hero-interest-row span {font-size:10px;padding:6px 9px}
+      .hero-bottom-note {font-size:7px;letter-spacing:1px}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .redesigned-art .showpiece-nebula img {animation:none!important}
+    }
+
   </style>
 </head>
 
@@ -614,43 +702,73 @@
 <main>
 
   <!-- COSMIC HOME HERO -->
-  <section class="cosmic-home-hero" id="home">
+  <section class="cosmic-home-hero redesigned-hero" id="home">
     <div class="cosmic-home-bg"></div>
     <div class="cosmic-stars"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
 
-    <div class="container cosmic-home-layout">
+    <div class="container redesigned-hero-inner">
+      <!-- Visual comes first: nebula, then portrait -->
+      <div class="cosmic-home-art redesigned-art">
+        <div class="nebula-label"><span class="cosmic-status-dot"></span> A SMALL UNIVERSE, STILL EXPANDING</div>
 
-      <div class="cosmic-home-content reveal">
-
-        <div class="cosmic-status">
-          <span class="cosmic-status-dot"></span>
-          A SPACE OF MY OWN
+        <div class="showpiece-nebula">
+          <img
+            src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=85"
+            alt="A colourful nebula in deep space"
+            fetchpriority="high"
+          >
         </div>
 
-        <p class="cosmic-kicker">
-          WELCOME TO MY LITTLE CORNER OF THE INTERNET
-        </p>
+        <div class="nebula-halo halo-one"></div>
+        <div class="nebula-halo halo-two"></div>
+        <div class="showpiece-orbit orbit-a"></div>
+        <div class="showpiece-orbit orbit-b"></div>
+        <div class="showpiece-orbit orbit-c"></div>
 
-        <h1>
-          Exploring ideas.<br>
-          Creating <span>possibilities.</span>
-        </h1>
+        <div class="orbit-dot dot-a"></div>
+        <div class="orbit-dot dot-b"></div>
+        <div class="orbit-dot dot-c"></div>
 
+        <div class="showpiece-portrait">
+          <img
+            src="assets/images/profile.jpg"
+            alt="Portrait of Sitanshu Maurya"
+            fetchpriority="high"
+            onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/uniquewallahforyou-ai/Sitanshu-Maurya/main/assets/images/profile.jpg';"
+          >
+          <div class="portrait-caption">
+            <span>THE PERSON BEHIND THE PROJECTS</span>
+            <strong>SITANSHU MAURYA</strong>
+          </div>
+        </div>
+
+        <div class="showpiece-tag tag-one"><span>✳</span> CURIOUS BY NATURE</div>
+        <div class="showpiece-tag tag-two"><span class="cosmic-status-dot"></span> ALWAYS IN PROGRESS</div>
+        <span class="showpiece-star star-one">✦</span>
+        <span class="showpiece-star star-two">✧</span>
+        <span class="showpiece-star star-three">✳</span>
+        <span class="hand-note note-one">keep looking up ↗</span>
+        <span class="hand-note note-two">made of questions</span>
+      </div>
+
+      <!-- Text comes after the visual -->
+      <div class="cosmic-home-content redesigned-copy">
+        <p class="cosmic-kicker"><span class="kicker-line"></span> WELCOME TO MY CORNER OF THE INTERNET</p>
+        <h1>Exploring ideas.<br>Creating <span>possibilities.</span></h1>
         <p class="cosmic-home-description">
-          Welcome to my digital space. I'm Sitanshu Maurya — a creator,
-          learner and explorer with a passion for science, technology,
-          creativity and innovation. Here, ideas turn into projects,
-          interests become experiences, and learning never stops.
+          Hey, I'm Sitanshu — a creator, learner and explorer interested in
+          science, technology, design and the little ideas that make life interesting.
+          This is where I collect things I'm building, learning and figuring out.
         </p>
+
+        <div class="hero-interest-row">
+          <span>✦ Science</span><span>↗ Technology</span><span>✳ Creativity</span><span>⌁ New ideas</span>
+        </div>
 
         <div class="cosmic-home-actions">
-          <a href="projects.html" class="btn btn-primary">
-            Explore my work ↗
-          </a>
-
-          <a href="about.html" class="btn btn-outline">
-            Discover my journey
-          </a>
+          <a href="projects.html" class="btn btn-primary">Explore my work ↗</a>
+          <a href="about.html" class="btn btn-outline">A little about me</a>
         </div>
 
         <div class="cosmic-home-meta">
@@ -658,61 +776,15 @@
           <span class="cosmic-meta-line"></span>
           <span>INDIA</span>
         </div>
-
       </div>
-
-      <!-- COSMIC VISUAL SHOWPIECE -->
-      <div class="cosmic-home-art reveal">
-
-        <div class="showpiece-nebula">
-          <img
-            src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=90"
-            alt="Colourful nebula in deep space"
-          >
-        </div>
-
-        <div class="showpiece-orbit orbit-a"></div>
-        <div class="showpiece-orbit orbit-b"></div>
-        <div class="showpiece-orbit orbit-c"></div>
-
-        <div class="showpiece-portrait">
-          <img
-  src="/assets/profile.jpg"
-  alt="Sitanshu Maurya"
-  onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/uniquewallahforyou-ai/Sitanshu-Maurya/main/assets/profile.jpg';"
->
-
-          <div class="portrait-caption">
-            <span>PERSONAL UNIVERSE</span>
-            <strong>SITANSHU MAURYA</strong>
-          </div>
-        </div>
-
-        <div class="showpiece-tag tag-one">
-          <span>✦</span>
-          EXPLORING THE UNKNOWN
-        </div>
-
-        <div class="showpiece-tag tag-two">
-          <span class="cosmic-status-dot"></span>
-          ALWAYS IN PROGRESS
-        </div>
-
-        <div class="showpiece-star star-one">✦</div>
-        <div class="showpiece-star star-two">✧</div>
-        <div class="showpiece-star star-three">✦</div>
-
-      </div>
-
     </div>
 
-    <div class="cosmic-home-bottom container">
-      <span>SCROLL TO EXPLORE</span>
-      <span class="cosmic-scroll-line"></span>
+    <div class="hero-bottom-note container">
+      <span>SCROLL A LITTLE. THERE'S MORE.</span>
+      <span class="hero-bottom-rule"></span>
       <span>01 — 05</span>
     </div>
   </section>
-
   <!-- QUICK INTRO -->
   <section class="section">
     <div class="container">
@@ -792,7 +864,7 @@
     </div>
   </section>
 
-  <!-- UTILITY HUB -->
+   <!-- UTILITY HUB -->
   <section class="section home-tools-section" id="utility-hub">
     <div class="container">
 
