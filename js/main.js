@@ -533,3 +533,58 @@ if (contactForm) {
 
   document.body.prepend(scene);
 })();
+
+/* PROJECT CAROUSEL NAVIGATION */
+
+(() => {
+  const carousel = document.querySelector(".project-carousel");
+  const previous = document.getElementById("projectPrev");
+  const next = document.getElementById("projectNext");
+  const counter = document.getElementById("projectCount");
+
+  if (!carousel || !previous || !next || !counter) return;
+
+  const getVisibleProjects = () =>
+    [...carousel.querySelectorAll(".creative-project")]
+      .filter(card => !card.classList.contains("hidden"));
+
+  function updateCounter() {
+    const cards = getVisibleProjects();
+    if (!cards.length) {
+      counter.textContent = "00 / 00";
+      return;
+    }
+
+    const first = cards[0];
+    const index = cards.findIndex(card =>
+      card.offsetLeft >= carousel.scrollLeft + carousel.offsetLeft - 5
+    );
+
+    const current = Math.max(0, index);
+    counter.textContent =
+      String(current + 1).padStart(2, "0") +
+      " / " +
+      String(cards.length).padStart(2, "0");
+  }
+
+  previous.addEventListener("click", () => {
+    carousel.scrollBy({ left: -290, behavior: "smooth" });
+  });
+
+  next.addEventListener("click", () => {
+    carousel.scrollBy({ left: 290, behavior: "smooth" });
+  });
+
+  carousel.addEventListener("scroll", updateCounter);
+
+  document.querySelectorAll(".portfolio-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      setTimeout(() => {
+        carousel.scrollTo({ left: 0, behavior: "smooth" });
+        updateCounter();
+      }, 50);
+    });
+  });
+
+  updateCounter();
+})();
