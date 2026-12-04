@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="css/tools.css">
+  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free browser-based PDF, image, QR, writing and productivity tools by Sitanshu Maurya.">
@@ -104,8 +104,12 @@ h1,h2,h3{line-height:1.2}h1{font:700 clamp(38px,7vw,70px) Orbitron,sans-serif;le
 <footer class="footer"><div class="container">© <span id="year"></span> <strong>Sitanshu Maurya.</strong> Built with curiosity and a little cosmic energy.</div></footer>
 <script>
 const $=id=>document.getElementById(id);
-const menu=$("menuToggle"),nav=$("navLinks");menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",open);});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+const menu=$("menuToggle"),nav=$("navLinks");
+if(menu && nav){
+  menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+  document.addEventListener("click",e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}});
+}
 $("year").textContent=new Date().getFullYear();
 const cards=[...document.querySelectorAll(".tool-card")],groups=[...document.querySelectorAll(".group")],filters=[...document.querySelectorAll(".filter")];let active="all";
 function filterTools(){let q=$("toolSearch").value.toLowerCase().trim(),shown=0;cards.forEach(c=>{let ok=(active==="all"||c.dataset.category===active)&&((c.innerText+" "+c.dataset.search).toLowerCase().includes(q));c.hidden=!ok;if(ok)shown++});groups.forEach(g=>g.hidden=!g.querySelector(".tool-card:not([hidden])"));$("toolsEmpty").style.display=shown?"none":"block";}
@@ -133,6 +137,13 @@ let todos=[];function drawTodos(){let done=todos.filter(t=>t.done).length;$("tod
 function addTodo(){let v=$("todoInput").value.trim();if(!v)return;todos.push({text:v,done:false});$("todoInput").value="";drawTodos()}$("addTodo").onclick=addTodo;$("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTodo()});$("clearDone").onclick=()=>{todos=todos.filter(t=>!t.done);drawTodos()};
 let flashcards=[],flashIndex=0,flipped=false;function drawFlash(){if(!flashcards.length){$("flashDisplay").innerHTML="<strong>Create your first flashcard</strong>";$("flashCount").textContent="0 cards";return}let f=flashcards[flashIndex];$("flashDisplay").innerHTML=`<div><small>${flipped?"ANSWER":"QUESTION"} · ${flashIndex+1}/${flashcards.length}</small><br><strong></strong></div>`;$("flashDisplay").querySelector("strong").textContent=flipped?f.a:f.q;$("flashCount").textContent=`${flashIndex+1} of ${flashcards.length} cards`;}$("addFlash").onclick=()=>{let q=$("flashQ").value.trim(),a=$("flashA").value.trim();if(!q||!a)return;flashcards.push({q,a});$("flashQ").value="";$("flashA").value="";flashIndex=flashcards.length-1;flipped=false;drawFlash()};$("flipFlash").onclick=()=>{if(flashcards.length){flipped=!flipped;drawFlash()}};$("flashDisplay").onclick=()=>$("flipFlash").click();$("nextFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex+1)%flashcards.length;flipped=false;drawFlash()}};$("prevFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flipped=false;drawFlash()}};
 let pdfFiles=[];$("pdfFiles").onchange=e=>{pdfFiles=[...e.target.files];$("pdfInfo").textContent=pdfFiles.length?pdfFiles.map(f=>`${f.name} (${(f.size/1024).toFixed(1)} KB)`).join(" · "):"No files selected."};$("mergePDF").onclick=async()=>{if(pdfFiles.length<2){$("pdfStatus").textContent="Select at least two PDF files.";return}if(!window.PDFLib){$("pdfStatus").textContent="PDF library is loading. Try again.";return}try{$("pdfStatus").textContent="Merging PDFs…";let out=await PDFLib.PDFDocument.create();for(let f of pdfFiles){let doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());let pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(p=>out.addPage(p))}let bytes=await out.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="merged.pdf";a.click();URL.revokeObjectURL(url);$("pdfStatus").textContent="Merged PDF downloaded."}catch(e){$("pdfStatus").textContent="Could not merge these files. Check that they are valid, unencrypted PDFs."}};
+
+const miniTrack=$("miniToolTrack");
+if(miniTrack){
+  const moveMini=dir=>miniTrack.scrollBy({left:dir*Math.min(300,miniTrack.clientWidth*.78),behavior:"smooth"});
+  $("toolCarouselPrev")?.addEventListener("click",()=>moveMini(-1));
+  $("toolCarouselNext")?.addEventListener("click",()=>moveMini(1));
+}
 </script>
-<script src="js/tools.js"></script>
+
 </body></html>

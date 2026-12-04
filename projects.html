@@ -108,7 +108,12 @@
           <button class="filter-btn" type="button" data-filter="gaming" aria-pressed="false">Game development</button>
         </div>
 
-        <div class="project-grid" id="projectGrid">
+        <div class="project-carousel-controls" aria-label="Project carousel controls">
+          <button type="button" class="carousel-arrow" id="projectPrev" aria-label="Previous projects">←</button>
+          <span class="carousel-hint">Swipe or use the arrows to explore</span>
+          <button type="button" class="carousel-arrow" id="projectNext" aria-label="Next projects">→</button>
+        </div>
+        <div class="project-grid project-carousel" id="projectGrid">
           <article class="project-card" data-category="content">
             <div class="project-art art-blog">
               <span class="art-index">01 / WORDS & IDEAS</span>
@@ -164,7 +169,7 @@
               <div class="tags"><span>Books</span><span>Writing</span></div>
               <h3>My Books</h3>
               <p>A growing collection of my books, writing projects and published works.</p>
-              <div class="project-actions"><a class="project-link" href="https://payhip.com/Sitanshu" target="_blank" rel="noopener noreferrer">Explore my store ↗</a><span class="status">More books coming soon</span></div>
+              <div class="project-actions"><a class="project-link" href="assets/images/The_Two_Sides_of_My_Mind_Professional_Ebook.pdf.pdf" target="_blank" rel="noopener noreferrer">Read the book ↗</a><span class="status">More books coming soon</span></div>
               <details class="project-details"><summary>Discover this project</summary><div class="details-content"><p>Every book has its own idea, subject and story. This is where I bring my written work together.</p></div></details>
             </div>
           </article>
@@ -233,5 +238,20 @@
       filterStatus.textContent=filter==="all"?"Showing all featured projects and concepts.":`Showing ${visible} project${visible===1?"":"s"} in this category.`;
     }));
   </script>
+
+<script>
+(() => {
+  const track = document.getElementById("projectGrid");
+  const prev = document.getElementById("projectPrev");
+  const next = document.getElementById("projectNext");
+  if (!track || !prev || !next) return;
+  const step = () => {
+    const card = track.querySelector(".project-card");
+    return card ? card.getBoundingClientRect().width + 22 : track.clientWidth * .8;
+  };
+  prev.addEventListener("click", () => track.scrollBy({left: -step(), behavior: "smooth"}));
+  next.addEventListener("click", () => track.scrollBy({left: step(), behavior: "smooth"}));
+})();
+</script>
 </body>
 </html>
