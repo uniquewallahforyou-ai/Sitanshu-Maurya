@@ -491,3 +491,45 @@ if (contactForm) {
   }
 })();
 
+/* =====================================
+   CREATE THE LIVING COSMOS
+===================================== */
+
+(function createCosmicScene() {
+  if (document.querySelector(".cosmic-scene")) return;
+
+  const scene = document.createElement("div");
+  scene.className = "cosmic-scene";
+  scene.setAttribute("aria-hidden", "true");
+
+  // Create stars
+  for (let i = 0; i < 85; i++) {
+    const star = document.createElement("span");
+    star.className = "cosmic-star";
+
+    star.style.setProperty("--x", Math.random() * 100 + "%");
+    star.style.setProperty("--y", Math.random() * 100 + "%");
+    star.style.setProperty("--star-size", (Math.random() * 2 + 1) + "px");
+    star.style.setProperty("--delay", Math.random() * 5 + "s");
+    star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
+
+    scene.appendChild(star);
+  }
+
+  // Add moon
+  const moon = document.createElement("div");
+  moon.className = "cosmic-moon";
+  scene.appendChild(moon);
+
+  // Add black hole
+  const blackhole = document.createElement("div");
+  blackhole.className = "cosmic-blackhole";
+  scene.appendChild(blackhole);
+
+  // Add shooting star
+  const shootingStar = document.createElement("div");
+  shootingStar.className = "cosmic-shooting-star";
+  scene.appendChild(shootingStar);
+
+  document.body.prepend(scene);
+})();
