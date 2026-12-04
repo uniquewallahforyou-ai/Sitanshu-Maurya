@@ -5,11 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Explore free online tools for PDFs, images, text, everyday conversions and productivity.">
-  <meta name="author" content="Sitanshu Maurya">
-  <meta name="theme-color" content="#08cbd0">
+  <meta name="description" content="Explore free online tools by Sitanshu Maurya. Merge, split, compress and convert PDFs, resize images, generate QR codes, count words and use productivity tools.">
 
-  <title>Utility Hub | Sitanshu Maurya</title>
+<meta name="keywords" content="free online tools, PDF tools, PDF merger, PDF compressor, PDF converter, image resizer, QR code generator, word counter, unit converter, productivity tools">
+
+<title>Free Online Tools – PDF, Image & Productivity Tools | Sitanshu Maurya</title>
+
+<meta property="og:title" content="Free Online Tools | Sitanshu Maurya">
+<meta property="og:description" content="Discover simple, free online tools for PDFs, images, writing and everyday productivity.">
+<meta property="og:type" content="website">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -17,186 +21,107 @@
  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style>
-    .tools-hero {
-      padding: 82px 0 55px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(8,203,208,.13), transparent 32%),
-        var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
+    
+     
 
-    .tools-hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      margin: 14px 0 18px;
-    }
+<!-- CREATIVE UTILITY STUDIO HERO -->
+<section class="tools-hero">
+  <div class="container tools-hero-layout">
 
-    .tools-hero p:not(.eyebrow) {
-      color: var(--muted);
-      max-width: 650px;
-    }
+    <div class="tools-hero-copy">
 
-    .tools-search {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 620px;
-      margin-top: 30px;
-      padding: 14px 17px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-    }
+      <p class="eyebrow">
+        <span class="status-dot"></span>
+        THE DIGITAL UTILITY STUDIO
+      </p>
 
-    .tools-search span {
-      color: var(--accent-dark);
-      font-size: 1.2rem;
-    }
+      <h1>
+        Your everyday tasks,
+        <span class="accent-text">made simpler.</span>
+      </h1>
 
-    .tools-search input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--text);
-    }
+      <p>
+        Explore free online tools for PDF editing,
+        image conversion, QR codes, writing and
+        everyday productivity. Simple tools.
+        Useful solutions.
+      </p>
 
-    .tools-content {
-      padding: 55px 0 95px;
-    }
+      <label class="tools-search" for="toolSearch">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="toolSearch"
+          type="search"
+          placeholder="Find a tool... PDF, image, QR code..."
+          autocomplete="off"
+        >
+        <span class="tools-search-hint">SEARCH</span>
+      </label>
 
-    .tools-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-bottom: 35px;
-    }
+      <div class="tools-hero-tags">
+        <span>✦ Free tools</span>
+        <span>✦ Easy to use</span>
+        <span>✦ No installation</span>
+      </div>
 
-    .tool-filter {
-      padding: 9px 15px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: .8rem;
-      font-weight: 650;
-      cursor: pointer;
-    }
+    </div>
 
-    .tool-filter.active,
-    .tool-filter:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #062d35;
-    }
+    <div class="tools-hero-visual">
 
-    .tools-category {
-      margin: 42px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+      <div class="studio-card">
 
-    .tools-category h2 {
-      font-size: 1.35rem;
-      letter-spacing: -.4px;
-    }
+        <div class="studio-card-top">
+          <span class="studio-live-dot"></span>
+          <span>YOUR TOOLKIT</span>
+          <span class="studio-card-menu">•••</span>
+        </div>
 
-    .tools-category span {
-      color: var(--muted);
-      font-size: .8rem;
-    }
+        <div class="studio-card-heading">
+          <span>Explore possibilities</span>
+          <strong>One little studio.<br>Many useful tools.</strong>
+        </div>
 
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
-    }
+        <div class="studio-tool-grid">
 
-    .tool-card {
-      min-height: 205px;
-      padding: 23px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      transition: transform .22s, box-shadow .22s;
-    }
+          <div class="studio-tool-item">
+            <span>📄</span>
+            <small>PDF Tools</small>
+          </div>
 
-    .tool-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
+          <div class="studio-tool-item">
+            <span>🖼️</span>
+            <small>Images</small>
+          </div>
 
-    .tool-card[hidden],
-    .tool-group[hidden] {
-      display: none;
-    }
+          <div class="studio-tool-item">
+            <span>▦</span>
+            <small>QR Codes</small>
+          </div>
 
-    .tool-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      color: var(--accent-dark);
-      font-size: 1.35rem;
-      margin-bottom: 17px;
-    }
+          <div class="studio-tool-item">
+            <span>✍️</span>
+            <small>Writing</small>
+          </div>
 
-    .tool-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 7px;
-    }
+        </div>
 
-    .tool-card p {
-      color: var(--muted);
-      font-size: .84rem;
-      flex: 1;
-    }
+        <div class="studio-card-bottom">
+          <span>Designed for everyday use</span>
+          <span>↗</span>
+        </div>
 
-    .tool-status {
-      align-self: flex-start;
-      margin-top: 18px;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: var(--surface-soft);
-      color: var(--accent-dark);
-      font-size: .68rem;
-      font-weight: 750;
-    }
+      </div>
 
-    .tool-button {
-      align-self: flex-start;
-      margin-top: 18px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #062d35;
-      font-weight: 700;
-      cursor: pointer;
-    }
+      <div class="studio-floating-note">
+        <span>✦</span>
+        A little more productive
+      </div>
 
-    .tools-empty {
-      display: none;
-      padding: 30px 0;
-      color: var(--muted);
-      text-align: center;
-    }
+    </div>
 
-    .tools-note {
-      margin-top: 42px;
-      padding: 22px 25px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: .88rem;
-    }
+  </div>
+</section>
+    
 
     /* WORD COUNTER */
 
