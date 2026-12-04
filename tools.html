@@ -1300,18 +1300,31 @@
   box-shadow: 0 8px 25px rgba(0,0,0,.045);
 }
 
+
 .tool-filter {
   padding: 11px 18px;
-  transition: all .22s ease;
+  border: 1px solid rgba(69, 234, 255, .25);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #111a30, #090e20);
+  color: #dceaff;
+  font: inherit;
+  cursor: pointer;
+  transition: all .25s ease;
 }
 
 .tool-filter:hover {
   transform: translateY(-2px);
+  border-color: #45eaff;
+  box-shadow: 0 0 18px rgba(69, 234, 255, .15);
 }
 
 .tool-filter.active {
-  box-shadow: 0 5px 15px rgba(8,203,208,.22);
+  color: #04101c;
+  background: linear-gradient(110deg, #35e8ff, #8b7cff);
+  border-color: transparent;
+  box-shadow: 0 5px 20px rgba(53, 232, 255, .2);
 }
+
 
 .tools-category {
   margin: 48px 0 22px;
