@@ -3025,17 +3025,17 @@ summary:focus-visible {
 
 /* Dark theme adjustments */
 
-body.dark .thoughts-hero {
+.thoughts-hero {
   background:
     radial-gradient(circle at 85% 25%, rgba(8,203,208,.12), transparent 30%),
     var(--bg);
 }
 
-body.dark .thought-topic-card {
+.thought-topic-card {
   background: var(--surface);
 }
 
-body.dark .thoughts-search {
+thoughts-search {
   background: var(--surface);
 }
 
