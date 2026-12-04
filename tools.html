@@ -5000,120 +5000,144 @@ if (convertImagesToPDFBtn) {
   });
 </script>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-  document.querySelectorAll(".tools-grid").forEach(grid => {
+  const groups = [...document.querySelectorAll(".tool-group")];
+  const cards = groups.flatMap(group =>
+    [...group.querySelectorAll(".tool-card")]
+  );
 
-    const shell = document.createElement("div");
-    shell.className = "tool-carousel-shell";
+  if (!cards.length || !groups.length) return;
 
-    grid.parentNode.insertBefore(shell, grid);
-    shell.appendChild(grid);
+  // Create one unified orbit
+  const shell = document.createElement("div");
+  shell.className = "tool-orbit-shell";
 
-    function createArrow(direction) {
-      const button = document.createElement("button");
+  shell.innerHTML = `
+    <div class="tool-orbit-stage" aria-label="Draggable circular tool carousel">
+      <div class="tool-orbit-ring"></div>
 
-      button.type = "button";
-      button.className =
-        "tool-carousel-arrow tool-carousel-" + direction;
+      <div class="tool-orbit-center">
+        <strong>TOOL STUDIO</strong>
+        <span>EXPLORE • CREATE</span>
+      </div>
+    </div>
 
-      button.textContent =
-        direction === "prev" ? "‹" : "›";
+    <div class="tool-orbit-controls">
+      <button type="button" class="orbit-prev" aria-label="Rotate left">‹</button>
+      <span>DRAG OR SWIPE TO EXPLORE</span>
+      <button type="button" class="orbit-next" aria-label="Rotate right">›</button>
+    </div>
+  `;
 
-      button.setAttribute(
-        "aria-label",
-        direction === "prev"
-          ? "Previous tools"
-          : "Next tools"
-      );
+  const firstGroup = groups[0];
+  firstGroup.parentNode.insertBefore(shell, firstGroup);
 
-      button.addEventListener("click", () => {
-        grid.scrollBy({
-          left: direction === "prev" ? -290 : 290,
-          behavior: "smooth"
-        });
-      });
+  const stage = shell.querySelector(".tool-orbit-stage");
 
-      shell.appendChild(button);
-    }
-
-    createArrow("prev");
-    createArrow("next");
-
-    // Curved card positioning
-    function updateArc() {
-      const center = grid.getBoundingClientRect().left +
-        grid.clientWidth / 2;
-
-      grid.querySelectorAll(".tool-card").forEach(card => {
-        if (card.hidden) return;
-
-        const cardCenter =
-          card.getBoundingClientRect().left +
-          card.offsetWidth / 2;
-
-        const distance =
-          (cardCenter - center) / grid.clientWidth;
-
-        const rotation = Math.max(
-          -13, Math.min(13, distance * 20)
-        );
-
-        const vertical = Math.min(
-          35, Math.abs(distance) * 55
-        );
-
-        card.style.setProperty(
-          "--arc-rotate",
-          rotation + "deg"
-        );
-
-        card.style.setProperty(
-          "--arc-y",
-          vertical + "px"
-        );
-      });
-    }
-
-    grid.addEventListener("scroll", updateArc);
-    window.addEventListener("resize", updateArc);
-
-    // Mouse drag support
-    let dragging = false;
-    let startX = 0;
-    let startScroll = 0;
-
-    grid.addEventListener("pointerdown", event => {
-      if (event.pointerType !== "mouse") return;
-      if (event.target.closest("button, a, input")) return;
-
-      dragging = true;
-      startX = event.clientX;
-      startScroll = grid.scrollLeft;
-      grid.setPointerCapture(event.pointerId);
-    });
-
-    grid.addEventListener("pointermove", event => {
-      if (!dragging) return;
-
-      grid.scrollLeft =
-        startScroll - (event.clientX - startX);
-    });
-
-    function stopDragging() {
-      dragging = false;
-    }
-
-    grid.addEventListener("pointerup", stopDragging);
-    grid.addEventListener("pointercancel", stopDragging);
-    grid.addEventListener("lostpointercapture", stopDragging);
-
-    updateArc();
+  // Move every existing card into the same orbit
+  cards.forEach(card => {
+    card.classList.add("tool-orbit-card");
+    stage.appendChild(card);
   });
 
+  // Hide the old category sections
+  groups.forEach(group => {
+    group.hidden = true;
+  });
+
+  let rotation = 0;
+  let dragging = false;
+  let startX = 0;
+  let startRotation = 0;
+
+  const radius = () =>
+    window.innerWidth <= 600 ? 174 : 255;
+
+  function arrangeCards() {
+    const visibleCards = cards.filter(card => !card.hidden);
+    const total = visibleCards.length;
+    const r = radius();
+
+    visibleCards.forEach((card, index) => {
+      const angle =
+        (index / total) * Math.PI * 2 +
+        rotation * Math.PI / 180;
+
+      const x = Math.sin(angle) * r;
+      const y = -Math.cos(angle) * r;
+
+      card.style.left = "50%";
+      card.style.top = "50%";
+
+      card.style.transform =
+        `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+
+      card.style.zIndex =
+        String(Math.round(100 + Math.cos(angle) * 20));
+    });
+  }
+
+  function rotate(amount) {
+    rotation += amount;
+    arrangeCards();
+  }
+
+  shell.querySelector(".orbit-prev")
+    .addEventListener("click", () => rotate(-24));
+
+  shell.querySelector(".orbit-next")
+    .addEventListener("click", () => rotate(24));
+
+  // Touch and mouse dragging
+  stage.addEventListener("pointerdown", event => {
+    if (event.target.closest("button, a, input")) return;
+
+    dragging = true;
+    startX = event.clientX;
+    startRotation = rotation;
+
+    stage.classList.add("is-dragging");
+    stage.setPointerCapture(event.pointerId);
+  });
+
+  stage.addEventListener("pointermove", event => {
+    if (!dragging) return;
+
+    rotation =
+      startRotation + (event.clientX - startX) * 0.55;
+
+    arrangeCards();
+  });
+
+  function stopDragging() {
+    dragging = false;
+    stage.classList.remove("is-dragging");
+  }
+
+  stage.addEventListener("pointerup", stopDragging);
+  stage.addEventListener("pointercancel", stopDragging);
+  stage.addEventListener("lostpointercapture", stopDragging);
+
+  window.addEventListener("resize", arrangeCards);
+
+  // Re-arrange when search or category filters hide cards
+  const observer = new MutationObserver(arrangeCards);
+
+  cards.forEach(card => {
+    observer.observe(card, {
+      attributes: true,
+      attributeFilter: ["hidden"]
+    });
+  });
+
+  arrangeCards();
+
 });
-                                                   </script>
+</script>
+
   
 </body>
 </html>
