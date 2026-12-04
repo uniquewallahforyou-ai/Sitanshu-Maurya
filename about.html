@@ -4,226 +4,503 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about Sitanshu Maurya, his Mechanical Engineering studies, interests and personal journey.">
+
+  <meta name="description" content="Get to know Sitanshu Maurya — his education, interests, creative pursuits and journey.">
   <meta name="author" content="Sitanshu Maurya">
   <meta name="theme-color" content="#08cbd0">
-  <title>About | Sitanshu Maurya</title>
+
+  <title>About Me | Sitanshu Maurya</title>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+
+  <style>
+    /* ABOUT PAGE ADDITIONS */
+
+    .about-intro {
+      max-width: 650px;
+    }
+
+    .about-intro .large-copy {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      line-height: 1.5;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .about-fact {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .about-fact span {
+      display: block;
+      color: var(--accent-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 9px;
+    }
+
+    .about-fact strong {
+      font-size: .95rem;
+    }
+
+    .interest-card {
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .interest-icon {
+      display: inline-block;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .education-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .education-icon {
+      display: grid;
+      place-items: center;
+      width: 65px;
+      height: 65px;
+      border-radius: 17px;
+      background: var(--surface-soft);
+      font-size: 1.8rem;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .education-tag {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent-dark);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .about-photo-note {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 18px;
+    }
+
+    .about-closing {
+      text-align: center;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .about-closing p {
+      color: var(--muted);
+      margin: 15px 0 22px;
+      line-height: 1.8;
+    }
+
+    @media(max-width:650px) {
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .education-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
 <header class="site-header">
   <nav class="navbar container" aria-label="Main navigation">
+
     <a href="index.html" class="brand">
       <img src="assets/images/logo.jpg" alt="SM logo" class="brand-logo">
       <span>Sitanshu <strong>Maurya.</strong></span>
     </a>
+
     <button class="menu-toggle" id="menuToggle"
       aria-label="Open navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+
     <div class="nav-links" id="navLinks">
       <a href="index.html" class="nav-link">Home</a>
-      <a href="about.html" class="nav-link">About</a>
+      <a href="about.html" class="nav-link active">About</a>
       <a href="projects.html" class="nav-link">Projects</a>
       <a href="tools.html" class="nav-link">Tools</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
-    
+
   </nav>
 </header>
 
+
 <main>
+
+  <!-- PAGE INTRO -->
   <section class="page-hero">
     <div class="container page-hero-content reveal">
-      <span class="page-label">A LITTLE ABOUT ME</span>
-      <p class="eyebrow">BACKGROUND · INTERESTS · JOURNEY</p>
-      <h1>Getting to know <span class="accent-text">me.</span></h1>
+
+      <span class="page-label">BEHIND THE WEBSITE</span>
+
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+
+      <h1>
+        The person behind
+        <span class="accent-text">the pixels.</span>
+      </h1>
+
       <p>
-        My education, interests and experiences — a collection
-        of the things that make up my journey so far.
+        My background, interests and a few things
+        that make life interesting.
       </p>
+
     </div>
   </section>
 
+
+  <!-- INTRODUCTION -->
   <section class="section">
     <div class="container about-grid">
+
       <div class="about-image-wrap reveal">
         <img src="assets/images/moment-2.jpg"
-          alt="Portrait photograph"
-          class="about-photo" loading="lazy">
+          alt="Personal photograph"
+          class="about-photo"
+          loading="lazy">
+
         <span class="image-label">A moment, captured.</span>
       </div>
 
-      <div class="about-copy reveal">
-        <p class="eyebrow">INTRODUCTION</p>
+      <div class="about-copy about-intro reveal">
+
+        <p class="eyebrow">HELLO THERE</p>
+
         <p class="large-copy">
           I'm Sitanshu Maurya, a Mechanical Engineering student
           at Government Engineering College, Valsad.
         </p>
+
         <p>
-          I enjoy learning about science, technology, psychology,
-          books and creative work. I like understanding how things
-          work and exploring ideas from different perspectives.
+          I'm naturally quiet and enjoy spending time
+          learning, creating and exploring different interests.
         </p>
+
         <p>
-          This website is a place to document some of my interests,
-          experiences, projects and things I learn along the way.
+          This website is a small collection of my work,
+          experiences and things I find interesting.
         </p>
+
+        <div class="about-facts">
+
+          <div class="about-fact">
+            <span>STUDYING</span>
+            <strong>Mechanical Engineering</strong>
+          </div>
+
+          <div class="about-fact">
+            <span>BASED IN</span>
+            <strong>India</strong>
+          </div>
+
+          <div class="about-fact">
+            <span>LOOKING TOWARDS</span>
+            <strong>Science & Space</strong>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </section>
 
+
+  <!-- INTERESTS -->
   <section class="section interests-section">
     <div class="container">
+
       <div class="section-heading reveal">
-        <p class="eyebrow">OUTSIDE THE CLASSROOM</p>
-        <h2>Interests & <span class="accent-text">explorations.</span></h2>
+        <p class="eyebrow">THINGS I ENJOY</p>
+
+        <h2>
+          Interests & <span class="accent-text">hobbies.</span>
+        </h2>
+
         <p class="section-subtitle">
-          A few things I enjoy spending time on.
+          Different interests, different ways to spend a day.
         </p>
       </div>
 
       <div class="interest-grid">
+
         <article class="interest-card reveal">
           <span class="interest-number">01</span>
           <span class="interest-icon">♟</span>
           <h3>Chess</h3>
-          <p>Strategy, patience and learning from every game.</p>
+          <p>Strategy, patience and the occasional brilliant move.</p>
         </article>
+
         <article class="interest-card reveal">
           <span class="interest-number">02</span>
           <span class="interest-icon">◎</span>
           <h3>Photography</h3>
-          <p>Capturing nature, places and everyday moments.</p>
+          <p>Capturing places, nature and everyday moments.</p>
         </article>
+
         <article class="interest-card reveal">
           <span class="interest-number">03</span>
           <span class="interest-icon">✎</span>
-          <h3>Reading & Writing</h3>
-          <p>Books, notes, ideas and different ways of thinking.</p>
+          <h3>Writing & Reading</h3>
+          <p>Books, stories, notes and putting ideas into words.</p>
         </article>
+
         <article class="interest-card reveal">
           <span class="interest-number">04</span>
           <span class="interest-icon">⌘</span>
-          <h3>Technology</h3>
-          <p>Exploring websites, digital tools and new concepts.</p>
+          <h3>Digital Creativity</h3>
+          <p>Design, video editing and building websites.</p>
         </article>
+
         <article class="interest-card reveal">
           <span class="interest-number">05</span>
           <span class="interest-icon">♫</span>
-          <h3>Music & Films</h3>
-          <p>Music, movies, series and documentaries.</p>
+          <h3>Music & Cinema</h3>
+          <p>Songs, films, series and documentaries.</p>
         </article>
+
         <article class="interest-card reveal">
           <span class="interest-number">06</span>
           <span class="interest-icon">⌖</span>
-          <h3>Travel & Nature</h3>
-          <p>Discovering new places and spending time outdoors.</p>
+          <h3>Nature & Travel</h3>
+          <p>Exploring new places and enjoying the outdoors.</p>
         </article>
+
       </div>
     </div>
   </section>
 
+
+  <!-- EDUCATION -->
   <section class="section">
     <div class="container">
+
       <div class="section-heading reveal">
-        <p class="eyebrow">EDUCATION</p>
-        <h2>My academic <span class="accent-text">path.</span></h2>
+        <p class="eyebrow">CURRENT CHAPTER</p>
+
+        <h2>
+          My academic <span class="accent-text">path.</span>
+        </h2>
       </div>
-      <div class="detail-panel reveal">
-        <h3>Mechanical Engineering</h3>
-        <p>Government Engineering College, Valsad</p>
-        <p>Currently pursuing the fifth semester.</p>
+
+      <div class="education-card reveal">
+
+        <div class="education-icon">🎓</div>
+
+        <div>
+          <p class="eyebrow">ENGINEERING</p>
+
+          <h3>Mechanical Engineering</h3>
+
+          <p>Government Engineering College, Valsad</p>
+
+          <span class="education-tag">
+            B.Tech · 5th Semester
+          </span>
+        </div>
+
       </div>
+
     </div>
   </section>
 
+
+  <!-- JOURNEY -->
   <section class="section journey-section">
     <div class="container">
+
       <div class="section-heading reveal">
         <p class="eyebrow">STILL IN THE MAKING</p>
-        <h2>My <span class="accent-text">journey.</span></h2>
-        <p class="section-subtitle">Every stage adds something to the story.</p>
+
+        <h2>
+          A journey, not a
+          <span class="accent-text">destination.</span>
+        </h2>
+
+        <p class="section-subtitle">
+          Some things I'm learning and working towards.
+        </p>
       </div>
 
       <div class="timeline">
+
         <details class="timeline-item reveal" open>
           <summary>
-            <span class="timeline-year">Present</span>
-            <span class="timeline-title">Mechanical Engineering</span>
+            <span class="timeline-year">NOW</span>
+            <span class="timeline-title">Engineering Student</span>
             <span class="timeline-plus">+</span>
           </summary>
+
           <div class="timeline-content">
             <p>
-              Studying Mechanical Engineering at Government Engineering
-              College, Valsad.
+              Studying Mechanical Engineering and learning
+              through classroom work and practical projects.
             </p>
           </div>
         </details>
 
+
         <details class="timeline-item reveal">
           <summary>
-            <span class="timeline-year">Ongoing</span>
+            <span class="timeline-year">ONGOING</span>
             <span class="timeline-title">Learning & Creating</span>
             <span class="timeline-plus">+</span>
           </summary>
+
           <div class="timeline-content">
             <p>
-              Exploring web development, design, digital products,
-              photography and other interests alongside college.
+              Exploring design, web development, digital
+              projects, photography and writing.
             </p>
           </div>
         </details>
+
 
         <details class="timeline-item reveal">
           <summary>
-            <span class="timeline-year">Future</span>
+            <span class="timeline-year">FUTURE</span>
             <span class="timeline-title">Science & Space Research</span>
             <span class="timeline-plus">+</span>
           </summary>
+
           <div class="timeline-content">
             <p>
-              Working towards a long-term interest in science and
-              space research, one step at a time.
+              Working towards a future connected with
+              science and space research.
             </p>
           </div>
         </details>
+
       </div>
     </div>
   </section>
 
+
+  <!-- PHOTO GALLERY -->
   <section class="section moments-section">
     <div class="container">
+
       <div class="section-heading reveal">
-        <p class="eyebrow">A FEW PERSONAL MOMENTS</p>
-        <h2>Through my <span class="accent-text">lens.</span></h2>
+        <p class="eyebrow">LIFE IN FRAMES</p>
+
+        <h2>
+          Through my <span class="accent-text">lens.</span>
+        </h2>
+
+        <p class="section-subtitle">
+          A couple of moments from my collection.
+        </p>
       </div>
+
       <div class="moments-grid">
+
         <figure class="moment-card moment-large reveal">
           <img src="assets/images/moment-1.jpg"
-            alt="Outdoor portrait in warm evening sunlight" loading="lazy">
-          <figcaption>Evening light</figcaption>
+            alt="Outdoor photograph"
+            loading="lazy">
+
+          <figcaption>One of those moments.</figcaption>
         </figure>
+
         <figure class="moment-card reveal">
           <img src="assets/images/moment-2.jpg"
-            alt="Black and white portrait" loading="lazy">
-          <figcaption>A monochrome moment</figcaption>
+            alt="Personal portrait photograph"
+            loading="lazy">
+
+          <figcaption>Another frame from the collection.</figcaption>
         </figure>
+
       </div>
+
+      <p class="about-photo-note">
+        Photographs from my personal collection.
+      </p>
+
     </div>
   </section>
+
+
+  <!-- CLOSING -->
+  <section class="section">
+    <div class="container">
+
+      <div class="about-closing reveal">
+
+        <p class="eyebrow">THAT'S A LITTLE ABOUT ME</p>
+
+        <h2>
+          There's more to
+          <span class="accent-text">explore.</span>
+        </h2>
+
+        <p>
+          Have a look at the projects I've worked on
+          or get in touch.
+        </p>
+
+        <a href="projects.html" class="btn btn-primary">
+          Explore my projects ↗
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
 </main>
 
+
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container footer-content">
-    <a href="index.html" class="footer-brand">Sitanshu Maurya.</a>
-    <p>Made with care, curiosity and a little bit of code.</p>
-    <span>© <span id="currentYear"></span> Sitanshu Maurya</span>
+
+    <a href="index.html" class="footer-brand">
+      Sitanshu Maurya.
+    </a>
+
+    <p>Made with care and a little bit of code.</p>
+
+    <span>
+      © <span id="currentYear"></span> Sitanshu Maurya
+    </span>
+
   </div>
 </footer>
 
 </body>
-  </html>
-  
+</html>
