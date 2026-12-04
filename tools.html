@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="css/tools.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free browser-based PDF, image, QR, writing and productivity tools by Sitanshu Maurya.">
@@ -133,4 +134,5 @@ function addTodo(){let v=$("todoInput").value.trim();if(!v)return;todos.push({te
 let flashcards=[],flashIndex=0,flipped=false;function drawFlash(){if(!flashcards.length){$("flashDisplay").innerHTML="<strong>Create your first flashcard</strong>";$("flashCount").textContent="0 cards";return}let f=flashcards[flashIndex];$("flashDisplay").innerHTML=`<div><small>${flipped?"ANSWER":"QUESTION"} · ${flashIndex+1}/${flashcards.length}</small><br><strong></strong></div>`;$("flashDisplay").querySelector("strong").textContent=flipped?f.a:f.q;$("flashCount").textContent=`${flashIndex+1} of ${flashcards.length} cards`;}$("addFlash").onclick=()=>{let q=$("flashQ").value.trim(),a=$("flashA").value.trim();if(!q||!a)return;flashcards.push({q,a});$("flashQ").value="";$("flashA").value="";flashIndex=flashcards.length-1;flipped=false;drawFlash()};$("flipFlash").onclick=()=>{if(flashcards.length){flipped=!flipped;drawFlash()}};$("flashDisplay").onclick=()=>$("flipFlash").click();$("nextFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex+1)%flashcards.length;flipped=false;drawFlash()}};$("prevFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flipped=false;drawFlash()}};
 let pdfFiles=[];$("pdfFiles").onchange=e=>{pdfFiles=[...e.target.files];$("pdfInfo").textContent=pdfFiles.length?pdfFiles.map(f=>`${f.name} (${(f.size/1024).toFixed(1)} KB)`).join(" · "):"No files selected."};$("mergePDF").onclick=async()=>{if(pdfFiles.length<2){$("pdfStatus").textContent="Select at least two PDF files.";return}if(!window.PDFLib){$("pdfStatus").textContent="PDF library is loading. Try again.";return}try{$("pdfStatus").textContent="Merging PDFs…";let out=await PDFLib.PDFDocument.create();for(let f of pdfFiles){let doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());let pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(p=>out.addPage(p))}let bytes=await out.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="merged.pdf";a.click();URL.revokeObjectURL(url);$("pdfStatus").textContent="Merged PDF downloaded."}catch(e){$("pdfStatus").textContent="Could not merge these files. Check that they are valid, unencrypted PDFs."}};
 </script>
+<script src="js/tools.js"></script>
 </body></html>
