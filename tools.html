@@ -3849,9 +3849,12 @@ const compressionSettings = {
   low: { scale: 1.5, quality: 0.85 },
   medium: { scale: 1.2, quality: 0.65 },
   high: { scale: 0.9, quality: 0.40 }
+};
+
 // COMPRESSION LEVEL PREVIEW
 
-const compressionPreview = document.getElementById("compressionPreview");
+const compressionPreview =
+  document.getElementById("compressionPreview");
 
 const compressionDescriptions = {
   low: "<strong>Low Compression</strong><p>Higher image quality with a larger output file.</p>",
@@ -3867,12 +3870,12 @@ document.querySelectorAll('input[name="compressionLevel"]').forEach(option => {
     }
   });
 });
-};
 
 function formatPDFSize(bytes) {
   return bytes < 1024 * 1024
     ? (bytes / 1024).toFixed(2) + " KB"
     : (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
 }
 
 if (openPDFCompressorBtn) {
