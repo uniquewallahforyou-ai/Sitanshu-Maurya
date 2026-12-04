@@ -4418,3 +4418,278 @@ body > :not(.cosmic-scene) {
 .cosmic-planet::after {
   display: none;
 }
+
+/* =====================================
+   COSMIC PERSONAL SHOWPIECE
+===================================== */
+
+.cosmic-home-art {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Nebula backdrop */
+.showpiece-nebula {
+  position: absolute;
+  z-index: 0;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: .85;
+  filter: saturate(1.2);
+  box-shadow: 0 0 90px rgba(87, 104, 255, .35);
+}
+
+.showpiece-nebula img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Orbital rings */
+.showpiece-orbit {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(114, 207, 255, .5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-a {
+  width: 460px;
+  height: 190px;
+  transform: rotate(-28deg);
+}
+
+.orbit-b {
+  width: 490px;
+  height: 245px;
+  transform: rotate(32deg);
+  border-color: rgba(151, 135, 255, .35);
+}
+
+.orbit-c {
+  width: 350px;
+  height: 440px;
+  transform: rotate(55deg);
+  border-color: rgba(65, 224, 229, .22);
+}
+
+/* Portrait */
+.showpiece-portrait {
+  position: relative;
+  z-index: 3;
+  width: 245px;
+  height: 335px;
+  border-radius: 24px;
+  padding: 5px;
+  background: linear-gradient(
+    145deg,
+    #a6faff,
+    #567dff 45%,
+    #9b72ff
+  );
+  box-shadow:
+    0 0 22px rgba(79, 209, 255, .4),
+    0 0 65px rgba(103, 102, 255, .35),
+    0 22px 65px rgba(0, 0, 0, .5);
+  animation: showpiece-float 6s ease-in-out infinite;
+}
+
+.showpiece-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 20px;
+  background: #101a34;
+}
+
+.portrait-caption {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  right: 5px;
+  padding: 24px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 0 0 19px 19px;
+  background: linear-gradient(
+    transparent,
+    rgba(3, 8, 25, .94)
+  );
+  color: #fff;
+}
+
+.portrait-caption span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #8feaff;
+}
+
+.portrait-caption strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Floating glass labels */
+.showpiece-tag {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  border: 1px solid rgba(143, 199, 255, .3);
+  border-radius: 12px;
+  background: rgba(8, 18, 45, .78);
+  backdrop-filter: blur(15px);
+  color: #e5f4ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+}
+
+.tag-one {
+  top: 65px;
+  right: -5px;
+}
+
+.tag-one span {
+  color: #75e8ff;
+}
+
+.tag-two {
+  bottom: 65px;
+  left: -5px;
+}
+
+.showpiece-star {
+  position: absolute;
+  z-index: 4;
+  color: #a7edff;
+  text-shadow: 0 0 15px #5bbcff;
+  animation: showpiece-twinkle 3s ease-in-out infinite;
+}
+
+.star-one {
+  top: 65px;
+  left: 12%;
+  font-size: 24px;
+}
+
+.star-two {
+  top: 40%;
+  right: 4%;
+  font-size: 30px;
+  animation-delay: 1s;
+}
+
+.star-three {
+  bottom: 65px;
+  right: 16%;
+  font-size: 18px;
+  animation-delay: 1.8s;
+}
+
+@keyframes showpiece-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes showpiece-twinkle {
+  0%, 100% { opacity: .4; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Mobile */
+@media(max-width: 850px) {
+  .cosmic-home-art {
+    min-height: 440px;
+  }
+
+  .showpiece-nebula {
+    width: 310px;
+    height: 310px;
+  }
+
+  .orbit-a {
+    width: 370px;
+    height: 160px;
+  }
+
+  .orbit-b {
+    width: 390px;
+    height: 195px;
+  }
+
+  .orbit-c {
+    width: 290px;
+    height: 370px;
+  }
+
+  .showpiece-portrait {
+    width: 205px;
+    height: 285px;
+  }
+
+  .tag-one { right: 0; }
+  .tag-two { left: 0; }
+}
+
+@media(max-width: 480px) {
+  .cosmic-home-art {
+    min-height: 370px;
+  }
+
+  .showpiece-nebula {
+    width: 260px;
+    height: 260px;
+  }
+
+  .showpiece-portrait {
+    width: 175px;
+    height: 240px;
+  }
+
+  .orbit-a {
+    width: 310px;
+    height: 125px;
+  }
+
+  .orbit-b {
+    width: 330px;
+    height: 160px;
+  }
+
+  .orbit-c {
+    width: 245px;
+    height: 300px;
+  }
+
+  .showpiece-tag {
+    font-size: 7px;
+    padding: 9px 10px;
+  }
+
+  .tag-one { top: 25px; }
+  .tag-two { bottom: 25px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .showpiece-portrait,
+  .showpiece-star {
+    animation: none !important;
+  }
+}
