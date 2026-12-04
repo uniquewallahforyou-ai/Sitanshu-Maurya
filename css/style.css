@@ -4016,3 +4016,44 @@ body > :not(.cosmic-scene) {
     flex-basis: 84% !important;
   }
 }
+
+/* COSMIC COVER-FLOW PROJECT EFFECT */
+
+.project-carousel .creative-project {
+  position: relative;
+  opacity: .62;
+  transform: scale(.96);
+  border: 1px solid rgba(120, 145, 255, .16) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
+  transition:
+    transform .4s ease,
+    opacity .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease !important;
+}
+
+.project-carousel .creative-project.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+  border-color: rgba(125, 150, 255, .55) !important;
+  box-shadow:
+    0 0 22px rgba(95, 125, 255, .13),
+    0 14px 38px rgba(0, 0, 0, .28);
+}
+
+.project-carousel .creative-project.is-active .creative-art {
+  filter: brightness(1.06);
+  transition: filter .4s ease;
+}
+
+.project-carousel .creative-project:not(.is-active) .creative-info {
+  opacity: .82;
+  transition: opacity .4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel .creative-project {
+    transition: none !important;
+  }
+}
