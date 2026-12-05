@@ -1,76 +1,79 @@
-@import url("https://raw.githubusercontent.com/uniquewallahforyou-ai/Sitanshu-Maurya/1ca43b54e86e3f2ca04a44d7cb6fe3e94984485e/css/style.css");
-
-/* Homepage hero typography and layout refinement. */
-.hero-profile-first .hero-copy {
-  position: relative !important;
-  max-width: 650px !important;
-  animation: hero-copy-arrive 700ms cubic-bezier(.2,.7,.2,1) both;
+/* Cosmic revolving card-track enhancement for project cards.
+   Uses native scroll snapping and lightweight transforms; no frameworks. */
+.project-grid.project-carousel {
+  display: flex !important;
+  align-items: stretch;
+  overflow-x: auto;
+  gap: clamp(12px, 2.2vw, 26px);
+  padding: 26px 10px 34px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  perspective: 1200px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-.hero-profile-first .hero-copy::before {
-  content: "Sitanshu Maurya";
-  display: block;
-  margin: 0 0 17px;
-  font: 700 clamp(2.6rem, 5.3vw, 5rem)/1.02 "Space Grotesk", sans-serif;
-  letter-spacing: -.065em;
-  background: linear-gradient(105deg, #f3f7ff 8%, #8debf4 58%, #b48aff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.project-grid.project-carousel::-webkit-scrollbar { display: none; }
+.project-grid.project-carousel > .project-card {
+  flex: 0 0 clamp(280px, 42vw, 470px);
+  min-width: 280px;
+  scroll-snap-align: center;
+  transform: scale(.94);
+  opacity: .72;
+  transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .32s ease, box-shadow .32s ease, border-color .32s ease;
+  will-change: transform;
 }
-.hero-profile-first .hero-copy .eyebrow { margin-bottom: 15px !important; letter-spacing: 2.5px !important; }
-.hero-profile-first .hero-copy h1 { margin-bottom: 16px !important; font-size: clamp(1.7rem, 3vw, 2.45rem) !important; line-height: 1.16 !important; letter-spacing: -.045em !important; color: #dce8fa !important; }
-.hero-profile-first .hero-copy h1 span { background: linear-gradient(100deg, #1ce3ed, #7ba8ff 55%, #b48aff) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
-.hero-profile-first .hero-copy .hero-description { max-width: 530px !important; color: #c0cce3 !important; font-size: clamp(1rem, 1.35vw, 1.13rem) !important; line-height: 1.85 !important; }
-.hero-profile-first .hero-copy .hero-actions { margin-top: 26px !important; }
-.hero-profile-first .hero-copy .hero-tags { margin-top: 22px !important; }
-@keyframes hero-copy-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 901px) { .hero-profile-first .hero-copy { text-align: left !important; } .hero-profile-first .hero-copy .hero-description { margin-left: 0 !important; margin-right: 0 !important; } }
-@media (max-width: 900px) { .hero-profile-first .hero-copy::before { font-size: clamp(2.7rem, 8vw, 4.6rem); margin-bottom: 13px; } .hero-profile-first .hero-copy h1 { font-size: clamp(1.65rem, 5vw, 2.2rem) !important; } }
-@media (max-width: 700px) { .hero-profile-first .hero-copy::before { font-size: clamp(2.55rem, 11vw, 3.8rem); } .hero-profile-first .hero-copy .hero-description { line-height: 1.75 !important; } }
-@media (prefers-reduced-motion: reduce) { .hero-profile-first .hero-copy { animation: none; } }
-
-/* Premium cosmic project carousel: horizontal swipe/arrow navigation with
-   slow orbital motion in the artwork and a subtle 3D hover lift. */
-.project-carousel-controls { display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 14px !important; margin: 0 0 16px !important; }
-.project-carousel-controls .carousel-hint { color: #9fb6d8 !important; font: 10px "Orbitron", sans-serif !important; letter-spacing: 1.1px !important; }
-.project-carousel-controls .carousel-arrow { display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; border: 1px solid rgba(89,215,255,.4) !important; border-radius: 50% !important; background: linear-gradient(145deg,rgba(13,35,75,.9),rgba(7,15,40,.9)) !important; color: #a7f4ff !important; box-shadow: inset 0 0 18px rgba(58,184,255,.08),0 0 18px rgba(30,165,255,.09) !important; cursor: pointer !important; transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease !important; }
-.project-carousel-controls .carousel-arrow:hover { transform: translateY(-2px) !important; border-color: #73eaff !important; box-shadow: 0 0 22px rgba(39,203,255,.2) !important; }
-.project-grid.project-carousel { display:flex !important; gap:22px !important; overflow-x:auto !important; overflow-y:hidden !important; padding:8px 3px 24px !important; scroll-snap-type:x mandatory !important; scroll-behavior:smooth !important; scrollbar-width:thin !important; scrollbar-color:rgba(69,202,255,.62) rgba(7,17,42,.65) !important; }
-.project-grid.project-carousel::-webkit-scrollbar { height:7px; }
-.project-grid.project-carousel::-webkit-scrollbar-track { border-radius:8px; background:rgba(7,17,42,.65); }
-.project-grid.project-carousel::-webkit-scrollbar-thumb { border-radius:8px; background:linear-gradient(90deg,#16d8e6,#7b8cff); }
-.project-grid.project-carousel > .project-card { flex:0 0 clamp(285px,42vw,470px) !important; width:clamp(285px,42vw,470px) !important; scroll-snap-align:start !important; border-color:rgba(88,174,255,.32) !important; background:linear-gradient(150deg,rgba(10,28,62,.94),rgba(5,12,32,.97)) !important; box-shadow:0 16px 46px rgba(0,0,0,.28),inset 0 1px rgba(176,224,255,.05) !important; transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease !important; }
-.project-grid.project-carousel > .project-card:hover { transform:perspective(900px) rotateY(-1deg) translateY(-5px) !important; border-color:rgba(91,225,255,.72) !important; box-shadow:0 20px 55px rgba(0,0,0,.36),0 0 27px rgba(26,170,255,.12) !important; }
-.project-grid.project-carousel > .project-card[hidden] { display:none !important; }
-.project-grid.project-carousel .project-art { isolation:isolate; }
-.project-grid.project-carousel .project-art::before { animation:project-orbit 36s linear infinite; transform-origin:center; }
-.project-grid.project-carousel .project-art::after { content:""; position:absolute; inset:auto 0 0; height:38%; background:linear-gradient(transparent,rgba(3,9,25,.48)); pointer-events:none; }
-.project-grid.project-carousel .project-info { padding:23px 24px 25px !important; }
-.project-grid.project-carousel .project-details summary { transition:color .2s ease; }
-.project-grid.project-carousel .project-details summary:hover,.project-grid.project-carousel .project-link:hover { color:#9bf5ff !important; }
-@keyframes project-orbit { to { transform:rotate(360deg); } }
-@media (max-width:700px) { .project-carousel-controls { justify-content:space-between !important; } .project-grid.project-carousel { gap:14px !important; margin-right:-6vw !important; padding-right:6vw !important; } .project-grid.project-carousel > .project-card { flex-basis:min(84vw,390px) !important; width:min(84vw,390px) !important; } }
-@media (prefers-reduced-motion:reduce) { .project-grid.project-carousel { scroll-behavior:auto !important; } .project-grid.project-carousel > .project-card,.project-carousel-controls .carousel-arrow { transition:none !important; } .project-grid.project-carousel .project-art::before { animation:none !important; } }
-
-/* Keep the existing cosmic palette while reducing expensive fixed/animated
-   layers on the homepage. Motion stays subtle and respects OS preferences. */
-body:has(.hero-profile-first) .cosmic-backdrop { position:absolute !important; inset:0 !important; overflow:hidden; }
-body:has(.hero-profile-first) .cosmic-backdrop::before { animation:none !important; transform:none !important; }
-body:has(.hero-profile-first) .starfield,
-body:has(.hero-profile-first) .starfield::before,
-body:has(.hero-profile-first) .starfield::after { animation:none !important; }
-body:has(.hero-profile-first) .nebula-halo { animation:none !important; }
-body:has(.hero-profile-first) .twinkle { animation:none !important; }
-body:has(.hero-profile-first) .hero-profile-first { grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); }
-@media (max-width:900px) {
-  body:has(.hero-profile-first) .hero-profile-first { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; }
-  body:has(.hero-profile-first) .hero-profile-first .hero-visual { order:-1; min-height:430px; }
-  body:has(.hero-profile-first) .hero-profile-first .hero-copy { order:1; }
+.project-grid.project-carousel > .project-card.is-active,
+.project-grid.project-carousel > .project-card:hover {
+  transform: translateY(-8px) scale(1);
+  opacity: 1;
+  border-color: rgba(113,231,255,.78);
+  box-shadow: 0 24px 60px rgba(0,0,0,.34), 0 0 34px rgba(49,188,255,.16);
 }
+.project-carousel-controls { display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px }
+.carousel-arrow { width:46px;height:46px;border:1px solid rgba(113,231,255,.38);border-radius:50%;background:rgba(8,20,48,.82);color:#eafcff;font-size:20px;cursor:pointer }
+.carousel-arrow:hover { border-color:#71e7ff;box-shadow:0 0 22px rgba(113,231,255,.16) }
+.carousel-hint { margin-right:auto;color:#9aabc9;font-size:12px }
 @media (max-width:700px) {
-  body:has(.hero-profile-first) .hero-profile-first .hero-visual { min-height:360px; }
-  body:has(.hero-profile-first) .hero { padding-top:70px; }
+  .project-grid.project-carousel { gap:14px;padding:18px 4px 26px;margin-inline:-5vw;padding-inline:5vw }
+  .project-grid.project-carousel > .project-card { flex-basis:min(82vw,350px);min-width:min(82vw,350px) }
+  .carousel-hint { display:none }
 }
-@media (prefers-reduced-motion:reduce) {
-  body:has(.hero-profile-first) *,body:has(.hero-profile-first) *::before,body:has(.hero-profile-first) *::after { animation:none !important; scroll-behavior:auto !important; transition:none !important; }
+@media (prefers-reduced-motion:reduce) { .project-grid.project-carousel{scroll-behavior:auto}.project-grid.project-carousel>.project-card{transition:none;will-change:auto} }
+
+/* Revolving tool-card track for the tools directory. */
+.tools-card-carousel {
+  display:flex !important;
+  grid-template-columns:none !important;
+  overflow-x:auto;
+  gap:16px;
+  padding:16px 4px 28px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  perspective:1200px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tools-card-carousel::-webkit-scrollbar { display:none }
+.tools-card-carousel .tool-card {
+  flex:0 0 clamp(260px,38vw,340px);
+  min-width:260px;
+  scroll-snap-align:center;
+  opacity:.78;
+  transform:scale(.96);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+.tools-card-carousel .tool-card.is-active,
+.tools-card-carousel .tool-card:hover {
+  opacity:1;
+  transform:translateY(-7px) scale(1);
+  border-color:rgba(113,231,255,.72);
+  box-shadow:0 22px 52px rgba(0,0,0,.35),0 0 30px rgba(113,231,255,.12);
+}
+.tools-carousel-controls { display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:-8px 0 12px }
+.tools-carousel-controls .carousel-hint { margin-right:auto;color:#9aabc9;font-size:12px }
+.tools-carousel-controls button { width:44px;height:44px;border:1px solid rgba(113,231,255,.38);border-radius:50%;background:rgba(8,20,48,.82);color:#eafcff;font-size:19px;cursor:pointer }
+@media (max-width:600px) {
+  .tools-card-carousel { gap:12px;margin-inline:-14px;padding-inline:14px }
+  .tools-card-carousel .tool-card { flex-basis:min(78vw,315px);min-width:min(78vw,315px) }
+  .tools-carousel-controls .carousel-hint { display:none }
 }
