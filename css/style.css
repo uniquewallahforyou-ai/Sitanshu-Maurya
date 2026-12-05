@@ -1,139 +1,43 @@
-/* Project carousel: keep transforms only on active/hover cards so scrolling
-   doesn't promote every card to a permanent GPU layer. */
-.project-grid.project-carousel {
-  display: flex !important;
-  align-items: stretch;
-  overflow-x: auto;
-  gap: clamp(12px, 2.2vw, 26px);
-  padding: 26px 10px 34px;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  perspective: 1200px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.project-grid.project-carousel::-webkit-scrollbar { display: none; }
-.project-grid.project-carousel > .project-card {
-  flex: 0 0 clamp(280px, 42vw, 470px);
-  min-width: 280px;
-  scroll-snap-align: center;
-  transform: scale(.94);
-  opacity: .72;
-  transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .32s ease, box-shadow .32s ease, border-color .32s ease;
-}
-.project-grid.project-carousel > .project-card.is-active,
-.project-grid.project-carousel > .project-card:hover {
-  transform: translateY(-8px) scale(1);
-  opacity: 1;
-  border-color: rgba(113,231,255,.78);
-  box-shadow: 0 24px 60px rgba(0,0,0,.34), 0 0 34px rgba(49,188,255,.16);
-}
-.project-carousel-controls { display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px }
-.carousel-arrow { width:46px;height:46px;border:1px solid rgba(113,231,255,.38);border-radius:50%;background:rgba(8,20,48,.82);color:#eafcff;font-size:20px;cursor:pointer }
-.carousel-arrow:hover { border-color:#71e7ff;box-shadow:0 0 22px rgba(113,231,255,.16) }
-.carousel-hint { margin-right:auto;color:#9aabc9;font-size:12px }
-@media (max-width:700px) {
-  .project-grid.project-carousel { gap:14px;padding:18px 4px 26px;margin-inline:-5vw;padding-inline:5vw }
-  .project-grid.project-carousel > .project-card { flex-basis:min(82vw,350px);min-width:min(82vw,350px) }
-  .carousel-hint { display:none }
-}
-@media (prefers-reduced-motion:reduce) { .project-grid.project-carousel{scroll-behavior:auto}.project-grid.project-carousel>.project-card{transition:none} }
 
-/* Homepage performance and hero layout. The large, continuously rotating
-   fixed image and multiple backdrop blurs were repainting during page scroll. */
-.cosmic-backdrop {
-  inset: 0 !important;
-  background: #030817 !important;
-}
-.cosmic-backdrop::before {
-  inset: 0 !important;
-  background-image: radial-gradient(ellipse at 70% 22%, rgba(32, 90, 170, .22), transparent 58%) !important;
-  animation: none !important;
-  filter: none !important;
-  transform: none !important;
-}
-.cosmic-backdrop::after {
-  background: linear-gradient(180deg, rgba(2,8,23,.12), rgba(2,8,23,.5)) !important;
-}
-.starfield,
-.starfield::before,
-.starfield::after {
-  animation: none !important;
-}
-.site-header {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-.floating-chip {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-.nebula-halo {
-  background-image: radial-gradient(circle, rgba(67,132,220,.2), rgba(7,19,44,.12) 58%, transparent 72%) !important;
-  filter: none !important;
-}
-.books-panel::before {
-  background-image: none !important;
-}
 
-/* Keep copy on the left and the portrait on the right on tablet/desktop. */
-@media (min-width: 701px) {
-  .hero-grid.hero-profile-first {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) !important;
-    gap: clamp(20px, 4vw, 45px) !important;
+/* Compact project cards on phones: show more of the next card and reduce
+   artwork/padding so the carousel feels less oversized on narrow screens. */
+@media (max-width: 600px) {
+  .project-grid.project-carousel {
+    gap: 10px;
+    padding-inline: 5vw;
   }
-  .hero-profile-first .hero-copy {
-    text-align: left !important;
-    margin: 0 !important;
+
+  .project-grid.project-carousel > .project-card {
+    flex: 0 0 min(76vw, 290px);
+    min-width: 0;
   }
-  .hero-profile-first .hero-copy .eyebrow {
-    justify-content: flex-start !important;
+
+  .project-grid.project-carousel .project-art {
+    height: 190px;
   }
-  .hero-profile-first .hero-description {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+
+  .project-grid.project-carousel .project-info {
+    padding: 16px;
   }
-  .hero-profile-first .hero-actions,
-  .hero-profile-first .hero-tags {
-    justify-content: flex-start !important;
+
+  .project-grid.project-carousel .project-info h3 {
+    font-size: 1.05rem;
   }
-  .hero-profile-first .hero-visual {
-    min-height: clamp(390px, 44vw, 540px) !important;
+
+  .project-grid.project-carousel .project-info p,
+  .project-grid.project-carousel .project-details,
+  .project-grid.project-carousel .project-actions {
+    font-size: .85rem;
   }
 }
 
-/* Rating widget styles (the homepage widget is created by js/rating.js). */
-.rating-section { padding: 64px 0; }
-.rating-widget {
-  width: min(740px, 90%);
-  margin: 0 auto;
-  padding: clamp(22px, 4vw, 36px);
-  border: 1px solid rgba(96,190,255,.32);
-  border-radius: 24px;
-  background: linear-gradient(145deg, rgba(8,22,49,.96), rgba(3,10,27,.96));
-  color: #f1f7ff;
-}
-.rating-heading { text-align: center; margin-bottom: 24px; }
-.rating-eyebrow { color: #13d9e8; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
-.rating-heading h2 { margin: 10px 0; font-size: clamp(25px, 4vw, 36px); }
-.rating-heading p, .rating-criterion p, .rating-summary p { color: #aabbd8; font-size: 14px; }
-.rating-criterion { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:17px 0; border-bottom:1px solid rgba(96,190,255,.2); }
-.rating-criterion h3 { margin:0 0 4px; font-size:16px; }
-.rating-criterion p { margin:0; }
-.rating-stars { display:flex; gap:5px; }
-.rating-star { border:0; background:transparent; color:#8d9bb2; font-size:27px; cursor:pointer; padding:3px; }
-.rating-star:hover, .rating-star.selected { color:#f4b942; }
-.rating-submit { width:100%; margin-top:23px; padding:14px; border:0; border-radius:12px; background:#13d9e8; color:#031426; font-weight:700; cursor:pointer; }
-.rating-submit:disabled { opacity:.5; cursor:not-allowed; }
-.rating-message { min-height:22px; margin:12px 0; text-align:center; font-size:14px; }
-.rating-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; padding:16px; border-radius:14px; background:rgba(19,217,232,.08); }
-.rating-average { font-size:28px; font-weight:800; }
-.rating-summary p { margin:0; }
-@media (max-width:600px) {
-  .rating-section { padding:44px 0; }
-  .rating-criterion { align-items:flex-start; flex-direction:column; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .project-grid.project-carousel { scroll-behavior:auto; }
-  .project-grid.project-carousel > .project-card { transition:none; }
+@media (max-width: 360px) {
+  .project-grid.project-carousel > .project-card {
+    flex-basis: 78vw;
+  }
+
+  .project-grid.project-carousel .project-art {
+    height: 170px;
+  }
 }
