@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the personal universe of Sitanshu Maurya — projects, ideas, books, creativity and useful digital tools.">
+  <meta name="description" content="Explore the personal universe of Sitanshu Maurya — projects, ideas, creativity and useful digital tools.">
   <meta name="author" content="Sitanshu Maurya">
   <meta name="theme-color" content="#050817">
   <meta property="og:title" content="Sitanshu Maurya | Personal Universe">
@@ -14,101 +14,152 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/profile-aurora.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/main.js?v=20261205" defer></script>
+  <script src="js/main.js?v=20261206" defer></script>
   <script src="js/rating.js" defer></script>
 
   <style>
-    :root {
-      --space:#050817;
-      --space-soft:#091126;
-      --cyan:#31d9e7;
-      --violet:#a58cff;
-      --text:#f4f7ff;
-      --muted:#b1bdd3;
-      --line:rgba(123,178,230,.22);
+    :root{
+      --space:#050817;--space2:#091329;--cyan:#31d9e7;--violet:#a58cff;
+      --text:#f4f7ff;--muted:#aebbd1;--line:rgba(123,178,230,.2);
+      --gold:#e8c978;--paper:#f5e7b7;--ink:#332817;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--space);color:var(--text);font-family:"Manrope",sans-serif;overflow-x:hidden}
+    body{margin:0;background:var(--space);color:var(--text);font-family:Manrope,sans-serif;overflow-x:hidden}
     a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .container{width:min(1180px,88%);margin-inline:auto}
-
-    .site-header{position:sticky;top:0;z-index:1000;background:rgba(5,8,23,.82);border-bottom:1px solid rgba(112,166,220,.16);backdrop-filter:blur(18px)}
+    img{display:block;max-width:100%}
+    .container{width:min(1180px,90%);margin-inline:auto}
+    .cosmic-backdrop{position:fixed;z-index:-5;inset:0;pointer-events:none;background:
+      radial-gradient(ellipse at 78% 15%,rgba(56,135,186,.16),transparent 26%),
+      radial-gradient(ellipse at 15% 45%,rgba(99,87,180,.12),transparent 30%),
+      radial-gradient(ellipse at 55% 95%,rgba(24,95,135,.10),transparent 35%),
+      linear-gradient(145deg,#050817,#071022 70%,#050817)}
+    .site-header{position:sticky;top:0;z-index:1000;background:rgba(5,8,23,.84);border-bottom:1px solid rgba(112,166,220,.16);backdrop-filter:blur(18px)}
     .navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap}
-    .brand-logo{width:46px;height:46px;object-fit:cover;border-radius:14px;border:1px solid rgba(49,217,231,.25)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;white-space:nowrap}
+    .brand-logo{width:46px;height:46px;object-fit:cover;border-radius:14px;border:1px solid rgba(49,217,231,.35)}
     .brand strong{color:var(--cyan)}
     .nav-links{display:flex;align-items:center;gap:28px}
-    .nav-link{color:#cbd5e8;font-size:14px;padding:27px 0;transition:color .25s ease}
+    .nav-link{color:#cbd5e8;font-size:14px;padding:27px 0;transition:color .25s}
     .nav-link:hover,.nav-link.active{color:var(--cyan)}
     .menu-toggle{display:none;border:1px solid var(--line);background:rgba(9,17,38,.8);border-radius:10px;width:42px;height:42px;padding:10px}
     .menu-toggle span{display:block;width:20px;height:2px;margin:4px 0;background:#ecf7ff}
-
-    .cosmic-backdrop{position:fixed;z-index:-5;inset:0;pointer-events:none;overflow:hidden;background:
-      radial-gradient(circle at 78% 17%,rgba(56,135,186,.13),transparent 23%),
-      radial-gradient(circle at 18% 38%,rgba(99,87,180,.10),transparent 28%),
-      linear-gradient(145deg,#050817,#071022 70%,#050817)}
-
     main{position:relative;isolation:isolate}
-    .hero{position:relative;min-height:720px;padding:62px 0 42px;display:flex;align-items:center;overflow:hidden}
-    .hero:after{content:"";position:absolute;width:420px;height:420px;right:-210px;top:-220px;border:1px solid rgba(49,217,231,.12);border-radius:50%}
-    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:54px}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 19px;color:#d5e5f7;font-size:10px;font-weight:800;letter-spacing:.24em}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--cyan)}
+    .hero{position:relative;min-height:690px;padding:66px 0 48px;display:flex;align-items:center;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:52px}
     .hero-copy{max-width:620px}
-    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#d5e5f7;font-size:11px;font-weight:700;letter-spacing:.24em}
-    .eyebrow:before{content:"";width:38px;height:1px;background:var(--cyan)}
-
     .hero h1{margin:0 0 24px;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(62px,7vw,94px);font-weight:400;line-height:.94;letter-spacing:-.035em}
     .hero h1 em{display:block;color:var(--cyan);font-weight:400}
-    .hero-description{max-width:575px;margin:0;color:var(--muted);font-size:17px;line-height:1.85}
-    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:32px}
-    .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid rgba(49,217,231,.38);border-radius:999px;font-size:14px;font-weight:700;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
-    .pill-btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04121a;box-shadow:0 12px 32px rgba(49,217,231,.12)}
-    .pill-btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 14px 36px rgba(49,217,231,.12)}
-    .text-link{display:inline-flex;align-items:center;padding:8px 0;border-bottom:1px solid rgba(165,140,255,.55);color:#dcd4ff;font-size:14px;font-weight:700;transition:color .25s ease,border-color .25s ease,transform .25s ease}
-    .text-link:hover{color:var(--cyan);border-color:var(--cyan);transform:translateX(3px)}
+    .hero-description{max-width:575px;margin:0;color:var(--muted);font-size:16px;line-height:1.9}
+    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:32px}
+    .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:51px;padding:0 22px;border:1px solid rgba(49,217,231,.38);border-radius:999px;font-size:13px;font-weight:800;transition:transform .25s,box-shadow .25s}
+    .pill-btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04121a;box-shadow:0 12px 32px rgba(49,217,231,.14)}
+    .pill-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(49,217,231,.2)}
+    .text-link{display:inline-flex;padding:8px 0;border-bottom:1px solid rgba(165,140,255,.55);color:#dcd4ff;font-size:13px;font-weight:800}
+    .text-link:hover{color:var(--cyan);border-color:var(--cyan)}
+    .hero-visual{position:relative;min-height:525px;display:grid;place-items:center;perspective:1200px}
+    .portrait-aura{position:absolute;width:min(450px,95%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,217,231,.18),rgba(83,111,201,.07) 48%,transparent 70%);filter:blur(2px)}
+    .portrait-aura:before{content:"";position:absolute;inset:8%;border:1px solid rgba(163,145,255,.25);border-radius:50%}
+    .portrait-card{position:relative;z-index:2;width:min(350px,78%);height:465px;padding:9px;border-radius:25px;background:linear-gradient(135deg,#f8f4ff,#5deeff 16%,#8c69ff 34%,#ff7ac8 52%,#f8df8a 70%,#55e9f0 88%,#fff);box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 35px rgba(49,217,231,.18);transform-style:preserve-3d;transition:transform .18s ease-out;overflow:hidden}
+    .portrait-card:before,.holo-card:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.62;background:
+      linear-gradient(115deg,transparent 8%,rgba(255,255,255,.52) 19%,transparent 30%,rgba(255,255,255,.16) 44%,transparent 58%,rgba(255,255,255,.34) 72%,transparent 84%),
+      radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 34%),
+      linear-gradient(135deg,rgba(255,0,170,.18),rgba(0,220,255,.2),rgba(255,220,0,.15));mix-blend-mode:screen}
+    .portrait-card:after,.holo-card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.72);border-radius:19px;pointer-events:none;z-index:4}
+    .portrait-inner{height:100%;padding:6px;border-radius:18px;background:#071126;overflow:hidden;transform:translateZ(18px)}
+    .portrait-inner img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:14px}
+    .portrait-label{position:absolute;z-index:5;left:22px;right:22px;bottom:21px;padding:13px 15px;border:1px solid rgba(255,255,255,.38);border-radius:12px;background:rgba(5,8,23,.68);backdrop-filter:blur(12px);transform:translateZ(35px)}
+    .portrait-label small{display:block;color:#c8d8e9;font-size:9px;letter-spacing:.2em;font-weight:800}
+    .portrait-label strong{display:block;margin-top:4px;font-family:"DM Serif Display",serif;font-size:22px;font-weight:400}
+    .portrait-note{position:absolute;z-index:6;right:-4px;bottom:70px;padding:12px 15px;border:1px solid rgba(49,217,231,.28);border-radius:12px;background:rgba(7,16,36,.88);backdrop-filter:blur(12px);font-size:11px;color:#aebbd1;box-shadow:0 12px 30px #0005}
+    .portrait-note span{display:block;margin-top:4px;color:var(--cyan);font-family:"DM Serif Display",serif;font-size:16px}
+    .orbit-dot{position:absolute;z-index:4;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:float 5s ease-in-out infinite}
+    .orbit-dot.one{top:17%;left:8%}.orbit-dot.two{right:8%;bottom:23%;background:var(--violet);box-shadow:0 0 18px var(--violet);animation-delay:-2s}
+    @keyframes float{50%{transform:translateY(-12px)}}
+    .reveal{opacity:0;transform:translateY(18px);animation:reveal .8s cubic-bezier(.2,.7,.2,1) forwards}
+    .reveal.delay1{animation-delay:.12s}.reveal.delay2{animation-delay:.25s}.reveal.delay3{animation-delay:.4s}
+    @keyframes reveal{to{opacity:1;transform:translateY(0)}}
 
-    .hero-visual{position:relative;min-height:520px;display:grid;place-items:center;isolation:isolate}
-    .portrait-aura{position:absolute;width:min(440px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,217,231,.16),rgba(83,111,201,.06) 48%,transparent 70%);filter:blur(.2px);pointer-events:none}
-    .portrait-aura:before{content:"";position:absolute;inset:11%;border:1px solid rgba(163,145,255,.22);border-radius:50%}
-    .portrait-aura:after{content:"";position:absolute;width:86px;height:86px;right:-2%;top:13%;border:1px solid rgba(49,217,231,.24);border-radius:50%}
-    .portrait-card{position:relative;z-index:3;width:min(355px,78%);height:470px;padding:8px;border:1px solid rgba(49,217,231,.30);border-radius:180px 180px 24px 24px;background:rgba(7,16,36,.84);box-shadow:0 22px 55px rgba(0,0,0,.28)}
-    .portrait-card img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:172px 172px 17px 17px;background:#091126}
-    .portrait-note{position:absolute;z-index:5;right:-22px;bottom:72px;min-width:160px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(7,16,36,.88);backdrop-filter:blur(10px);color:#aebbd1;font-size:12px}
-    .portrait-note span{display:block;margin-top:4px;color:var(--cyan);font-family:"DM Serif Display",Georgia,serif;font-size:16px;letter-spacing:0;text-transform:none}
-    .orbit-dot{position:absolute;z-index:4;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
-    .orbit-dot.one{top:18%;left:10%}.orbit-dot.two{right:8%;bottom:24%;background:var(--violet);box-shadow:0 0 18px var(--violet)}
+    .section{position:relative;padding:76px 0}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+    .section-heading h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.05;margin:0}
+    .gradient-text{color:var(--cyan)}
+    .section-subtitle{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+    .carousel-controls{display:flex;gap:9px;flex-shrink:0}
+    .carousel-btn{width:43px;height:43px;border-radius:50%;border:1px solid rgba(151,183,222,.28);background:rgba(10,20,43,.8);color:#eff7ff;font-size:20px;cursor:pointer;transition:.25s}
+    .carousel-btn:hover{background:var(--cyan);border-color:var(--cyan);color:#04121a;transform:translateY(-2px)}
+    .carousel-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 5px 27px;scrollbar-width:none}
+    .carousel-track::-webkit-scrollbar{display:none}
+    .project-card{position:relative;flex:0 0 260px;min-height:385px;scroll-snap-align:start;border-radius:19px;padding:7px;background:linear-gradient(135deg,#fff,#45eaff 16%,#9a70ff 35%,#ff77c8 54%,#ffe18a 73%,#45eaff 90%);box-shadow:0 18px 40px rgba(0,0,0,.3);transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s;overflow:hidden}
+    .project-card:hover{box-shadow:0 26px 55px rgba(0,0,0,.46),0 0 25px rgba(49,217,231,.17)}
+    .project-card .holo-card{position:relative;height:100%;min-height:371px;border-radius:13px;overflow:hidden;background:linear-gradient(160deg,#111c43,#18234a 50%,#071126)}
+    .project-art{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;background:
+      radial-gradient(circle at 30% 30%,var(--art-a),transparent 40%),
+      radial-gradient(circle at 75% 70%,var(--art-b),transparent 42%),
+      linear-gradient(145deg,#101a3b,#070d20)}
+    .project-art:before{content:"";position:absolute;width:155px;height:155px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 40px var(--art-a),inset 0 0 35px #ffffff15}
+    .project-art:after{content:"";position:absolute;width:95px;height:95px;border:1px solid #ffffff55;transform:rotate(45deg);box-shadow:0 0 28px var(--art-b)}
+    .project-symbol{position:relative;z-index:1;font-size:62px;filter:drop-shadow(0 8px 15px #0008);transform:translateZ(28px)}
+    .project-content{position:relative;z-index:4;padding:17px 16px 16px}
+    .card-kicker{color:#7feaf1;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .project-content h3{margin:8px 0;color:#fff;font-family:"DM Serif Display",serif;font-size:25px;font-weight:400;line-height:1.05}
+    .project-content p{min-height:48px;margin:0;color:#bdc9dd;font-size:11px;line-height:1.6}
+    .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid #ffffff24;color:#e8efff;font-size:10px;font-weight:800}
+    .card-arrow{font-size:17px;color:var(--cyan)}
+    .project-card:nth-child(2) .project-art{--art-a:#a35bff;--art-b:#31d9e7}
+    .project-card:nth-child(3) .project-art{--art-a:#ff7eaa;--art-b:#ffc85c}
+    .project-card:nth-child(4) .project-art{--art-a:#48d7c7;--art-b:#667dff}
+    .project-card:nth-child(5) .project-art{--art-a:#ffbb56;--art-b:#ec67a9}
+    .project-card:first-child .project-art{--art-a:#39d9e7;--art-b:#866dff}
 
-    .hero-load{opacity:0;animation:heroReveal .8s cubic-bezier(.2,.7,.2,1) forwards}
-    .hero-load.eyebrow{animation-delay:.08s}.hero-load.heading{animation-delay:.18s}.hero-load.description{animation-delay:.32s}.hero-load.actions{animation-delay:.44s}
-    .portrait-card,.portrait-note,.orbit-dot{animation:portraitReveal .9s cubic-bezier(.2,.7,.2,1) both}.portrait-card{animation-delay:.28s}.portrait-note{animation-delay:.55s}.orbit-dot{animation-name:dotFloat}.orbit-dot.one{animation-duration:5s;animation-delay:.8s}.orbit-dot.two{animation-duration:6s;animation-delay:1.1s}
-
-    @keyframes heroReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes portraitReveal{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes dotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-    .section{position:relative;padding:90px 0}
-    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
-    .section-heading h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.05;margin:0}.gradient-text{color:var(--cyan)}
-
+    /* Utility cards: warm collectible-card look from the second reference */
+    .tools-section{padding-top:62px;padding-bottom:92px}
+    .tools-section .section-heading h2 .gradient-text{color:#f1d68b}
+    .tools-section .eyebrow:before{background:#e9c978}
+    .tools-track{gap:17px}
+    .tool-card{position:relative;flex:0 0 205px;min-height:300px;scroll-snap-align:start;padding:7px;border-radius:13px;background:linear-gradient(135deg,#fff5c9,#d7ae56 30%,#fff0b7 55%,#b88a3e 78%,#fff0b9);box-shadow:0 15px 34px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s;overflow:hidden}
+    .tool-card:hover{box-shadow:0 22px 42px #0008,0 0 22px #f4d88725}
+    .tool-inner{position:relative;min-height:286px;height:100%;padding:12px;border:1px solid rgba(118,82,30,.42);border-radius:8px;color:var(--ink);background:
+      radial-gradient(circle at 100% 0%,rgba(255,255,255,.7),transparent 28%),
+      linear-gradient(145deg,#fff4c8,#ead18b 58%,#f7e8b7);overflow:hidden}
+    .tool-inner:before{content:"";position:absolute;inset:5px;border:1px solid rgba(139,99,38,.28);border-radius:5px;pointer-events:none}
+    .tool-topline{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;color:#765a2d;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .tool-rarity{padding:3px 6px;border:1px solid #a77c38;border-radius:4px;background:#fff6d9}
+    .tool-art{position:relative;z-index:1;height:145px;margin:10px 0 9px;display:grid;place-items:center;border:1px solid rgba(143,103,42,.32);border-radius:5px;background:
+      radial-gradient(circle at 50% 45%,rgba(255,255,255,.88),transparent 50%),
+      linear-gradient(135deg,#f8e9b7,#d9b96d 55%,#f6e7b2);overflow:hidden}
+    .tool-art:before,.tool-art:after{content:"";position:absolute;border:1px solid rgba(131,95,41,.22);border-radius:50%;width:116px;height:116px}
+    .tool-art:after{width:82px;height:82px;transform:rotate(35deg);border-radius:18px}
+    .tool-icon{position:relative;z-index:2;font-size:55px;filter:drop-shadow(0 5px 4px #765a2d55);transform:translateZ(20px)}
+    .tool-card h3{position:relative;z-index:1;margin:7px 0 5px;font-family:"DM Serif Display",serif;font-size:20px;font-weight:400;line-height:1.05}
+    .tool-card p{position:relative;z-index:1;min-height:34px;margin:0;color:#65502e;font-size:9px;line-height:1.5}
+    .tool-stats{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #98763c55;color:#765a2d;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .tool-card:nth-child(3n+2) .tool-art{background:radial-gradient(circle at 50% 45%,#fff,transparent 52%),linear-gradient(135deg,#f3d8a0,#c9a7a0 55%,#f7e7b4)}
+    .tool-card:nth-child(3n) .tool-art{background:radial-gradient(circle at 50% 45%,#fff,transparent 52%),linear-gradient(135deg,#e5d6a5,#a9c5ad 55%,#f7e7b4)}
+    .tool-card a{position:absolute;inset:0;z-index:5;border-radius:10px}
+    .tool-card:focus-within{outline:3px solid var(--cyan);outline-offset:4px}
+    .site-footer{border-top:1px solid rgba(112,166,220,.16);padding:28px 0;color:#9fb0c9;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
     @media(max-width:900px){
-      .hero{min-height:auto;padding:70px 0 35px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy{text-align:center;margin-inline:auto}.hero-copy .eyebrow{justify-content:center}.hero-description{margin-inline:auto}.hero-actions{justify-content:center}.hero-visual{min-height:480px}.nav-links{gap:18px}.container{width:min(1180px,90%)}
+      .hero{min-height:auto;padding:64px 0 35px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-copy{text-align:center;margin-inline:auto}.hero-copy .eyebrow{justify-content:center}.hero-description{margin-inline:auto}.hero-actions{justify-content:center}.hero-visual{min-height:490px}.container{width:90%}
     }
     @media(max-width:700px){
-      .navbar{min-height:72px}.brand-logo{width:43px;height:43px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 5%;background:rgba(5,8,23,.96);border-bottom:1px solid var(--line);flex-direction:column}.nav-links.open{display:flex}.nav-link{width:100%;padding:12px 0}.hero{padding-top:48px}.hero h1{font-size:clamp(48px,16vw,72px)}.hero-description{font-size:15px;line-height:1.75}.hero-actions{gap:18px}.hero-actions .pill-btn{width:100%}.hero-actions .text-link{justify-content:center;width:100%}.hero-visual{min-height:430px}.portrait-card{width:min(300px,74%);height:400px}.portrait-note{right:0}.section{padding:58px 0}.section-heading{align-items:flex-start}
+      .navbar{min-height:72px}.brand-logo{width:43px;height:43px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 5%;background:rgba(5,8,23,.97);border-bottom:1px solid var(--line);flex-direction:column}.nav-links.open{display:flex}.nav-link{width:100%;padding:12px 0}
+      .hero{padding-top:48px}.hero h1{font-size:clamp(49px,15vw,72px)}.hero-description{font-size:14px;line-height:1.8}.hero-actions{gap:16px}.hero-actions .pill-btn,.hero-actions .text-link{width:100%;justify-content:center}.hero-visual{min-height:425px}.portrait-card{width:min(300px,75%);height:395px}.portrait-note{right:-2px;bottom:45px}
+      .section{padding:55px 0}.tools-section{padding-top:38px;padding-bottom:65px}.section-heading{align-items:flex-start}.section-heading h2{font-size:40px}.section-heading>.text-link{display:none}.project-card{flex-basis:235px;min-height:365px}.project-card .holo-card{min-height:351px}.project-art{height:185px}.tool-card{flex-basis:180px;min-height:285px}.tool-inner{min-height:271px}.tool-art{height:130px}
     }
-    @media(max-width:380px){.container{width:90%}.hero h1{font-size:48px}.hero-visual{min-height:390px}.portrait-card{height:350px}.portrait-note{right:-5px;min-width:145px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-load,.portrait-card,.portrait-note,.orbit-dot{animation:none!important}.orbit-dot{animation:none!important}*{transition-duration:.01ms!important}}
+    @media(max-width:380px){.hero h1{font-size:48px}.hero-visual{min-height:390px}.portrait-card{height:355px}.portrait-note{right:-8px}.project-card{flex-basis:220px}.tool-card{flex-basis:170px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
-
 <body>
   <div class="cosmic-backdrop" aria-hidden="true"></div>
-
   <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <a href="index.html" class="brand">
@@ -132,55 +183,160 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-load">WELCOME TO MY UNIVERSE</p>
-          <h1 class="hero-load heading">Ideas have <em>a universe.</em></h1>
-          <p class="hero-description hero-load description">I'm Sitanshu — a curious mind exploring science, technology, design and creativity. This is my personal space for the things I build, learn and imagine.</p>
-          <div class="hero-actions hero-load actions">
+          <p class="eyebrow reveal">WELCOME TO MY UNIVERSE</p>
+          <h1 class="reveal delay1">Ideas have <em>a universe.</em></h1>
+          <p class="hero-description reveal delay2">I'm Sitanshu — a curious mind exploring science, technology, design and creativity. This is my personal space for the things I build, learn and imagine.</p>
+          <div class="hero-actions reveal delay3">
             <a class="pill-btn primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="about.html">Discover my story</a>
           </div>
         </div>
-
-        <div class="hero-visual" aria-label="Portrait of Sitanshu Maurya">
+        <div class="hero-visual" aria-label="Holographic portrait card of Sitanshu Maurya">
           <div class="portrait-aura" aria-hidden="true"></div>
-          <span class="orbit-dot one" aria-hidden="true"></span>
-          <span class="orbit-dot two" aria-hidden="true"></span>
-          <div class="portrait-card">
-            <img src="assets/images/profile.jpg" alt="Portrait of Sitanshu Maurya" width="355" height="470" fetchpriority="high">
+          <span class="orbit-dot one" aria-hidden="true"></span><span class="orbit-dot two" aria-hidden="true"></span>
+          <div class="portrait-card tilt-card">
+            <div class="portrait-inner">
+              <img src="assets/images/profile.jpg" alt="Portrait of Sitanshu Maurya" width="355" height="470" fetchpriority="high">
+            </div>
+            <div class="portrait-label"><small>COLLECTOR'S EDITION · 001</small><strong>Sitanshu Maurya</strong></div>
           </div>
-          <div class="portrait-note" aria-hidden="true">Curiosity, in motion <span>— Sitanshu</span></div>
+          <div class="portrait-note">Curiosity, in motion <span>— Sitanshu</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="explore">
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">EXPLORE MY WORLD</p>
-            <h2>One universe. <span class="gradient-text">Many directions.</span></h2>
+          <div><p class="eyebrow">THE HOLOGRAPHIC COLLECTION</p><h2>Projects <span class="gradient-text">in motion.</span></h2><p class="section-subtitle">A few ideas, experiments and creative spaces from my universe.</p></div>
+          <div class="carousel-controls" aria-label="Project carousel controls">
+            <button class="carousel-btn" type="button" data-scroll="projectsTrack" data-dir="-1" aria-label="Previous projects">‹</button>
+            <button class="carousel-btn" type="button" data-scroll="projectsTrack" data-dir="1" aria-label="Next projects">›</button>
           </div>
-          <a class="text-link" href="projects.html">Explore everything ↗</a>
         </div>
+        <div class="carousel-track" id="projectsTrack" aria-label="Project cards">
+          <article class="project-card tilt-card">
+            <div class="holo-card">
+              <div class="project-art"><span class="project-symbol">🧠</span></div>
+              <div class="project-content"><span class="card-kicker">Psychology · Web</span><h3>Your Brain</h3><p>A space for psychology, self-discovery and understanding how the mind works.</p><div class="card-bottom"><span>Explore project</span><span class="card-arrow">↗</span></div></div>
+            </div>
+            <a href="projects.html" aria-label="Explore Your Brain project"></a>
+          </article>
+          <article class="project-card tilt-card">
+            <div class="holo-card">
+              <div class="project-art"><span class="project-symbol">🌌</span></div>
+              <div class="project-content"><span class="card-kicker">Sci-fi · Game concept</span><h3>Quantum Odyssey</h3><p>A science-fiction game concept exploring the Sitanshu Effect and imagined worlds.</p><div class="card-bottom"><span>Explore project</span><span class="card-arrow">↗</span></div></div>
+            </div>
+            <a href="projects.html" aria-label="Explore Quantum Odyssey project"></a>
+          </article>
+          <article class="project-card tilt-card">
+            <div class="holo-card">
+              <div class="project-art"><span class="project-symbol">🎬</span></div>
+              <div class="project-content"><span class="card-kicker">Video · Storytelling</span><h3>YouTube Channel</h3><p>Documentary-style videos about psychology, science, technology and ideas.</p><div class="card-bottom"><span>Visit channel</span><span class="card-arrow">↗</span></div></div>
+            </div>
+            <a href="https://www.youtube.com/@sitanshu-maurya" target="_blank" rel="noopener noreferrer" aria-label="Visit Sitanshu Maurya YouTube channel"></a>
+          </article>
+          <article class="project-card tilt-card">
+            <div class="holo-card">
+              <div class="project-art"><span class="project-symbol">✍️</span></div>
+              <div class="project-content"><span class="card-kicker">Blog · Writing</span><h3>Look at Guy Life</h3><p>Articles and reflections on psychology, life, technology and curiosity.</p><div class="card-bottom"><span>Read blog</span><span class="card-arrow">↗</span></div></div>
+            </div>
+            <a href="https://lookatguylife.blogspot.com" target="_blank" rel="noopener noreferrer" aria-label="Read Look at Guy Life blog"></a>
+          </article>
+          <article class="project-card tilt-card">
+            <div class="holo-card">
+              <div class="project-art"><span class="project-symbol">🛍️</span></div>
+              <div class="project-content"><span class="card-kicker">Digital products · Stores</span><h3>Digital Stores</h3><p>A growing collection of digital resources, templates and creative products.</p><div class="card-bottom"><span>Explore stores</span><span class="card-arrow">↗</span></div></div>
+            </div>
+            <a href="projects.html" aria-label="Explore digital stores"></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="utility-lab">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE CLASSIC TOOL DECK</p><h2>Utility <span class="gradient-text">Lab.</span></h2><p class="section-subtitle">Useful little tools, presented as a collectible card set.</p></div>
+          <div class="carousel-controls" aria-label="Tool carousel controls">
+            <button class="carousel-btn" type="button" data-scroll="toolsTrack" data-dir="-1" aria-label="Previous tools">‹</button>
+            <button class="carousel-btn" type="button" data-scroll="toolsTrack" data-dir="1" aria-label="Next tools">›</button>
+          </div>
+        </div>
+        <div class="carousel-track tools-track" id="toolsTrack" aria-label="Utility tool cards">
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 001</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📄</span></div><h3>PDF & Documents</h3><p>Work with everyday document tasks in one place.</p><div class="tool-stats"><span>Document</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open PDF and Documents tools"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 002</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🖼️</span></div><h3>Image Resizer</h3><p>Resize images for common formats and dimensions.</p><div class="tool-stats"><span>Image</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Image Resizer"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 003</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">▦</span></div><h3>QR Code Generator</h3><p>Create QR codes for links and useful information.</p><div class="tool-stats"><span>Generator</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open QR Code Generator"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 004</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🌐</span></div><h3>Web & Internet</h3><p>Simple helpers for common web-related tasks.</p><div class="tool-stats"><span>Web</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Web and Internet tools"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 005</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📝</span></div><h3>Text Summariser</h3><p>Turn long text into shorter, clearer notes.</p><div class="tool-stats"><span>Text</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Text Summariser"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 006</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🔢</span></div><h3>Word Counter</h3><p>Count words, characters and other text details.</p><div class="tool-stats"><span>Text</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Word Counter"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 007</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📐</span></div><h3>Unit Converter</h3><p>Convert common units quickly and easily.</p><div class="tool-stats"><span>Utility</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Unit Converter"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 008</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">⏱️</span></div><h3>Pomodoro Timer</h3><p>Focus with structured work and break sessions.</p><div class="tool-stats"><span>Productivity</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Pomodoro Timer"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 009</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🗂️</span></div><h3>Flashcards</h3><p>Review concepts with simple question-and-answer cards.</p><div class="tool-stats"><span>Learning</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Flashcards"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 010</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">☑️</span></div><h3>To-Do List</h3><p>Organise tasks and keep track of what matters.</p><div class="tool-stats"><span>Productivity</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open To-Do List"></a></article>
+          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 011</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🗃️</span></div><h3>PDF Merger</h3><p>Combine multiple PDF files into one document.</p><div class="tool-stats"><span>Document</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open PDF Merger"></a></article>
+        </div>
+        <div style="text-align:center;margin-top:14px"><a class="pill-btn" href="tools.html">Explore the complete Utility Lab <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(112,166,220,.16);padding:28px 0;color:#9fb0c9;font-size:13px">
+    <div class="container footer-row">
       <span><strong style="color:#eef7ff">Sitanshu Maurya.</strong><br>One small corner of a very big universe.</span>
       <span>© <span id="year"></span> Sitanshu Maurya</span>
     </div>
   </footer>
 
   <script>
-    const menuButton=document.getElementById("menuToggle");
-    const navLinks=document.getElementById("navLinks");
-    if(menuButton&&navLinks){
-      menuButton.addEventListener("click",()=>{const opened=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened));});
-      navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuButton.setAttribute("aria-expanded","false") }));
-    }
-    document.getElementById("year").textContent=new Date().getFullYear();
+    (() => {
+      const menuButton = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      if (menuButton && navLinks) {
+        menuButton.addEventListener("click", () => {
+          const opened = navLinks.classList.toggle("open");
+          menuButton.setAttribute("aria-expanded", String(opened));
+        });
+        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+        }));
+      }
+      const year = document.getElementById("year");
+      if (year) year.textContent = new Date().getFullYear();
+
+      document.querySelectorAll("[data-scroll]").forEach(button => {
+        button.addEventListener("click", () => {
+          const track = document.getElementById(button.dataset.scroll);
+          if (!track) return;
+          const card = track.querySelector(":scope > *");
+          const amount = card ? card.getBoundingClientRect().width + 18 : 280;
+          track.scrollBy({ left: amount * Number(button.dataset.dir || 1), behavior: "smooth" });
+        });
+      });
+
+      const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+                      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canTilt) {
+        document.querySelectorAll(".tilt-card").forEach(card => {
+          card.addEventListener("pointermove", event => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+            const rotateY = (x - .5) * 13;
+            const rotateX = (.5 - y) * 13;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            card.style.setProperty("--mx", `${x * 100}%`);
+            card.style.setProperty("--my", `${y * 100}%`);
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+            card.style.setProperty("--mx", "50%");
+            card.style.setProperty("--my", "50%");
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
