@@ -1,234 +1,162 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free browser-based PDF, image, QR, writing and productivity tools by Sitanshu Maurya.">
+<meta name="theme-color" content="#050817">
+<title>Tools Hub | Sitanshu Maurya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+<style>
+:root{--bg:#050817;--panel:rgba(12,20,48,.76);--panel2:rgba(17,29,65,.72);--line:rgba(126,174,255,.2);--text:#edf5ff;--muted:#9aabc9;--cyan:#71e7ff;--blue:#688bff;--purple:#bd83ff;--glow:0 0 35px rgba(71,151,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-55%;z-index:-3;background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center/cover no-repeat;opacity:.18;animation:nebulaSpin 150s linear infinite;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 15%,rgba(36,70,145,.25),transparent 55%),linear-gradient(180deg,rgba(4,8,23,.55),#050817 82%);pointer-events:none}
+@keyframes nebulaSpin{to{transform:rotate(360deg)}}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(4,8,23,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:11px;font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:.4px}.brand strong{color:var(--cyan)}.brand-logo{width:39px;height:39px;border-radius:50%;object-fit:cover;border:1px solid #75dfff;box-shadow:0 0 20px #43bfff55}
+.nav-links{display:flex;align-items:center;gap:28px}.nav-link{font-size:14px;color:var(--muted);transition:.2s}.nav-link:hover,.nav-link.active{color:var(--cyan)}.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:9px;color:white}
+.hero{padding:82px 0 58px;text-align:center;position:relative}.eyebrow{font:600 10px Orbitron,sans-serif;letter-spacing:3px;color:var(--cyan);text-transform:uppercase}.status-dot{display:inline-block;width:7px;height:7px;background:#64f5c5;border-radius:50%;box-shadow:0 0 12px #64f5c5;margin-right:8px}
+h1,h2,h3{line-height:1.2}h1{font:700 clamp(38px,7vw,70px) Orbitron,sans-serif;letter-spacing:-2px;margin:18px 0}.accent{background:linear-gradient(90deg,var(--cyan),#91a7ff,var(--purple));background-clip:text;color:transparent}.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
+.search-wrap{max-width:650px;margin:30px auto 0;display:flex;align-items:center;gap:12px;padding:7px 17px;border:1px solid rgba(111,203,255,.38);border-radius:14px;background:rgba(8,16,39,.8);box-shadow:0 0 35px #318bff20}.search-wrap span{font-size:25px;color:var(--cyan)}.search-wrap input{width:100%;border:0;outline:0;background:transparent;color:white;padding:10px 0}.search-wrap input::placeholder{color:#8092b4}
+.hero-tags{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#a9c4e8;font-size:12px;margin-top:19px}.hero-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 12px;background:#0b1532a8}
+.directory{padding:22px 0 75px}.filters{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}.filter{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:#0a1430;color:var(--muted);cursor:pointer;font-size:13px}.filter.active,.filter:hover{color:#04101c;background:linear-gradient(100deg,var(--cyan),#a6b4ff);border-color:transparent}
+.group{margin:35px 0}.category-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}.category-heading h2{font:600 18px Orbitron,sans-serif;margin:0}.category-heading span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-card{position:relative;min-height:205px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,31,70,.82),rgba(8,14,35,.88));box-shadow:var(--glow);transition:transform .25s,border-color .25s;overflow:hidden}.tool-card:hover{transform:translateY(-5px);border-color:#76dfff88}.tool-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#2c8bba55,#8c66d955);border:1px solid #9adfff44;font-size:22px}.tool-card h3{font:600 15px Orbitron,sans-serif;margin:16px 0 8px}.tool-card p{font-size:13px;color:var(--muted);margin:0 0 17px}.tool-status{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#75e8c0}.tool-status.dev{color:#f3c779}.tool-button,.action{border:1px solid #70dfff77;border-radius:9px;background:linear-gradient(100deg,#147ca5,#526bd1);color:white;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:600}.tool-button{position:absolute;right:17px;bottom:17px}.tool-card .tool-status{position:absolute;left:22px;bottom:23px}
+.tool-group[hidden],.tool-panel[hidden],.tool-card[hidden]{display:none!important}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.privacy{margin-top:36px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#0a1430aa;color:var(--muted);font-size:13px}.privacy strong{color:var(--cyan)}
+.tool-panel{margin:0 auto 75px;max-width:850px;padding:25px;border:1px solid #78dfff55;border-radius:20px;background:rgba(8,16,39,.92);box-shadow:0 0 55px #287fff20;scroll-margin-top:100px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.panel-head h2{font:600 22px Orbitron,sans-serif;margin:8px 0}.panel-head p{color:var(--muted);margin:0;font-size:13px}.close{border:1px solid var(--line);background:#101d40;color:white;border-radius:9px;padding:8px 12px;cursor:pointer}
+.panel textarea,.panel input,.panel select,.tool-panel textarea,.tool-panel input,.tool-panel select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#050d24;color:white;outline:none}.tool-panel label{display:block;margin:14px 0 7px;color:#c4d8f6;font-size:13px}.tool-panel textarea{min-height:170px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:15px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#101b3a}.stat strong{display:block;color:var(--cyan);font:600 24px Orbitron,sans-serif}.stat small{color:var(--muted)}.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.result{margin-top:15px;padding:14px;border-radius:10px;background:#101b3a;color:var(--muted);overflow-wrap:anywhere}.drop{padding:24px;border:1px dashed #73dfff88;border-radius:14px;text-align:center;background:#101b3a88}.drop input{margin-top:10px}.timer{font:700 clamp(55px,13vw,85px) Orbitron,sans-serif;text-align:center;color:var(--cyan);margin:22px 0}.center{text-align:center}.todo-list{padding:0;list-style:none}.todo-list li{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.todo-list li span{flex:1;overflow-wrap:anywhere}.todo-list li.done span{text-decoration:line-through;color:var(--muted)}.flashcard{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border:1px solid var(--line);border-radius:15px;background:#111d40;margin:15px 0;cursor:pointer}.flashcard strong{font-size:22px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;text-align:center}.footer strong{color:var(--cyan)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{gap:15px}}
+@media(max-width:600px){.container{width:min(100% - 28px,1160px)}.navbar{height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:20px;background:#070e25f5;border-bottom:1px solid var(--line);flex-direction:column}.nav-links.open{display:flex}.hero{padding:65px 0 42px}h1{letter-spacing:-1px}.grid{grid-template-columns:1fr}.tool-card{min-height:190px}.filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}.filter{white-space:nowrap}.tool-panel{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
-  <meta name="description" content="Useful tools. Simple solutions. Everything in one place. A private, browser-first utility lab by Sitanshu Maurya.">
-  <meta name="theme-color" content="#030817">
-  <meta name="author" content="Sitanshu Maurya">
+/* Shared compact neon tool-card skin from the homepage concept */
 
-  <title>Sitanshu Utility Lab | Sitanshu Maurya</title>
+    .tool-card{
+      position:relative;flex:initial;min-height:205px;padding:20px;
+      border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(145deg,rgba(17,31,70,.88),rgba(8,14,35,.94));
+      box-shadow:0 0 30px rgba(49,127,255,.10);scroll-snap-align:start;
+      transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;
+    }
+    .tool-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(49,217,231,.10),transparent 42%);pointer-events:none}
+    .tool-card:hover{transform:translateY(-5px);border-color:#76dfff88;box-shadow:0 0 32px #318bff22}
+    .tool-card .tool-icon{position:relative;z-index:1;display:grid;place-items:center;width:43px;height:43px;border-radius:13px;
+      background:linear-gradient(135deg,#2c8bba55,#8c66d955);border:1px solid #9adfff44;font-size:22px;color:#fff}
+    .tool-card h3{position:relative;z-index:1;font:700 14px Manrope,sans-serif;margin:15px 0 7px;color:#f4f7ff}
+    .tool-card p{position:relative;z-index:1;font-size:11px;color:var(--muted);margin:0 0 18px;line-height:1.55;min-height:35px}
+    .tool-card .tool-status{position:relative;z-index:1;display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#75e8c0}
+    .tool-card .tool-status.dev{color:#f3c779}
+    .tool-card .tool-button{position:absolute;right:15px;bottom:15px;border:1px solid #70dfff77;border-radius:9px;background:linear-gradient(100deg,#147ca5,#526bd1);color:white;padding:8px 11px;font-size:10px;font-weight:700}
+    .tool-card .tool-button:hover{filter:brightness(1.15)}
+    .tools-section .section-heading h2 .gradient-text{color:var(--cyan)}
 
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    .grid .tool-card{width:100%;min-height:205px}
+    .grid .tool-card:hover{transform:translateY(-6px) rotateX(1deg)}
 
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Main Utility Lab Styles -->
-  <link rel="stylesheet" href="css/utility-lab.css">
-
-  <!-- Utility Lab Carousel Styles -->
-  <link rel="stylesheet" href="css/utility-carousel.css">
-
-  <!-- External Libraries -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-  <!-- Main Utility Lab Logic -->
-  <script defer src="js/utility-lab.js"></script>
-
-  <!-- Carousel Logic: Load After Main Utility Lab -->
-  <script defer src="js/utility-carousel.js"></script>
+</style>
 </head>
-
 <body>
+<header class="site-header"><nav class="navbar container">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/images/logo.jpg" alt="SM logo"><span>Sitanshu <strong>Maurya.</strong></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="projects.html">Projects</a><a class="nav-link active" href="tools.html">Tools</a><a class="nav-link" href="contact.html">Contact</a></div>
+</nav></header>
+<main>
+<section class="hero"><div class="container">
+<div class="eyebrow"><i class="status-dot"></i>THE DIGITAL UTILITY STUDIO</div>
+<h1>Your everyday tasks,<br><span class="accent">made simpler.</span></h1>
+<p>Explore a growing collection of simple tools for PDF documents, images, QR codes, writing and everyday productivity. Useful solutions, right in your browser.</p>
+<label class="search-wrap"><span>⌕</span><input id="toolSearch" type="search" placeholder="Find a tool... PDF, image, QR code, timer" autocomplete="off"></label>
+<div class="hero-tags"><span>✦ Free tools</span><span>✦ Easy to use</span><span>✦ No installation</span></div>
+</div></section>
+<section class="directory"><div class="container">
+<div class="filters" role="group" aria-label="Filter tools">
+<button class="filter active" data-filter="all">All Tools</button><button class="filter" data-filter="documents">PDF & Documents</button><button class="filter" data-filter="image">Image & QR</button><button class="filter" data-filter="web">Web & Internet</button><button class="filter" data-filter="text">Text & Writing</button><button class="filter" data-filter="everyday">Everyday</button><button class="filter" data-filter="productivity">Productivity</button>
+</div>
+<div class="group" data-group="documents"><div class="category-heading"><h2>PDF & Documents</h2><span>5 tools</span></div><div class="grid">
+<article class="tool-card" data-category="documents" data-search="pdf merger splitter combine extract pages"><div class="tool-icon">📄</div><h3>PDF Merger & Splitter</h3><p>Combine PDF files or extract selected pages.</p><span class="tool-status dev">Available in original hub</span><button class="tool-button" data-open="pdfPanel">View Tool</button></article>
+<article class="tool-card" data-category="documents" data-search="pdf editor annotate rotate pages"><div class="tool-icon">✎</div><h3>PDF Editor</h3><p>Make basic changes such as adding notes, rotating or arranging pages.</p><span class="tool-status dev">In development</span></article>
+<article class="tool-card" data-category="documents" data-search="file extension converter format change"><div class="tool-icon">⧉</div><h3>File Format Converter</h3><p>Convert selected common file types between supported formats.</p><span class="tool-status dev">In development</span></article>
+<article class="tool-card" data-category="documents" data-search="pdf compressor reduce file size"><div class="tool-icon">📦</div><h3>PDF Compressor</h3><p>Reduce PDF file size and make documents easier to share.</p><span class="tool-status dev">Browser support varies</span><button class="tool-button" data-open="pdfPanel">View Tool</button></article>
+<article class="tool-card" data-category="documents" data-search="pdf converter pdf to jpg png image to pdf"><div class="tool-icon">🔄</div><h3>PDF Converter</h3><p>Convert PDF pages into images or turn images into PDF files.</p><span class="tool-status dev">Available in original hub</span><button class="tool-button" data-open="pdfPanel">View Tool</button></article>
+</div></div>
+<div class="group" data-group="image"><div class="category-heading"><h2>Image & QR</h2><span>2 tools</span></div><div class="grid">
+<article class="tool-card" data-category="image" data-search="image resizer resize photo jpg png webp"><div class="tool-icon">▧</div><h3>Image Resizer</h3><p>Resize images to your preferred dimensions and download them.</p><span class="tool-status">Available</span><button class="tool-button" data-open="imagePanel">Use Tool →</button></article>
+<article class="tool-card" data-category="image" data-search="qr code generator create scan url text"><div class="tool-icon">▦</div><h3>QR Code Generator</h3><p>Create downloadable QR codes from text or website links.</p><span class="tool-status">Available</span><button class="tool-button" data-open="qrPanel">Use Tool →</button></article>
+</div></div>
+<div class="group" data-group="web"><div class="category-heading"><h2>Web & Internet</h2><span>2 tools</span></div><div class="grid">
+<article class="tool-card" data-category="web" data-search="url shortener shorten link"><div class="tool-icon">↗</div><h3>URL Shortener</h3><p>Create shorter links that are easier to share and remember.</p><span class="tool-status dev">Needs a service</span></article>
+<article class="tool-card" data-category="web" data-search="ip address lookup internet network"><div class="tool-icon">◎</div><h3>IP Address Lookup</h3><p>View basic public IP and network information.</p><span class="tool-status dev">Needs a service</span></article>
+</div></div>
+<div class="group" data-group="text"><div class="category-heading"><h2>Text & Writing</h2><span>2 tools</span></div><div class="grid">
+<article class="tool-card" data-category="text" data-search="text summariser summarize summary"><div class="tool-icon">≡</div><h3>Text Summariser</h3><p>Turn long text into a shorter summary while keeping its main ideas.</p><span class="tool-status dev">Needs a service</span></article>
+<article class="tool-card" data-category="text" data-search="word counter character sentence count"><div class="tool-icon">¶</div><h3>Word Counter</h3><p>Count words, characters, sentences, paragraphs and reading time.</p><span class="tool-status">Available</span><button class="tool-button" data-open="wordPanel">Use Tool →</button></article>
+</div></div>
+<div class="group" data-group="everyday"><div class="category-heading"><h2>Everyday Utilities</h2><span>1 tool</span></div><div class="grid">
+<article class="tool-card" data-category="everyday" data-search="unit converter length weight temperature volume speed"><div class="tool-icon">⇄</div><h3>Unit Converter</h3><p>Convert length, weight, temperature, volume and more.</p><span class="tool-status">Available</span><button class="tool-button" data-open="unitPanel">Use Tool →</button></article>
+</div></div>
+<div class="group" data-group="productivity"><div class="category-heading"><h2>Productivity & Study</h2><span>3 tools</span></div><div class="grid">
+<article class="tool-card" data-category="productivity" data-search="pomodoro timer focus study break"><div class="tool-icon">◷</div><h3>Pomodoro Timer</h3><p>Work in focused sessions with regular short breaks.</p><span class="tool-status">Available</span><button class="tool-button" data-open="timerPanel">Use Tool →</button></article>
+<article class="tool-card" data-category="productivity" data-search="flashcards study learning revision memory"><div class="tool-icon">▤</div><h3>Flashcards</h3><p>Create digital flashcards and revise topics effectively.</p><span class="tool-status">Available</span><button class="tool-button" data-open="flashPanel">Use Tool →</button></article>
+<article class="tool-card" data-category="productivity" data-search="todo to do list task manager planner checklist"><div class="tool-icon">✓</div><h3>To-Do List</h3><p>Organise your tasks, track progress and stay productive.</p><span class="tool-status">Available</span><button class="tool-button" data-open="todoPanel">Use Tool →</button></article>
+</div></div>
+<p class="empty" id="toolsEmpty">No tools match your search. Try another keyword or category.</p>
+<div class="privacy"><strong>Privacy first:</strong> Wherever practical, files are processed directly in your browser instead of being uploaded to an external server. Some listed tools are still in development or need a third-party service.</div>
+</div></section>
 
-  <!-- Navigation -->
-  <header class="site-header">
-    <nav class="navbar container" aria-label="Main navigation">
+<section class="tool-panel" id="wordPanel" hidden><div class="panel-head"><div><div class="eyebrow">TEXT & WRITING</div><h2>Word Counter</h2><p>Write or paste text to analyse it instantly.</p></div><button class="close" data-close>✕ Close</button></div><textarea id="wordInput" placeholder="Start typing or paste your text here..."></textarea><div class="stats"><div class="stat"><strong id="words">0</strong><small>Words</small></div><div class="stat"><strong id="chars">0</strong><small>Characters</small></div><div class="stat"><strong id="noSpaces">0</strong><small>Without spaces</small></div><div class="stat"><strong id="sentences">0</strong><small>Sentences</small></div><div class="stat"><strong id="paragraphs">0</strong><small>Paragraphs</small></div><div class="stat"><strong id="reading">0 min</strong><small>Reading time</small></div></div><div class="row-actions"><button class="action" id="copyText">Copy text</button><button class="action" id="clearText">Clear</button></div></section>
 
-      <a class="brand" href="index.html">
-        <img
-          class="brand-logo"
-          src="assets/images/logo.jpg"
-          alt=""
-        >
-        <span>Sitanshu <strong>Maurya.</strong></span>
-      </a>
+<section class="tool-panel" id="imagePanel" hidden><div class="panel-head"><div><div class="eyebrow">IMAGE & DESIGN</div><h2>Image Resizer</h2><p>Choose an image, set dimensions and export it.</p></div><button class="close" data-close>✕ Close</button></div><div class="drop"><p>Select an image from your device</p><input type="file" id="imageFile" accept="image/*"></div><div id="imagePreview" class="result center">Your preview will appear here.</div><div class="stats"><div><label>Width (px)<input id="imgWidth" type="number" min="1" value="800"></label></div><div><label>Height (px)<input id="imgHeight" type="number" min="1" value="800"></label></div><div><label>Format<select id="imgFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select></label></div></div><label><input type="checkbox" id="keepRatio" checked style="width:auto"> Keep aspect ratio</label><div class="row-actions"><button class="action" id="resizeDownload">Resize & Download</button></div><p id="imageStatus" class="result" aria-live="polite"></p></section>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
+<section class="tool-panel" id="qrPanel" hidden><div class="panel-head"><div><div class="eyebrow">IMAGE & QR</div><h2>QR Code Generator</h2><p>Create a QR code from text or a website link.</p></div><button class="close" data-close>✕ Close</button></div><label>Text or URL<input id="qrInput" placeholder="https://example.com"></label><label>Size<select id="qrSize"><option value="160">160 × 160</option><option value="220" selected>220 × 220</option><option value="320">320 × 320</option></select></label><div id="qrCanvas" class="result center">Your QR code will appear here.</div><div class="row-actions"><button class="action" id="makeQR">Generate QR</button><button class="action" id="downloadQR">Download PNG</button></div><p id="qrStatus" class="result" aria-live="polite"></p></section>
 
-      <div class="nav-links" id="navLinks">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="nav-link" href="projects.html">Projects</a>
-        <a class="nav-link active" href="tools.html" aria-current="page">Tools</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </div>
+<section class="tool-panel" id="unitPanel" hidden><div class="panel-head"><div><div class="eyebrow">EVERYDAY UTILITIES</div><h2>Unit Converter</h2><p>Convert common units instantly.</p></div><button class="close" data-close>✕ Close</button></div><label>Category<select id="unitCategory"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option><option value="volume">Volume</option><option value="speed">Speed</option></select></label><label>Value<input type="number" id="unitValue" value="1"></label><div class="stats"><div><label>From<select id="unitFrom"></select></label></div><div><label>To<select id="unitTo"></select></label></div></div><div class="result center"><div class="eyebrow">CONVERSION RESULT</div><h2 id="unitResult" class="accent">—</h2></div></section>
 
-    </nav>
-  </header>
+<section class="tool-panel" id="timerPanel" hidden><div class="panel-head"><div><div class="eyebrow">PRODUCTIVITY & STUDY</div><h2>Pomodoro Timer</h2><p>Focus in sessions, then take a short break.</p></div><button class="close" data-close>✕ Close</button></div><div class="row-actions" style="justify-content:center"><button class="action mode" data-min="25">Focus · 25m</button><button class="action mode" data-min="5">Short break · 5m</button><button class="action mode" data-min="15">Long break · 15m</button></div><div class="timer" id="timerDisplay">25:00</div><p class="center" id="timerStatus">Ready when you are.</p><div class="row-actions" style="justify-content:center"><button class="action" id="timerStart">Start</button><button class="action" id="timerReset">Reset</button></div></section>
 
-  <main class="container">
+<section class="tool-panel" id="todoPanel" hidden><div class="panel-head"><div><div class="eyebrow">PRODUCTIVITY</div><h2>My To-Do List</h2><p>Plan your day, one task at a time.</p></div><button class="close" data-close>✕ Close</button></div><div class="row-actions"><input id="todoInput" placeholder="What do you need to do?"><button class="action" id="addTodo">+ Add</button></div><div class="result" id="todoProgress">0 tasks completed</div><ul class="todo-list" id="todoList"></ul><button class="action" id="clearDone">Clear completed</button></section>
 
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="pageTitle">
+<section class="tool-panel" id="flashPanel" hidden><div class="panel-head"><div><div class="eyebrow">PRODUCTIVITY & STUDY</div><h2>My Flashcards</h2><p>Create quick question-and-answer cards for revision.</p></div><button class="close" data-close>✕ Close</button></div><label>Question<input id="flashQ" placeholder="Enter a question"></label><label>Answer<textarea id="flashA" placeholder="Enter the answer"></textarea></label><button class="action" id="addFlash">Add Flashcard</button><div class="result center" id="flashCount">0 cards</div><div class="flashcard" id="flashDisplay"><strong>Create your first flashcard</strong></div><div class="row-actions"><button class="action" id="flipFlash">Flip</button><button class="action" id="prevFlash">Previous</button><button class="action" id="nextFlash">Next</button></div></section>
 
-      <p class="eyebrow">A LITTLE COSMIC PRODUCTIVITY</p>
-
-      <h1 id="pageTitle">
-        SITANSHU <span>UTILITY LAB</span>
-      </h1>
-
-      <p class="tagline">
-        Useful tools. Simple solutions. Everything in one place.
-      </p>
-
-      <p class="privacy-note">
-        <span aria-hidden="true">✦</span>
-        Your files stay in your browser. We only send data to third parties when a tool explicitly says so.
-      </p>
-
-      <!-- Search -->
-      <label class="search-wrap">
-        <span aria-hidden="true">⌕</span>
-
-        <input
-          id="toolSearch"
-          type="search"
-          placeholder="Search tools… try “PDF” or “timer”"
-          autocomplete="off"
-          aria-label="Search utility tools"
-        >
-
-        <kbd>/</kbd>
-      </label>
-
-      <!-- Category Filters -->
-      <div class="filter-row" role="group" aria-label="Filter tools">
-
-        <button class="filter active" data-filter="all" aria-pressed="true" type="button">
-          All tools
-        </button>
-
-        <button class="filter" data-filter="documents" aria-pressed="false" type="button">
-          Documents & PDF
-        </button>
-
-        <button class="filter" data-filter="image" aria-pressed="false" type="button">
-          Image & Web
-        </button>
-
-        <button class="filter" data-filter="text" aria-pressed="false" type="button">
-          Text & Knowledge
-        </button>
-
-        <button class="filter" data-filter="productivity" aria-pressed="false" type="button">
-          Productivity
-        </button>
-
-        <button class="filter" data-filter="favorites" aria-pressed="false" type="button">
-          ★ Favourites
-        </button>
-
-      </div>
-
-    </section>
-
-    <!-- Tool Directory -->
-    <section class="directory" aria-label="Utility tools">
-
-      <div class="directory-heading">
-
-        <div>
-          <p class="eyebrow">THE TOOLKIT</p>
-          <h2>Small tools, <span>big help.</span></h2>
-        </div>
-
-        <p class="result-count" id="resultCount" aria-live="polite"></p>
-
-      </div>
-
-      <div class="tool-grid" id="toolGrid"></div>
-
-      <p class="empty-state" id="emptyState" hidden>
-        No tools match that search. Try another name or category.
-      </p>
-
-    </section>
-
-    <!-- Recently Used -->
-    <section class="history" id="recentSection" hidden>
-
-      <div class="directory-heading">
-
-        <div>
-          <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
-          <h2>Recently used</h2>
-        </div>
-
-        <button class="quiet-button" id="clearRecent" type="button">
-          Clear history
-        </button>
-
-      </div>
-
-      <div class="recent-list" id="recentList"></div>
-
-    </section>
-
-    <!-- Individual Tool Interface -->
-    <section
-      class="tool-view"
-      id="toolView"
-      hidden
-      aria-live="polite"
-      aria-labelledby="toolTitle"
-    >
-
-      <button class="back-link" id="backToTools" type="button">
-        ← Back to Utility Lab
-      </button>
-
-      <div class="tool-view-heading">
-
-        <div>
-          <p class="eyebrow" id="toolCategory"></p>
-          <h2 id="toolTitle"></h2>
-          <p id="toolDescription"></p>
-        </div>
-
-        <button
-          class="favorite-toggle"
-          id="favoriteToggle"
-          type="button"
-          aria-label="Toggle favourite"
-        >
-          ☆
-        </button>
-
-      </div>
-
-      <div class="tool-content" id="toolContent"></div>
-
-      <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
-
-      <div class="output" id="toolOutput" hidden></div>
-
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      © <span id="year"></span> Sitanshu Maurya.
-      Built with curiosity and a little cosmic energy.
-    </footer>
-
-  </main>
-
-</body>
-</html>
+<section class="tool-panel" id="pdfPanel" hidden><div class="panel-head"><div><div class="eyebrow">PDF & DOCUMENTS</div><h2>PDF Merger</h2><p>Select multiple PDFs and combine them locally in your browser. Other PDF operations are being prepared.</p></div><button class="close" data-close>✕ Close</button></div><div class="drop"><label>Select PDF files<input type="file" id="pdfFiles" accept="application/pdf" multiple></label></div><p id="pdfInfo" class="result">No files selected.</p><button class="action" id="mergePDF">Merge PDFs</button><p id="pdfStatus" class="result" aria-live="polite"></p></section>
+</main>
+<footer class="footer"><div class="container">© <span id="year"></span> <strong>Sitanshu Maurya.</strong> Built with curiosity and a little cosmic energy.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const menu=$("menuToggle"),nav=$("navLinks");menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",open);});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+$("year").textContent=new Date().getFullYear();
+const cards=[...document.querySelectorAll(".tool-card")],groups=[...document.querySelectorAll(".group")],filters=[...document.querySelectorAll(".filter")];let active="all";
+function filterTools(){let q=$("toolSearch").value.toLowerCase().trim(),shown=0;cards.forEach(c=>{let ok=(active==="all"||c.dataset.category===active)&&((c.innerText+" "+c.dataset.search).toLowerCase().includes(q));c.hidden=!ok;if(ok)shown++});groups.forEach(g=>g.hidden=!g.querySelector(".tool-card:not([hidden])"));$("toolsEmpty").style.display=shown?"none":"block";}
+filters.forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle("active",x===b));filterTools()}));$("toolSearch").addEventListener("input",filterTools);
+function openPanel(id){document.querySelectorAll(".tool-panel").forEach(p=>p.hidden=true);let p=$(id);if(p){p.hidden=false;p.scrollIntoView({behavior:"smooth",block:"start"})}}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.open)));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{b.closest(".tool-panel").hidden=true;document.querySelector(".directory").scrollIntoView({behavior:"smooth"})}));
+$("wordInput").addEventListener("input",()=>{let t=$("wordInput").value.trim(),w=t?t.split(/\s+/).length:0;$("words").textContent=w;$("chars").textContent=$("wordInput").value.length;$("noSpaces").textContent=$("wordInput").value.replace(/\s/g,"").length;$("sentences").textContent=(t.match(/[.!?]+(?=\s|$)/g)||[]).length;$("paragraphs").textContent=t?t.split(/\n\s*\n/).filter(x=>x.trim()).length:0;$("reading").textContent=(w?Math.max(1,Math.ceil(w/200)):0)+" min"});
+$("copyText").onclick=()=>navigator.clipboard?.writeText($("wordInput").value);$("clearText").onclick=()=>{$("wordInput").value="";$("wordInput").dispatchEvent(new Event("input"))};
+let sourceImage=null,ratio=1;$("imageFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{sourceImage=im;ratio=im.width/im.height;$("imgWidth").value=im.width;$("imgHeight").value=im.height;$("imagePreview").innerHTML=`<img alt="Preview" src="${im.src}" style="max-width:100%;max-height:260px">`;$("imageStatus").textContent=`Original: ${im.width} × ${im.height}px`};im.src=URL.createObjectURL(f)});
+$("imgWidth").addEventListener("input",()=>{if($("keepRatio").checked&&sourceImage)$("imgHeight").value=Math.round(+$("imgWidth").value/ratio)});$("imgHeight").addEventListener("input",()=>{if($("keepRatio").checked&&sourceImage)$("imgWidth").value=Math.round(+$("imgHeight").value*ratio)});
+$("resizeDownload").onclick=()=>{if(!sourceImage){$("imageStatus").textContent="Choose an image first.";return}let w=+$("imgWidth").value,h=+$("imgHeight").value;if(w<1||h<1||w>10000||h>10000){$("imageStatus").textContent="Enter dimensions between 1 and 10,000 pixels.";return}let c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(sourceImage,0,0,w,h);c.toBlob(blob=>{let a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download="resized-image."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[$("imgFormat").value]);a.click();URL.revokeObjectURL(u)},$("imgFormat").value,.92)};
+let qr=null;$("makeQR").onclick=()=>{let val=$("qrInput").value.trim();if(!val){$("qrStatus").textContent="Enter text or a URL first.";return}if(!window.QRCode){$("qrStatus").textContent="QR library is still loading. Try again in a moment.";return}$("qrCanvas").innerHTML="";qr=new QRCode($("qrCanvas"),{text:val,width:+$("qrSize").value,height:+$("qrSize").value,colorDark:"#071024",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});$("qrStatus").textContent="QR code generated."};
+$("downloadQR").onclick=()=>{let el=$("qrCanvas").querySelector("canvas")||$("qrCanvas").querySelector("img");if(!el){$("qrStatus").textContent="Generate a QR code first.";return}let a=document.createElement("a");a.href=el.tagName==="CANVAS"?el.toDataURL("image/png"):el.src;a.download="qr-code.png";a.click()};
+const units={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.0283495},volume:{L:1,mL:.001,m3:1000,gal:3.78541},speed:{"m/s":1,"km/h":.2777778,"mph":.44704,"ft/s":.3048}};
+function fillUnits(){let cat=$("unitCategory").value,opts=cat==="temperature"?["Celsius","Fahrenheit","Kelvin"]:Object.keys(units[cat]);$("unitFrom").innerHTML=opts.map(x=>`<option>${x}</option>`).join("");$("unitTo").innerHTML=opts.map((x,i)=>`<option ${i===1?"selected":""}>${x}</option>`).join("");convert()}
+function convert(){let cat=$("unitCategory").value,v=+$("unitValue").value,from=$("unitFrom").value,to=$("unitTo").value;if(!Number.isFinite(v)){ $("unitResult").textContent="—";return}let result;if(cat==="temperature"){let c=from==="Celsius"?v:from==="Fahrenheit"?(v-32)*5/9:v-273.15;result=to==="Celsius"?c:to==="Fahrenheit"?c*9/5+32:c+273.15}else result=v*units[cat][from]/units[cat][to];$("unitResult").textContent=Number(result.toPrecision(8)).toLocaleString()+" "+to}
+["unitCategory","unitValue","unitFrom","unitTo"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="unitCategory")fillUnits();else convert()}));fillUnits();
+let timerSeconds=1500,timerDefault=1500,timerInterval=null;$("timerDisplay").textContent="25:00";
+function showTimer(){ $("timerDisplay").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0")}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{clearInterval(timerInterval);timerSeconds=timerDefault=+b.dataset.min*60;showTimer();$("timerStatus").textContent="Ready for "+b.dataset.min+" minutes."});
+$("timerStart").onclick=()=>{if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("timerStart").textContent="Resume";return} $("timerStart").textContent="Pause";timerInterval=setInterval(()=>{if(timerSeconds>0){timerSeconds--;showTimer()}else{clearInterval(timerInterval);timerInterval=null;$("timerStatus").textContent="Session complete. Take a moment before the next one."; $("timerStart").textContent="Start";}},1000)};
+$("timerReset").onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=timerDefault;showTimer();$("timerStart").textContent="Start";$("timerStatus").textContent="Timer reset."};
+let todos=[];function drawTodos(){let done=todos.filter(t=>t.done).length;$("todoProgress").textContent=`${done} / ${todos.length} completed · ${todos.length-done} remaining`;$("todoList").innerHTML="";todos.forEach((t,i)=>{let li=document.createElement("li");li.className=t.done?"done":"";let cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;drawTodos()};let span=document.createElement("span");span.textContent=t.text;let del=document.createElement("button");del.className="close";del.textContent="×";del.onclick=()=>{todos.splice(i,1);drawTodos()};li.append(cb,span,del);$("todoList").append(li)})}
+function addTodo(){let v=$("todoInput").value.trim();if(!v)return;todos.push({text:v,done:false});$("todoInput").value="";drawTodos()}$("addTodo").onclick=addTodo;$("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTodo()});$("clearDone").onclick=()=>{todos=todos.filter(t=>!t.done);drawTodos()};
+let flashcards=[],flashIndex=0,flipped=false;function drawFlash(){if(!flashcards.length){$("flashDisplay").innerHTML="<strong>Create your first flashcard</strong>";$("flashCount").textContent="0 cards";return}let f=flashcards[flashIndex];$("flashDisplay").innerHTML=`<div><small>${flipped?"ANSWER":"QUESTION"} · ${flashIndex+1}/${flashcards.length}</small><br><strong></strong></div>`;$("flashDisplay").querySelector("strong").textContent=flipped?f.a:f.q;$("flashCount").textContent=`${flashIndex+1} of ${flashcards.length} cards`;}$("addFlash").onclick=()=>{let q=$("flashQ").value.trim(),a=$("flashA").value.trim();if(!q||!a)return;flashcards.push({q,a});$("flashQ").value="";$("flashA").value="";flashIndex=flashcards.length-1;flipped=false;drawFlash()};$("flipFlash").onclick=()=>{if(flashcards.length){flipped=!flipped;drawFlash()}};$("flashDisplay").onclick=()=>$("flipFlash").click();$("nextFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex+1)%flashcards.length;flipped=false;drawFlash()}};$("prevFlash").onclick=()=>{if(flashcards.length){flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flipped=false;drawFlash()}};
+let pdfFiles=[];$("pdfFiles").onchange=e=>{pdfFiles=[...e.target.files];$("pdfInfo").textContent=pdfFiles.length?pdfFiles.map(f=>`${f.name} (${(f.size/1024).toFixed(1)} KB)`).join(" · "):"No files selected."};$("mergePDF").onclick=async()=>{if(pdfFiles.length<2){$("pdfStatus").textContent="Select at least two PDF files.";return}if(!window.PDFLib){$("pdfStatus").textContent="PDF library is loading. Try again.";return}try{$("pdfStatus").textContent="Merging PDFs…";let out=await PDFLib.PDFDocument.create();for(let f of pdfFiles){let doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());let pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(p=>out.addPage(p))}let bytes=await out.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="merged.pdf";a.click();URL.revokeObjectURL(url);$("pdfStatus").textContent="Merged PDF downloaded."}catch(e){$("pdfStatus").textContent="Could not merge these files. Check that they are valid, unencrypted PDFs."}};
+</script>
+</body></html>
