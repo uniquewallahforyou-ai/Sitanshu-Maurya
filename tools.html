@@ -1,37 +1,234 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="description" content="Useful tools. Simple solutions. Everything in one place. A private, browser-first utility lab by Sitanshu Maurya.">
   <meta name="theme-color" content="#030817">
+  <meta name="author" content="Sitanshu Maurya">
+
   <title>Sitanshu Utility Lab | Sitanshu Maurya</title>
+
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Utility Lab Styles -->
   <link rel="stylesheet" href="css/utility-lab.css">
+
+  <!-- Utility Lab Carousel Styles -->
+  <link rel="stylesheet" href="css/utility-carousel.css">
+
+  <!-- External Libraries -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Main Utility Lab Logic -->
   <script defer src="js/utility-lab.js"></script>
+
+  <!-- Carousel Logic: Load After Main Utility Lab -->
+  <script defer src="js/utility-carousel.js"></script>
 </head>
+
 <body>
-  <header class="site-header"><nav class="navbar container" aria-label="Main navigation">
-    <a class="brand" href="index.html"><img class="brand-logo" src="assets/images/logo.jpg" alt=""><span>Sitanshu <strong>Maurya.</strong></span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <div class="nav-links" id="navLinks"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="projects.html">Projects</a><a class="nav-link active" href="tools.html">Tools</a><a class="nav-link" href="contact.html">Contact</a></div>
-  </nav></header>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <img
+          class="brand-logo"
+          src="assets/images/logo.jpg"
+          alt=""
+        >
+        <span>Sitanshu <strong>Maurya.</strong></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link active" href="tools.html" aria-current="page">Tools</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </div>
+
+    </nav>
+  </header>
+
   <main class="container">
-    <section class="hero" aria-labelledby="pageTitle"><p class="eyebrow">A LITTLE COSMIC PRODUCTIVITY</p><h1 id="pageTitle">SITANSHU <span>UTILITY LAB</span></h1><p class="tagline">Useful tools. Simple solutions. Everything in one place.</p><p class="privacy-note"><span aria-hidden="true">✦</span> Your files stay in your browser. We only send data to third parties when a tool explicitly says so.</p>
-      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Search tools… try “PDF” or “timer”" autocomplete="off" aria-label="Search utility tools"><kbd>/</kbd></label>
-      <div class="filter-row" role="group" aria-label="Filter tools"><button class="filter active" data-filter="all" aria-pressed="true">All tools</button><button class="filter" data-filter="documents" aria-pressed="false">Documents & PDF</button><button class="filter" data-filter="image" aria-pressed="false">Image & Web</button><button class="filter" data-filter="text" aria-pressed="false">Text & Knowledge</button><button class="filter" data-filter="productivity" aria-pressed="false">Productivity</button><button class="filter" data-filter="favorites" aria-pressed="false">★ Favourites</button></div>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="pageTitle">
+
+      <p class="eyebrow">A LITTLE COSMIC PRODUCTIVITY</p>
+
+      <h1 id="pageTitle">
+        SITANSHU <span>UTILITY LAB</span>
+      </h1>
+
+      <p class="tagline">
+        Useful tools. Simple solutions. Everything in one place.
+      </p>
+
+      <p class="privacy-note">
+        <span aria-hidden="true">✦</span>
+        Your files stay in your browser. We only send data to third parties when a tool explicitly says so.
+      </p>
+
+      <!-- Search -->
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+
+        <input
+          id="toolSearch"
+          type="search"
+          placeholder="Search tools… try “PDF” or “timer”"
+          autocomplete="off"
+          aria-label="Search utility tools"
+        >
+
+        <kbd>/</kbd>
+      </label>
+
+      <!-- Category Filters -->
+      <div class="filter-row" role="group" aria-label="Filter tools">
+
+        <button class="filter active" data-filter="all" aria-pressed="true" type="button">
+          All tools
+        </button>
+
+        <button class="filter" data-filter="documents" aria-pressed="false" type="button">
+          Documents & PDF
+        </button>
+
+        <button class="filter" data-filter="image" aria-pressed="false" type="button">
+          Image & Web
+        </button>
+
+        <button class="filter" data-filter="text" aria-pressed="false" type="button">
+          Text & Knowledge
+        </button>
+
+        <button class="filter" data-filter="productivity" aria-pressed="false" type="button">
+          Productivity
+        </button>
+
+        <button class="filter" data-filter="favorites" aria-pressed="false" type="button">
+          ★ Favourites
+        </button>
+
+      </div>
+
     </section>
-    <section class="directory" aria-label="Utility tools"><div class="directory-heading"><div><p class="eyebrow">THE TOOLKIT</p><h2>Small tools, <span>big help.</span></h2></div><p class="result-count" id="resultCount" aria-live="polite"></p></div><div class="tool-grid" id="toolGrid"></div><p class="empty-state" id="emptyState" hidden>No tools match that search. Try another name or category.</p></section>
-    <section class="history" id="recentSection" hidden><div class="directory-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently used</h2></div><button class="quiet-button" id="clearRecent" type="button">Clear history</button></div><div class="recent-list" id="recentList"></div></section>
-    <section class="tool-view" id="toolView" hidden aria-live="polite" aria-labelledby="toolTitle"><button class="back-link" id="backToTools" type="button">← Back to Utility Lab</button><div class="tool-view-heading"><div><p class="eyebrow" id="toolCategory"></p><h2 id="toolTitle"></h2><p id="toolDescription"></p></div><button class="favorite-toggle" id="favoriteToggle" type="button" aria-label="Toggle favourite">☆</button></div><div class="tool-content" id="toolContent"></div><p class="status" id="toolStatus" role="status" aria-live="polite"></p><div class="output" id="toolOutput" hidden></div></section>
-    <footer class="site-footer">© <span id="year"></span> Sitanshu Maurya. Built with curiosity and a little cosmic energy.</footer>
+
+    <!-- Tool Directory -->
+    <section class="directory" aria-label="Utility tools">
+
+      <div class="directory-heading">
+
+        <div>
+          <p class="eyebrow">THE TOOLKIT</p>
+          <h2>Small tools, <span>big help.</span></h2>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+      </div>
+
+      <div class="tool-grid" id="toolGrid"></div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        No tools match that search. Try another name or category.
+      </p>
+
+    </section>
+
+    <!-- Recently Used -->
+    <section class="history" id="recentSection" hidden>
+
+      <div class="directory-heading">
+
+        <div>
+          <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+          <h2>Recently used</h2>
+        </div>
+
+        <button class="quiet-button" id="clearRecent" type="button">
+          Clear history
+        </button>
+
+      </div>
+
+      <div class="recent-list" id="recentList"></div>
+
+    </section>
+
+    <!-- Individual Tool Interface -->
+    <section
+      class="tool-view"
+      id="toolView"
+      hidden
+      aria-live="polite"
+      aria-labelledby="toolTitle"
+    >
+
+      <button class="back-link" id="backToTools" type="button">
+        ← Back to Utility Lab
+      </button>
+
+      <div class="tool-view-heading">
+
+        <div>
+          <p class="eyebrow" id="toolCategory"></p>
+          <h2 id="toolTitle"></h2>
+          <p id="toolDescription"></p>
+        </div>
+
+        <button
+          class="favorite-toggle"
+          id="favoriteToggle"
+          type="button"
+          aria-label="Toggle favourite"
+        >
+          ☆
+        </button>
+
+      </div>
+
+      <div class="tool-content" id="toolContent"></div>
+
+      <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+
+      <div class="output" id="toolOutput" hidden></div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      © <span id="year"></span> Sitanshu Maurya.
+      Built with curiosity and a little cosmic energy.
+    </footer>
+
   </main>
+
 </body>
 </html>
