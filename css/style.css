@@ -1,2 +1,224 @@
+/* Cosmic identity refinements for the existing portfolio. */
+:root {
+  --refine-cyan: #31d9e7;
+  --refine-violet: #a58cff;
+  --refine-line: rgba(123, 178, 230, .24);
+}
 
-/* Homepage-introduction stylesheet hooks */
+/* Keep the established desktop composition: copy on the left, portrait on the right. */
+@media (min-width: 701px) {
+  body .hero .container.hero-grid,
+  body .hero .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px) !important;
+  }
+  body .hero .hero-copy { grid-column: 1; grid-row: 1; text-align: left; }
+  body .hero .hero-visual { grid-column: 2; grid-row: 1; }
+  body .hero .hero-copy .eyebrow { justify-content: flex-start; }
+  body .hero .hero-description { margin-left: 0; margin-right: 0; }
+  body .hero .hero-actions,
+  body .hero .hero-tags { justify-content: flex-start; }
+}
+
+/* Restored portrait-local Aurora orbit: luminous elliptical lanes, rotating
+   nebula bands and orbiting points remain confined to the image composition. */
+.hero-visual { overflow: visible; }
+.portrait-aura {
+  width: min(460px, 94%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 31%, rgba(49, 217, 231, .23), transparent 34%),
+    radial-gradient(ellipse at 69% 67%, rgba(165, 140, 255, .20), transparent 40%),
+    radial-gradient(circle, rgba(48, 96, 180, .13), transparent 69%);
+  filter: blur(1px);
+  pointer-events: none;
+}
+.portrait-aura::before,
+.portrait-aura::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(103, 216, 255, .55);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.48);
+  box-shadow: 0 0 13px rgba(49, 217, 231, .25), inset 0 0 15px rgba(49, 217, 231, .08);
+  animation: aurora-orbit 16s linear infinite;
+}
+.portrait-aura::after {
+  inset: 1%;
+  border-color: rgba(165, 140, 255, .48);
+  transform: rotate(31deg) scaleY(.64);
+  box-shadow: 0 0 18px rgba(165, 140, 255, .2), inset 0 0 17px rgba(165, 140, 255, .07);
+  animation-duration: 23s;
+  animation-direction: reverse;
+}
+.portrait-card { z-index: 3; }
+.orbit-dot {
+  z-index: 4;
+  animation: orbit-drift 8s ease-in-out infinite;
+}
+.orbit-dot.two { animation-delay: -3.5s; }
+@keyframes aurora-orbit {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes orbit-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(7px, -10px, 0); }
+}
+
+/* Cosmic rating panel; rating.js and its Supabase submission flow are untouched. */
+.rating-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 82px) 20px;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(91, 94, 210, .12), transparent 42%),
+    radial-gradient(ellipse at 86% 70%, rgba(22, 185, 218, .10), transparent 38%),
+    transparent;
+}
+.rating-widget {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid rgba(98, 194, 240, .32);
+  border-radius: 24px;
+  color: #f2f7ff;
+  background: radial-gradient(ellipse at 50% 0, rgba(71, 84, 166, .2), transparent 55%), rgba(7, 14, 35, .9);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .28), 0 0 34px rgba(49, 217, 231, .08);
+}
+.rating-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .35;
+  background-image: radial-gradient(1px 1px at 12% 18%, #dffbff 80%, transparent), radial-gradient(1px 1px at 82% 24%, #b8a7ff 80%, transparent), radial-gradient(1px 1px at 67% 84%, #dffbff 80%, transparent);
+}
+.rating-heading { text-align: center; margin-bottom: 26px; }
+.rating-eyebrow { color: var(--refine-cyan); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+.rating-heading h2 { margin: 10px 0; color: #f4f7ff; }
+.rating-heading p, .rating-criterion p, .rating-summary p { color: #aebbd3; }
+.rating-criterion { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--refine-line); }
+.rating-criterion h3 { margin: 0 0 4px; color: #f1f7ff; }
+.rating-criterion p { margin: 0; font-size: 13px; }
+.rating-stars { display: flex; gap: clamp(1px, .7vw, 7px); flex-shrink: 0; }
+.rating-star { min-width: 34px; min-height: 40px; padding: 2px; border: 0; border-radius: 9px; color: #7d89a4; background: transparent; font-size: clamp(22px, 4vw, 28px); cursor: pointer; transition: color .2s ease, transform .2s ease, text-shadow .2s ease, background .2s ease; }
+.rating-star:hover, .rating-star.selected { color: #78eaff; text-shadow: 0 0 15px rgba(49, 217, 231, .75); }
+.rating-star:hover { transform: translateY(-2px) scale(1.08); }
+.rating-star.selected { background: rgba(49, 217, 231, .08); }
+.rating-submit { width: 100%; margin-top: 24px; padding: 15px 20px; border: 1px solid rgba(49, 217, 231, .5); border-radius: 14px; color: #04121a; background: linear-gradient(105deg, #6de8ee, #8cb8ff); font-weight: 800; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; }
+.rating-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(49, 217, 231, .2); }
+.rating-submit:disabled { opacity: .48; cursor: not-allowed; }
+.rating-message { min-height: 22px; text-align: center; color: #c5d4eb; font-size: 14px; }
+.rating-summary { display: flex; justify-content: space-between; gap: 18px; margin-top: 20px; padding: 17px 19px; border: 1px solid rgba(123, 178, 230, .16); border-radius: 15px; background: rgba(15, 28, 60, .75); }
+.rating-summary strong { color: var(--refine-cyan); font-size: 28px; }
+.rating-summary p { margin: 3px 0 0; font-size: 12px; }
+.rating-star:focus-visible, .rating-submit:focus-visible { outline: 3px solid var(--refine-cyan); outline-offset: 3px; }
+@media (prefers-color-scheme: light) {
+  .rating-widget { color: #16243c; background: radial-gradient(ellipse at 50% 0, rgba(112, 147, 226, .13), transparent 55%), rgba(247, 250, 255, .96); box-shadow: 0 18px 50px rgba(43, 76, 120, .12); }
+  .rating-heading h2, .rating-criterion h3 { color: #17243b; }
+  .rating-heading p, .rating-criterion p, .rating-summary p, .rating-message { color: #5b6b83; }
+  .rating-criterion { border-color: rgba(65, 103, 160, .17); }
+  .rating-summary { background: rgba(230, 239, 251, .85); }
+}
+
+/* Compact 3D project carousel. Native horizontal scrolling provides touch
+   support; the companion script only tracks the nearest card and arrows. */
+.project-grid.project-carousel {
+  display: flex !important;
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 22px);
+  overflow-x: auto;
+  padding: 26px max(5%, calc((100% - 340px) / 2)) 34px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  perspective: 1100px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.project-grid.project-carousel::-webkit-scrollbar { display: none; }
+.project-grid.project-carousel > .project-card {
+  flex: 0 0 clamp(250px, 31vw, 340px);
+  min-width: 0;
+  scroll-snap-align: center;
+  transform: perspective(900px) rotateY(7deg) scale(.93);
+  opacity: .76;
+  transition: transform .35s cubic-bezier(.2, .75, .25, 1), opacity .3s ease, border-color .3s ease, box-shadow .3s ease;
+  backface-visibility: hidden;
+}
+.project-grid.project-carousel > .project-card:nth-child(even) { transform: perspective(900px) rotateY(-7deg) scale(.93); }
+.project-grid.project-carousel > .project-card.is-active,
+.project-grid.project-carousel > .project-card:hover {
+  z-index: 2;
+  transform: perspective(900px) rotateY(0) translateY(-5px) scale(1);
+  opacity: 1;
+  border-color: rgba(113, 231, 255, .75);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .3), 0 0 28px rgba(49, 188, 255, .14);
+}
+.project-grid.project-carousel .project-art { height: 205px; }
+.project-grid.project-carousel .project-info { padding: 18px; }
+.project-carousel-controls, .tools-carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 0 0 10px; }
+.carousel-arrow, .tools-carousel-controls button { width: 44px; height: 44px; border: 1px solid rgba(113, 231, 255, .4); border-radius: 50%; color: #eafcff; background: rgba(8, 20, 48, .82); font-size: 20px; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.carousel-arrow:hover, .tools-carousel-controls button:hover { transform: translateY(-2px); border-color: var(--refine-cyan); box-shadow: 0 0 18px rgba(113, 231, 255, .18); }
+.carousel-hint { margin-right: auto; color: #9aabc9; font-size: 12px; }
+
+/* Tools receive their own cool-blue/celestial treatment while sharing the
+   same compact, swipeable perspective-based browsing pattern. */
+.tools-card-carousel {
+  display: flex !important;
+  grid-template-columns: none !important;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 18px max(4%, calc((100% - 310px) / 2)) 28px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  perspective: 1000px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tools-card-carousel::-webkit-scrollbar { display: none; }
+.tools-card-carousel .tool-card {
+  flex: 0 0 clamp(235px, 28vw, 310px);
+  min-width: 0;
+  scroll-snap-align: center;
+  transform: perspective(850px) rotateY(6deg) scale(.94);
+  opacity: .78;
+  border-color: rgba(104, 139, 255, .32);
+  background: radial-gradient(ellipse at 90% 5%, rgba(104, 139, 255, .16), transparent 44%), linear-gradient(145deg, rgba(14, 28, 64, .88), rgba(7, 14, 35, .94));
+  transition: transform .34s cubic-bezier(.2, .75, .25, 1), opacity .3s ease, border-color .3s ease, box-shadow .3s ease;
+  backface-visibility: hidden;
+}
+.tools-card-carousel .tool-card.is-active,
+.tools-card-carousel .tool-card:hover {
+  z-index: 2;
+  transform: perspective(850px) rotateY(0) translateY(-4px) scale(1);
+  opacity: 1;
+  border-color: rgba(104, 210, 255, .76);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .32), 0 0 26px rgba(104, 139, 255, .15);
+}
+.tools-carousel-controls { margin: 0 0 12px; }
+.tools-carousel-controls button { border-color: rgba(135, 155, 255, .48); }
+
+@media (max-width: 700px) {
+  .project-grid.project-carousel { gap: 10px; margin-inline: -5vw; padding: 18px 12vw 26px; }
+  .project-grid.project-carousel > .project-card { flex-basis: min(76vw, 290px); }
+  .project-grid.project-carousel .project-art { height: 180px; }
+  .project-carousel-controls .carousel-hint, .tools-carousel-controls .carousel-hint { display: none; }
+  .tools-card-carousel { gap: 11px; margin-inline: -14px; padding: 15px max(14px, 12vw) 24px; }
+  .tools-card-carousel .tool-card { flex-basis: min(78vw, 285px); }
+  .rating-criterion { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-aura::before, .portrait-aura::after, .orbit-dot { animation: none !important; }
+  .project-grid.project-carousel, .tools-card-carousel { scroll-behavior: auto; }
+  .project-grid.project-carousel > .project-card, .tools-card-carousel .tool-card,
+  .rating-star, .rating-submit, .carousel-arrow, .tools-carousel-controls button { transition: none !important; }
+}
