@@ -1,107 +1,56 @@
-/* Shared cosmic atmosphere and compact, performant project-card refinements. */
-:root {
-  --space-nebula-cyan: rgba(31, 191, 224, .16);
-  --space-nebula-blue: rgba(54, 91, 190, .18);
-  --space-nebula-violet: rgba(124, 76, 195, .15);
-}
-
-/* Shared fixed backdrop on the Home, About, Projects and Contact pages. */
-body:has(.cosmic-backdrop) {
-  background-color: #030817;
-}
-.cosmic-backdrop {
-  position: fixed;
-  z-index: -1 !important;
-  inset: -18%;
-  pointer-events: none;
+/* Shared books feature panel: reuses the site's actual ebook destination and does not invent titles or links. */
+.books-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  margin: clamp(28px, 5vw, 58px) auto;
+  padding: clamp(24px, 5vw, 64px);
   overflow: hidden;
+  border: 1px solid rgba(95, 190, 255, .52);
+  border-radius: 28px;
   background:
-    radial-gradient(ellipse at 18% 28%, var(--space-nebula-violet), transparent 38%),
-    radial-gradient(ellipse at 78% 24%, var(--space-nebula-cyan), transparent 36%),
-    radial-gradient(ellipse at 55% 78%, var(--space-nebula-blue), transparent 44%),
-    #030817 !important;
-  transform: translateZ(0);
+    radial-gradient(ellipse at 22% 64%, rgba(32, 116, 218, .2), transparent 43%),
+    radial-gradient(ellipse at 86% 20%, rgba(132, 85, 206, .15), transparent 38%),
+    rgba(3, 12, 32, .78);
+  box-shadow: inset 0 0 34px rgba(48, 133, 225, .08), 0 18px 44px rgba(0, 0, 0, .2);
 }
-.cosmic-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  background:
-    radial-gradient(ellipse at 35% 45%, rgba(35, 122, 205, .18), transparent 34%),
-    radial-gradient(ellipse at 72% 58%, rgba(130, 77, 195, .15), transparent 38%),
-    radial-gradient(ellipse at 58% 18%, rgba(29, 180, 203, .12), transparent 34%);
-  animation: shared-nebula-drift 150s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.cosmic-backdrop::after {
+.books-feature::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(1px 1px at 12% 18%, rgba(237,249,255,.62) 50%, transparent 100%),
-    radial-gradient(1px 1px at 78% 12%, rgba(175,199,255,.52) 50%, transparent 100%),
-    radial-gradient(1px 1px at 42% 72%, rgba(237,249,255,.48) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 88% 64%, rgba(126,224,255,.55) 50%, transparent 100%),
-    radial-gradient(1px 1px at 24% 86%, rgba(208,190,255,.48) 50%, transparent 100%),
-    linear-gradient(180deg, rgba(2,7,22,.20), rgba(2,7,19,.58));
-  opacity: .9;
-}
-@keyframes shared-nebula-drift {
-  from { transform: rotate(-3deg) scale(1.02) translate3d(-.5%, .3%, 0); }
-  to { transform: rotate(3deg) scale(1.08) translate3d(.5%, -.3%, 0); }
-}
-
-/* Project cards remain swipeable and perspective-based, with less artwork and
-   simpler hover rendering to keep the carousel responsive on smaller devices. */
-.project-grid.project-carousel {
-  padding-inline: max(5%, calc((100% - 280px) / 2));
-  contain: layout paint;
-}
-.project-grid.project-carousel > .project-card {
-  flex-basis: clamp(240px, 26vw, 280px);
-  border-radius: 18px;
-  transition: transform .28s ease, opacity .22s ease, border-color .22s ease;
-}
-.project-grid.project-carousel .project-art {
-  height: clamp(120px, 13vw, 145px);
-}
-.project-grid.project-carousel .project-info {
-  position: relative;
-  padding: 16px;
-}
-.project-grid.project-carousel .project-info::before {
-  content: "";
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 23px;
-  height: 23px;
-  border: 1px solid rgba(113, 231, 255, .36);
-  border-radius: 8px;
-  background-color: rgba(12, 31, 68, .84);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371e7ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Cpath d='M12 4.5v3M19.5 12h-3M12 19.5v-3M4.5 12h3M9 12h6M12 9v6'/%3E%3C/svg%3E");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 15px;
+  z-index: 0;
   pointer-events: none;
+  opacity: .56;
+  background-image: radial-gradient(1px 1px at 14% 20%, #dffaff 60%, transparent), radial-gradient(1px 1px at 62% 13%, #dffaff 60%, transparent), radial-gradient(1.5px 1.5px at 85% 82%, #9fdcff 60%, transparent), radial-gradient(1px 1px at 42% 76%, #dffaff 60%, transparent);
 }
-.project-grid.project-carousel .project-info > .tags { padding-right: 32px; }
-.project-grid.project-carousel .project-info > h3,
-.project-grid.project-carousel .project-info > p,
-.project-grid.project-carousel .project-info > .project-actions,
-.project-grid.project-carousel .project-info > details { overflow-wrap: anywhere; }
-.project-grid.project-carousel > .project-card.is-active,
-.project-grid.project-carousel > .project-card:hover {
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .24), 0 0 18px rgba(49, 188, 255, .10);
-}
-@media (max-width: 700px) {
-  .project-grid.project-carousel { padding-inline: 12vw; }
-  .project-grid.project-carousel > .project-card { flex-basis: min(78vw, 280px); }
-  .project-grid.project-carousel .project-art { height: 128px; }
-  .cosmic-backdrop::before { animation-duration: 200s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cosmic-backdrop::before { animation: none !important; }
-  .project-grid.project-carousel { scroll-behavior: auto; }
-  .project-grid.project-carousel > .project-card { transition: none !important; }
-}
+.books-art, .books-copy { position: relative; z-index: 1; }
+.books-art { display: grid; place-items: center; min-height: 360px; perspective: 900px; }
+.books-orbit { position: absolute; width: min(390px, 95%); aspect-ratio: 1.7; border: 1px solid rgba(42, 215, 255, .78); border-radius: 50%; transform: rotate(-24deg); box-shadow: 0 0 12px rgba(35, 205, 255, .3); }
+.books-orbit::after { content: ""; position: absolute; top: 10%; right: 12%; width: 10px; height: 10px; border-radius: 50%; background: #75eeff; box-shadow: 0 0 15px #55dcff; }
+.books-orbit.orbit-two { width: min(330px, 82%); transform: rotate(38deg); border-color: rgba(165, 140, 255, .65); }
+.books-stack { position: relative; width: 185px; height: 245px; transform: rotateY(-14deg) rotateZ(-6deg); filter: drop-shadow(0 16px 18px rgba(0,0,0,.42)); }
+.books-stack::before, .books-stack::after { content: ""; position: absolute; left: 15px; width: 172px; height: 32px; border: 1px solid rgba(133, 195, 255, .7); border-radius: 4px; background: repeating-linear-gradient(0deg,#101d39 0 3px,#bec9e2 4px 5px,#203052 6px 8px); transform: skewY(8deg); }
+.books-stack::before { bottom: 4px; }
+.books-stack::after { bottom: 25px; left: 0; width: 178px; }
+.books-cover { position: absolute; left: 18px; bottom: 47px; width: 156px; height: 210px; display: grid; place-items: center; border: 1px solid rgba(99, 215, 255, .78); border-radius: 5px 10px 10px 5px; background: radial-gradient(circle at 54% 37%, rgba(22, 111, 190, .55), transparent 42%), linear-gradient(145deg,#07152f,#0b2a57 58%,#070d22); box-shadow: inset 7px 0 9px rgba(0,0,0,.38), 0 0 20px rgba(42, 175, 255, .22); }
+.books-cover::before { content: "✦"; color: #b7eeff; font-size: 55px; text-shadow: 0 0 18px #42caff; }
+.books-cover::after { content: "THE TWO SIDES OF MY MIND"; position: absolute; bottom: 19px; left: 8px; right: 8px; color: #e6f4ff; font: 9px Orbitron, sans-serif; text-align: center; letter-spacing: 1px; }
+.books-kicker { color: #84dfff; font: 600 11px Orbitron, sans-serif; letter-spacing: .2em; }
+.books-topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+.books-badge, .books-category { padding: 9px 15px; border: 1px solid rgba(19, 217, 232, .55); border-radius: 999px; color: #70f2f4; background: rgba(5, 23, 49, .72); font-size: 13px; }
+.books-copy h2 { margin: 0; font-size: clamp(42px, 6vw, 76px); line-height: 1.04; letter-spacing: -.04em; }
+.books-copy h2 span { color: #13d9e8; }
+.books-divider { display: flex; align-items: center; gap: 12px; max-width: 430px; margin: 17px 0; color: #13d9e8; }
+.books-divider::before, .books-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #13d9e8); }
+.books-divider::after { transform: rotate(180deg); }
+.books-tagline { margin: 0 0 16px; color: #d3e2f6; font-size: clamp(18px, 2.5vw, 25px); font-style: italic; }
+.books-description { max-width: 520px; color: #b8c8e3; font-size: clamp(15px, 1.8vw, 19px); }
+.books-categories { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.books-feature .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 54px; padding: 0 25px; border: 1px solid rgba(19,217,232,.85); border-radius: 999px; color: #eafcff; background: rgba(4,18,43,.85); font-weight: 700; box-shadow: 0 0 19px rgba(19,217,232,.14); }
+.books-feature .pill-btn:hover { background: rgba(19,217,232,.13); }
+.books-coming { margin: 26px 0 0; color: #aebfe0; font-size: 14px; }
+.books-coming::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border: 2px solid #13d9e8; border-radius: 50%; box-shadow: 0 0 10px rgba(19,217,232,.5); }
+@media (max-width: 760px) { .books-feature { grid-template-columns: 1fr; gap: 10px; padding: 23px; } .books-art { min-height: 290px; } .books-topline { margin-bottom: 18px; } .books-copy h2 { font-size: clamp(42px, 12vw, 64px); } }
+@media (prefers-reduced-motion: reduce) { .books-feature *, .books-feature *::before, .books-feature *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
