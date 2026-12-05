@@ -1,79 +1,43 @@
-/* Cosmic revolving card-track enhancement for project cards.
-   Uses native scroll snapping and lightweight transforms; no frameworks. */
-.project-grid.project-carousel {
-  display: flex !important;
-  align-items: stretch;
-  overflow-x: auto;
-  gap: clamp(12px, 2.2vw, 26px);
-  padding: 26px 10px 34px;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  perspective: 1200px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.project-grid.project-carousel::-webkit-scrollbar { display: none; }
-.project-grid.project-carousel > .project-card {
-  flex: 0 0 clamp(280px, 42vw, 470px);
-  min-width: 280px;
-  scroll-snap-align: center;
-  transform: scale(.94);
-  opacity: .72;
-  transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .32s ease, box-shadow .32s ease, border-color .32s ease;
-  will-change: transform;
-}
-.project-grid.project-carousel > .project-card.is-active,
-.project-grid.project-carousel > .project-card:hover {
-  transform: translateY(-8px) scale(1);
-  opacity: 1;
-  border-color: rgba(113,231,255,.78);
-  box-shadow: 0 24px 60px rgba(0,0,0,.34), 0 0 34px rgba(49,188,255,.16);
-}
-.project-carousel-controls { display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px }
-.carousel-arrow { width:46px;height:46px;border:1px solid rgba(113,231,255,.38);border-radius:50%;background:rgba(8,20,48,.82);color:#eafcff;font-size:20px;cursor:pointer }
-.carousel-arrow:hover { border-color:#71e7ff;box-shadow:0 0 22px rgba(113,231,255,.16) }
-.carousel-hint { margin-right:auto;color:#9aabc9;font-size:12px }
-@media (max-width:700px) {
-  .project-grid.project-carousel { gap:14px;padding:18px 4px 26px;margin-inline:-5vw;padding-inline:5vw }
-  .project-grid.project-carousel > .project-card { flex-basis:min(82vw,350px);min-width:min(82vw,350px) }
-  .carousel-hint { display:none }
-}
-@media (prefers-reduced-motion:reduce) { .project-grid.project-carousel{scroll-behavior:auto}.project-grid.project-carousel>.project-card{transition:none;will-change:auto} }
 
-/* Revolving tool-card track for the tools directory. */
-.tools-card-carousel {
-  display:flex !important;
-  grid-template-columns:none !important;
-  overflow-x:auto;
-  gap:16px;
-  padding:16px 4px 28px;
-  scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;
-  perspective:1200px;
-  scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
+
+/* Compact project cards on phones: show more of the next card and reduce
+   artwork/padding so the carousel feels less oversized on narrow screens. */
+@media (max-width: 600px) {
+  .project-grid.project-carousel {
+    gap: 10px;
+    padding-inline: 5vw;
+  }
+
+  .project-grid.project-carousel > .project-card {
+    flex: 0 0 min(76vw, 290px);
+    min-width: 0;
+  }
+
+  .project-grid.project-carousel .project-art {
+    height: 190px;
+  }
+
+  .project-grid.project-carousel .project-info {
+    padding: 16px;
+  }
+
+  .project-grid.project-carousel .project-info h3 {
+    font-size: 1.05rem;
+  }
+
+  .project-grid.project-carousel .project-info p,
+  .project-grid.project-carousel .project-details,
+  .project-grid.project-carousel .project-actions {
+    font-size: .85rem;
+  }
 }
-.tools-card-carousel::-webkit-scrollbar { display:none }
-.tools-card-carousel .tool-card {
-  flex:0 0 clamp(260px,38vw,340px);
-  min-width:260px;
-  scroll-snap-align:center;
-  opacity:.78;
-  transform:scale(.96);
-  transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .32s ease,border-color .32s ease,box-shadow .32s ease;
-}
-.tools-card-carousel .tool-card.is-active,
-.tools-card-carousel .tool-card:hover {
-  opacity:1;
-  transform:translateY(-7px) scale(1);
-  border-color:rgba(113,231,255,.72);
-  box-shadow:0 22px 52px rgba(0,0,0,.35),0 0 30px rgba(113,231,255,.12);
-}
-.tools-carousel-controls { display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:-8px 0 12px }
-.tools-carousel-controls .carousel-hint { margin-right:auto;color:#9aabc9;font-size:12px }
-.tools-carousel-controls button { width:44px;height:44px;border:1px solid rgba(113,231,255,.38);border-radius:50%;background:rgba(8,20,48,.82);color:#eafcff;font-size:19px;cursor:pointer }
-@media (max-width:600px) {
-  .tools-card-carousel { gap:12px;margin-inline:-14px;padding-inline:14px }
-  .tools-card-carousel .tool-card { flex-basis:min(78vw,315px);min-width:min(78vw,315px) }
-  .tools-carousel-controls .carousel-hint { display:none }
+
+@media (max-width: 360px) {
+  .project-grid.project-carousel > .project-card {
+    flex-basis: 78vw;
+  }
+
+  .project-grid.project-carousel .project-art {
+    height: 170px;
+  }
 }
