@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sitanshu.qd.je/sitemap.xml
