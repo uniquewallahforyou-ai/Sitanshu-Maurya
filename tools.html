@@ -11,11 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/utility-lab.css">
+  <link rel="stylesheet" href="css/utility-carousel.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script defer src="js/utility-lab.js"></script>
+  <script defer src="js/utility-carousel.js"></script>
 </head>
 <body>
   <header class="site-header"><nav class="navbar container" aria-label="Main navigation">
@@ -28,7 +30,7 @@
       <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Search tools… try “PDF” or “timer”" autocomplete="off" aria-label="Search utility tools"><kbd>/</kbd></label>
       <div class="filter-row" role="group" aria-label="Filter tools"><button class="filter active" data-filter="all" aria-pressed="true">All tools</button><button class="filter" data-filter="documents" aria-pressed="false">Documents & PDF</button><button class="filter" data-filter="image" aria-pressed="false">Image & Web</button><button class="filter" data-filter="text" aria-pressed="false">Text & Knowledge</button><button class="filter" data-filter="productivity" aria-pressed="false">Productivity</button><button class="filter" data-filter="favorites" aria-pressed="false">★ Favourites</button></div>
     </section>
-    <section class="directory" aria-label="Utility tools"><div class="directory-heading"><div><p class="eyebrow">THE TOOLKIT</p><h2>Small tools, <span>big help.</span></h2></div><p class="result-count" id="resultCount" aria-live="polite"></p></div><div class="tool-grid" id="toolGrid"></div><p class="empty-state" id="emptyState" hidden>No tools match that search. Try another name or category.</p></section>
+    <section class="directory" id="directory" aria-label="Utility tools"><div class="directory-heading"><div><p class="eyebrow">THE TOOLKIT</p><h2>Small tools, <span>big help.</span></h2></div><p class="result-count" id="resultCount" aria-live="polite"></p></div><div class="tool-grid" id="toolGrid"></div><p class="empty-state" id="emptyState" hidden>No tools match that search. Try another name or category.</p></section>
     <section class="history" id="recentSection" hidden><div class="directory-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently used</h2></div><button class="quiet-button" id="clearRecent" type="button">Clear history</button></div><div class="recent-list" id="recentList"></div></section>
     <section class="tool-view" id="toolView" hidden aria-live="polite" aria-labelledby="toolTitle"><button class="back-link" id="backToTools" type="button">← Back to Utility Lab</button><div class="tool-view-heading"><div><p class="eyebrow" id="toolCategory"></p><h2 id="toolTitle"></h2><p id="toolDescription"></p></div><button class="favorite-toggle" id="favoriteToggle" type="button" aria-label="Toggle favourite">☆</button></div><div class="tool-content" id="toolContent"></div><p class="status" id="toolStatus" role="status" aria-live="polite"></p><div class="output" id="toolOutput" hidden></div></section>
     <footer class="site-footer">© <span id="year"></span> Sitanshu Maurya. Built with curiosity and a little cosmic energy.</footer>
