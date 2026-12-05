@@ -315,6 +315,14 @@
     .tools-destination .destination-title em{color:#e8c978}
     @media(max-width:700px){.home-destination-links{padding:18px 0 58px}.destination-list{grid-template-columns:1fr;gap:10px}.destination-headline{min-height:112px;padding:19px 54px 19px 17px}.destination-title{font-size:32px}}
 
+
+    /* Portrait stays purely visual: no captions or lettering over the photo */
+    .portrait-label,.portrait-note{display:none!important}
+    .portrait-inner{position:relative;z-index:1;width:100%;height:100%;overflow:hidden;border-radius:17px;background:#081126}
+    .portrait-inner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .portrait-card{perspective:1100px}
+    .portrait-card:before{background-size:180% 180%;animation:portraitFoil 9s ease-in-out infinite alternate}
+    @keyframes portraitFoil{from{background-position:0% 0%}to{background-position:100% 100%}}
   </style>
 </head>
 <body>
@@ -365,9 +373,7 @@
             <div class="portrait-inner">
               <img src="assets/images/profile.jpg" alt="Portrait of Sitanshu Maurya" width="355" height="470" fetchpriority="high">
             </div>
-            <div class="portrait-label"><small>COLLECTOR'S EDITION · 001</small><strong>Sitanshu Maurya</strong></div>
           </div>
-          <div class="portrait-note">Curiosity, in motion <span>— Sitanshu</span></div>
         </div>
       </div>
     </section>
