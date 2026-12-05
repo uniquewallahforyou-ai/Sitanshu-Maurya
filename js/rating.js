@@ -86,6 +86,32 @@
     }
   }
 
+  async function invokeRatingFunction() {
+    // The function was renamed in this project. Try the current name first,
+    // then the original name only when Supabase confirms the current one is absent.
+    for (const name of ["clever-endpoint", "submit-rating"]) {
+      const result = await db.functions.invoke(name, { body: ratings });
+      if (!result.error) return result.data;
+
+      const status = result.error.context?.status;
+      let detail = "";
+      try {
+        const response = result.error.context;
+        if (response && typeof response.clone === "function") {
+          detail = await response.clone().text();
+        }
+      } catch { /* Use the SDK error message below if the body is unavailable. */ }
+
+      const missingFunction = status === 404 || /function\s+not\s+found|not\s+found/i.test(detail);
+      if (name === "clever-endpoint" && missingFunction) continue;
+
+      const error = new Error(detail || result.error.message || "Rating submission failed.");
+      error.status = status;
+      throw error;
+    }
+    throw new Error("Rating submission endpoint is not deployed. Deploy the Supabase Edge Function as clever-endpoint or submit-rating.");
+  }
+
   submit.addEventListener("click", async () => {
     if (submitted || submitting) return;
     if (!Object.values(ratings).every(value => value >= 1)) {
@@ -99,41 +125,25 @@
     message.textContent = "Submitting your rating…";
 
     try {
-      // Use the Supabase SDK consistently with the summary RPC. This avoids
-      // hand-built auth headers and gives useful function error responses.
-      const { data, error } = await db.functions.invoke("clever-endpoint", {
-        body: ratings
-      });
-      if (error) {
-        const status = error.context?.status;
-        if (status === 409) {
-          submitted = true;
-          message.textContent = "This internet connection has already submitted a rating.";
-          return;
-        }
-        throw error;
-      }
+      const data = await invokeRatingFunction();
       if (data?.status === 409 || data?.code === 409) {
         submitted = true;
         message.textContent = "This internet connection has already submitted a rating.";
         return;
       }
-
       submitted = true;
       message.textContent = "Thank you! Your rating has been submitted successfully.";
       await loadSummary();
     } catch (error) {
       console.error("Rating submission error:", error);
-      const status = error.context?.status;
+      const status = error.status || error.context?.status;
       if (status === 409) {
         submitted = true;
         message.textContent = "This internet connection has already submitted a rating.";
       } else if (!navigator.onLine || error instanceof TypeError) {
-        message.textContent = "Could not reach the rating service. Check your connection; if this keeps happening, the Supabase function may be offline or missing CORS support.";
-      } else if (status) {
-        message.textContent = `The rating service returned an error (${status}). Please try again later.`;
+        message.textContent = "Could not reach the rating service. Check your internet connection and try again.";
       } else {
-        message.textContent = error.message || "Something went wrong. Please try again.";
+        message.textContent = error.message || "Rating submission failed. Please try again later.";
       }
     } finally {
       submitting = false;
