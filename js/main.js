@@ -1,5 +1,5 @@
-/* Shared visual and carousel enhancements; functional Supabase and carousel
-   behavior remains separate and unchanged. */
+/* Sitewide refinements and homepage visitor counter. The books panel is not
+   injected here: books stay in the existing fourth project carousel card. */
 (() => {
   const addStylesheet = (href, selector) => {
     if (document.querySelector(selector)) return;
@@ -9,13 +9,9 @@
     link.dataset.sharedStyle = "true";
     document.head.append(link);
   };
-
-  addStylesheet("css/style.css?v=cosmic-refinement-3", 'link[href^="css/style.css"]');
-  addStylesheet("css/cosmic-enhancements.css?v=2", 'link[href^="css/cosmic-enhancements.css"]');
-
-  if (document.querySelector(".hero-visual .portrait-card")) {
-    addStylesheet("css/profile-aurora.css?v=2", 'link[href^="css/profile-aurora.css"]');
-  }
+  addStylesheet("css/style.css?v=cosmic-refinement-4", 'link[href^="css/style.css"]');
+  addStylesheet("css/cosmic-enhancements.css?v=3", 'link[href^="css/cosmic-enhancements.css"]');
+  if (document.querySelector(".hero-visual .portrait-card")) addStylesheet("css/profile-aurora.css?v=3", 'link[href^="css/profile-aurora.css"]');
 
   const hasCarousel = document.querySelector(".project-grid.project-carousel, .group .grid");
   if (hasCarousel && !document.querySelector('script[data-carousel-enhancement]')) {
@@ -26,37 +22,6 @@
     document.head.append(script);
   }
 
-  // Add a book feature panel using only the actual ebook URL already present
-  // in the writing project card. Existing project-card links remain intact.
-  const projectGrid = document.querySelector("#projectGrid");
-  const bookLink = projectGrid?.querySelector('a[href*="The_Two_Sides_of_My_Mind"]');
-  if (projectGrid && bookLink && !document.querySelector(".books-feature")) {
-    const feature = document.createElement("section");
-    feature.className = "books-feature container";
-    feature.id = "my-books";
-    feature.setAttribute("aria-labelledby", "booksTitle");
-    feature.innerHTML = `
-      <div class="books-art" aria-hidden="true"><span class="books-orbit"></span><span class="books-orbit orbit-two"></span><div class="books-stack"><div class="books-cover"></div></div></div>
-      <div class="books-copy">
-        <div class="books-topline"><span class="books-kicker">04 / MY BOOK COLLECTION</span><span class="books-badge">▣ &nbsp;Writing &amp; Publishing</span></div>
-        <h2 id="booksTitle">My <span>Books.</span></h2><div class="books-divider" aria-hidden="true">✦</div>
-        <p class="books-tagline">Ideas turned into words.</p>
-        <p class="books-description">A growing collection of my books, writing projects and published works.</p>
-        <div class="books-categories"><a class="books-category" href="${bookLink.getAttribute("href")}" target="_blank" rel="noopener noreferrer">▣ &nbsp;Books</a><button class="books-category books-writing" type="button">✎ &nbsp;Writing</button></div>
-        <a class="pill-btn books-explore" href="${bookLink.getAttribute("href")}" target="_blank" rel="noopener noreferrer">Explore my books &nbsp;↗</a>
-        <p class="books-coming">More books coming soon...</p>
-      </div>`;
-    const portfolio = document.querySelector("#portfolio");
-    if (portfolio) portfolio.before(feature); else projectGrid.before(feature);
-    feature.querySelector(".books-writing").addEventListener("click", () => {
-      const writingFilter = [...document.querySelectorAll(".filter-btn")].find(button => button.dataset.filter === "writing");
-      if (writingFilter) writingFilter.click();
-      const writingCard = projectGrid.querySelector('.project-card[data-category="writing"]');
-      if (writingCard) writingCard.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    });
-  }
-
-  // Homepage-only visitor counter; preserve its existing Supabase RPCs.
   const hero = document.querySelector(".hero#home");
   if (!hero || hero.querySelector(".hero-visitor-counter")) return;
   const mobileStyles = document.createElement("style");

@@ -1,73 +1,30 @@
-/* Profile portrait aurora — portrait-local orbit, always behind the image. */
-:root {
-  --aurora-cyan: #58efff;
-  --aurora-blue: #62aaff;
-  --aurora-violet: #a98cff;
-}
-
+/* Profile portrait aurora — thin orbital lanes cross the image perimeter,
+   staying clear of the central face area while the portrait remains visible. */
+:root { --aurora-cyan:#58efff; --aurora-blue:#62aaff; --aurora-violet:#a98cff; }
 .hero-visual { overflow: visible; }
 .hero-visual .portrait-aura {
-  z-index: 1;
-  width: min(460px, 94%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 32% 35%, rgba(88, 239, 255, .2), transparent 36%),
-    radial-gradient(ellipse at 70% 64%, rgba(169, 140, 255, .19), transparent 42%),
-    radial-gradient(circle, rgba(48, 96, 180, .13), transparent 70%);
-  pointer-events: none;
+  position:absolute; z-index:1; width:min(460px,94%); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(ellipse at 32% 35%,rgba(88,239,255,.16),transparent 36%),radial-gradient(ellipse at 70% 64%,rgba(169,140,255,.15),transparent 42%),radial-gradient(circle,rgba(48,96,180,.1),transparent 70%);
+  pointer-events:none;
 }
-.hero-visual .portrait-aura::before,
-.hero-visual .portrait-aura::after {
-  content: "";
-  position: absolute;
-  inset: 8% 0;
-  border: 2px solid rgba(88, 239, 255, .66);
-  border-left-color: rgba(169, 140, 255, .3);
-  border-right-color: rgba(98, 170, 255, .82);
-  border-radius: 50%;
-  transform: rotate(-25deg) scaleY(.48);
-  box-shadow: 0 0 12px rgba(88, 239, 255, .48), 0 0 28px rgba(88, 239, 255, .18);
-  animation: profile-aurora-travel-one 34s linear infinite;
-  will-change: transform;
+.hero-visual .portrait-aura::before,.hero-visual .portrait-aura::after {
+  content:"";position:absolute;inset:8% 0;border:2px solid rgba(88,239,255,.7);border-left-color:rgba(169,140,255,.3);border-right-color:rgba(98,170,255,.85);border-radius:50%;transform:rotate(-25deg) scaleY(.48);box-shadow:0 0 12px rgba(88,239,255,.42),0 0 25px rgba(88,239,255,.16);animation:profile-aurora-travel-one 34s linear infinite;will-change:transform;
 }
-.hero-visual .portrait-aura::after {
-  inset: 1% -5%;
-  border-color: rgba(169, 140, 255, .61);
-  border-top-color: rgba(88, 239, 255, .83);
-  border-bottom-color: rgba(98, 170, 255, .24);
-  transform: rotate(28deg) scaleY(.62);
-  box-shadow: 0 0 12px rgba(169, 140, 255, .42), 0 0 28px rgba(98, 170, 255, .17);
-  animation: profile-aurora-travel-two 46s linear infinite reverse;
+.hero-visual .portrait-aura::after { inset:1% -5%;border-color:rgba(169,140,255,.62);border-top-color:rgba(88,239,255,.85);border-bottom-color:rgba(98,170,255,.24);transform:rotate(28deg) scaleY(.62);box-shadow:0 0 12px rgba(169,140,255,.38),0 0 26px rgba(98,170,255,.16);animation:profile-aurora-travel-two 46s linear infinite reverse; }
+.hero-visual .portrait-card { position:relative;z-index:3;isolation:isolate;overflow:visible; }
+.hero-visual .portrait-card img { position:relative;z-index:1; }
+/* Foreground edge arcs make the orbit visibly overlap the portrait instead of
+   disappearing entirely behind it. Their flattened ellipses sit at its edges. */
+.hero-visual .portrait-card::before,.hero-visual .portrait-card::after {
+  content:"";position:absolute;z-index:2;inset:-9% -14%;border:2px solid rgba(88,239,255,.8);border-top-color:rgba(88,239,255,.18);border-bottom-color:rgba(98,170,255,.72);border-radius:50%;transform:rotate(-25deg) scaleY(.43);pointer-events:none;box-shadow:0 0 10px rgba(88,239,255,.32);animation:profile-portrait-front-one 38s linear infinite;
 }
-.hero-visual .portrait-card { position: relative; z-index: 3; }
-.hero-visual .portrait-card img { position: relative; z-index: 1; }
-.hero-visual .orbit-dot {
-  z-index: 4;
-  box-shadow: 0 0 8px currentColor, 0 0 17px currentColor;
-  animation: profile-particle-drift 12s ease-in-out infinite;
-  will-change: transform;
-}
-.hero-visual .orbit-dot.two { animation-delay: -6s; }
-@keyframes profile-aurora-travel-one {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
-@keyframes profile-aurora-travel-two {
-  from { rotate: 0deg; }
-  to { rotate: -360deg; }
-}
-@keyframes profile-particle-drift {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 8px -12px; }
-}
-@media (max-width: 700px) {
-  .hero-visual .portrait-aura { width: min(420px, 96%); }
-  .hero-visual .portrait-aura::before { inset-inline: 4%; }
-  .hero-visual .portrait-aura::after { inset-inline: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-visual .portrait-aura::before,
-  .hero-visual .portrait-aura::after,
-  .hero-visual .orbit-dot { animation: none !important; }
-}
+.hero-visual .portrait-card::after { inset:-14% -10%;border-color:rgba(169,140,255,.76);border-left-color:rgba(169,140,255,.16);border-right-color:rgba(88,239,255,.75);transform:rotate(29deg) scaleY(.53);box-shadow:0 0 11px rgba(169,140,255,.3);animation:profile-portrait-front-two 52s linear infinite reverse; }
+.hero-visual .orbit-dot { z-index:4;box-shadow:0 0 8px currentColor,0 0 17px currentColor;animation:profile-particle-drift 12s ease-in-out infinite;will-change:transform; }
+.hero-visual .orbit-dot.two { animation-delay:-6s; }
+@keyframes profile-aurora-travel-one { to { rotate:360deg; } }
+@keyframes profile-aurora-travel-two { to { rotate:-360deg; } }
+@keyframes profile-portrait-front-one { to { rotate:360deg; } }
+@keyframes profile-portrait-front-two { to { rotate:-360deg; } }
+@keyframes profile-particle-drift { 0%,100%{translate:0 0}50%{translate:8px -12px} }
+@media(max-width:700px){.hero-visual .portrait-aura{width:min(420px,96%)}.hero-visual .portrait-card::before{inset:-7% -9%}.hero-visual .portrait-card::after{inset:-11% -6%}}
+@media(prefers-reduced-motion:reduce){.hero-visual .portrait-aura::before,.hero-visual .portrait-aura::after,.hero-visual .portrait-card::before,.hero-visual .portrait-card::after,.hero-visual .orbit-dot{animation:none!important}}
