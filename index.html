@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile-aurora.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/main.js?v=20261205" defer></script>
   <script src="js/rating.js" defer></script>
@@ -65,27 +66,26 @@
     .hero h1 em{display:block;color:var(--cyan);font-weight:400}
     .hero-description{max-width:575px;margin:0;color:var(--muted);font-size:17px;line-height:1.85}
     .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:32px}
-    .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid rgba(49,217,231,.38);border-radius:999px;font-size:14px;font-weight:700;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+    .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border:1px solid rgba(49,217,231,.38);border-radius:999px;font-size:14px;font-weight:700;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
     .pill-btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04121a;box-shadow:0 12px 32px rgba(49,217,231,.12)}
     .pill-btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 14px 36px rgba(49,217,231,.12)}
     .text-link{display:inline-flex;align-items:center;padding:8px 0;border-bottom:1px solid rgba(165,140,255,.55);color:#dcd4ff;font-size:14px;font-weight:700;transition:color .25s ease,border-color .25s ease,transform .25s ease}
     .text-link:hover{color:var(--cyan);border-color:var(--cyan);transform:translateX(3px)}
 
     .hero-visual{position:relative;min-height:520px;display:grid;place-items:center;isolation:isolate}
-    .portrait-aura{position:absolute;width:min(440px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,217,231,.16),rgba(83,111,201,.06) 48%,transparent 70%);filter:blur(2px)}
+    .portrait-aura{position:absolute;width:min(440px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(49,217,231,.16),rgba(83,111,201,.06) 48%,transparent 70%);filter:blur(.2px);pointer-events:none}
     .portrait-aura:before{content:"";position:absolute;inset:11%;border:1px solid rgba(163,145,255,.22);border-radius:50%}
     .portrait-aura:after{content:"";position:absolute;width:86px;height:86px;right:-2%;top:13%;border:1px solid rgba(49,217,231,.24);border-radius:50%}
-    .portrait-card{position:relative;z-index:3;width:min(355px,78%);height:470px;padding:8px;border:1px solid rgba(49,217,231,.30);border-radius:180px 180px 24px 24px;background:rgba(7,16,36,.84);box-shadow:0 26px 70px rgba(0,0,0,.28)}
+    .portrait-card{position:relative;z-index:3;width:min(355px,78%);height:470px;padding:8px;border:1px solid rgba(49,217,231,.30);border-radius:180px 180px 24px 24px;background:rgba(7,16,36,.84);box-shadow:0 22px 55px rgba(0,0,0,.28)}
     .portrait-card img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:172px 172px 17px 17px;background:#091126}
-    .portrait-note{position:absolute;z-index:5;right:-22px;bottom:72px;min-width:160px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(7,16,36,.88);backdrop-filter:blur(12px);box-shadow:0 16px 36px rgba(0,0,0,.18);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    .portrait-note{position:absolute;z-index:5;right:-22px;bottom:72px;min-width:160px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(7,16,36,.88);backdrop-filter:blur(10px);color:#aebbd1;font-size:12px}
     .portrait-note span{display:block;margin-top:4px;color:var(--cyan);font-family:"DM Serif Display",Georgia,serif;font-size:16px;letter-spacing:0;text-transform:none}
     .orbit-dot{position:absolute;z-index:4;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
     .orbit-dot.one{top:18%;left:10%}.orbit-dot.two{right:8%;bottom:24%;background:var(--violet);box-shadow:0 0 18px var(--violet)}
 
     .hero-load{opacity:0;animation:heroReveal .8s cubic-bezier(.2,.7,.2,1) forwards}
     .hero-load.eyebrow{animation-delay:.08s}.hero-load.heading{animation-delay:.18s}.hero-load.description{animation-delay:.32s}.hero-load.actions{animation-delay:.44s}
-    .portrait-card,.portrait-note,.orbit-dot{animation:portraitReveal .9s cubic-bezier(.2,.7,.2,1) both}.portrait-card{animation-delay:.28s}.portrait-note{animation-delay:.55s}.orbit-dot{animation-delay:.65s}
-    .orbit-dot{animation-name:dotFloat}.orbit-dot.one{animation-duration:5s;animation-delay:.8s}.orbit-dot.two{animation-duration:6s;animation-delay:1.1s}
+    .portrait-card,.portrait-note,.orbit-dot{animation:portraitReveal .9s cubic-bezier(.2,.7,.2,1) both}.portrait-card{animation-delay:.28s}.portrait-note{animation-delay:.55s}.orbit-dot{animation-name:dotFloat}.orbit-dot.one{animation-duration:5s;animation-delay:.8s}.orbit-dot.two{animation-duration:6s;animation-delay:1.1s}
 
     @keyframes heroReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
     @keyframes portraitReveal{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -96,12 +96,10 @@
     .section-heading h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:400;line-height:1.05;margin:0}.gradient-text{color:var(--cyan)}
 
     @media(max-width:900px){
-      .hero{min-height:auto;padding:70px 0 35px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy{text-align:center;margin-inline:auto}.hero-copy .eyebrow{justify-content:center}.hero-description{margin-inline:auto}.hero-actions{justify-content:center}.hero-visual{min-height:500px}.portrait-card{height:440px}.portrait-note{right:8%}
-      .nav-links{gap:18px}.container{width:min(1180px,90%)}
+      .hero{min-height:auto;padding:70px 0 35px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy{text-align:center;margin-inline:auto}.hero-copy .eyebrow{justify-content:center}.hero-description{margin-inline:auto}.hero-actions{justify-content:center}.hero-visual{min-height:480px}.nav-links{gap:18px}.container{width:min(1180px,90%)}
     }
     @media(max-width:700px){
-      .navbar{min-height:72px}.brand-logo{width:43px;height:43px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 5%;background:rgba(5,8,23,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:6px}.nav-links.open{display:flex}.nav-link{width:100%;padding:10px 0}
-      .hero{padding-top:48px}.hero h1{font-size:clamp(48px,16vw,72px)}.hero-description{font-size:15px;line-height:1.75}.hero-actions{gap:18px}.hero-actions .pill-btn{width:100%}.hero-actions .text-link{margin-inline:auto}.hero-visual{min-height:430px}.portrait-card{width:min(310px,82%);height:390px}.portrait-aura{width:min(370px,92%)}.portrait-note{right:0;bottom:48px}.orbit-dot.one{left:4%}
+      .navbar{min-height:72px}.brand-logo{width:43px;height:43px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 5%;background:rgba(5,8,23,.96);border-bottom:1px solid var(--line);flex-direction:column}.nav-links.open{display:flex}.nav-link{width:100%;padding:12px 0}.hero{padding-top:48px}.hero h1{font-size:clamp(48px,16vw,72px)}.hero-description{font-size:15px;line-height:1.75}.hero-actions{gap:18px}.hero-actions .pill-btn{width:100%}.hero-actions .text-link{justify-content:center;width:100%}.hero-visual{min-height:430px}.portrait-card{width:min(300px,74%);height:400px}.portrait-note{right:0}.section{padding:58px 0}.section-heading{align-items:flex-start}
     }
     @media(max-width:380px){.container{width:90%}.hero h1{font-size:48px}.hero-visual{min-height:390px}.portrait-card{height:350px}.portrait-note{right:-5px;min-width:145px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-load,.portrait-card,.portrait-note,.orbit-dot{animation:none!important}.orbit-dot{animation:none!important}*{transition-duration:.01ms!important}}
@@ -136,7 +134,7 @@
         <div class="hero-copy">
           <p class="eyebrow hero-load">WELCOME TO MY UNIVERSE</p>
           <h1 class="hero-load heading">Ideas have <em>a universe.</em></h1>
-          <p class="hero-description hero-load description">I'm Sitanshu — a curious mind exploring science, technology, design and creativity. This is my personal space for the things I build, the ideas I follow and the work I want to put into the world.</p>
+          <p class="hero-description hero-load description">I'm Sitanshu — a curious mind exploring science, technology, design and creativity. This is my personal space for the things I build, learn and imagine.</p>
           <div class="hero-actions hero-load actions">
             <a class="pill-btn primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="about.html">Discover my story</a>
