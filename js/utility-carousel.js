@@ -64,7 +64,18 @@
     viewport.setAttribute('aria-label', `${labels[category]} carousel; swipe or use arrow controls`);
     const track = document.createElement('div');
     track.className = 'carousel-track';
-    cards.forEach(card => track.append(card));
+    cards.forEach(card => {
+      track.append(card);
+      // The base card handler opens the tool for Enter/Space. Do not let key
+      // events from the nested favourite button bubble into that handler.
+      if (typeof card.onkeydown === 'function') {
+        const openCard = card.onkeydown;
+        card.onkeydown = event => {
+          if (event.target !== card) return;
+          openCard.call(card, event);
+        };
+      }
+    });
     viewport.append(track);
     const pagination = document.createElement('div');
     pagination.className = 'carousel-pagination';
