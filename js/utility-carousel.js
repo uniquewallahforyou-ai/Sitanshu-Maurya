@@ -10,17 +10,21 @@
     const value = card.querySelector('.card-category')?.textContent.trim();
     return Object.keys(labels).find(key => labels[key] === value) || 'documents';
   }
+  function activeIndex(viewport, cards) {
+    const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+    let nearest = 0, distance = Infinity;
+    cards.forEach((card, i) => {
+      const rect = card.getBoundingClientRect();
+      const d = Math.abs(rect.left + rect.width / 2 - center);
+      if (d < distance) { distance = d; nearest = i; }
+    });
+    return nearest;
+  }
   function updateActive(section) {
     const viewport = section.querySelector('.carousel-viewport');
     const cards = [...section.querySelectorAll('.carousel-track > .tool-card')];
     if (!viewport || !cards.length) return;
-    const center = viewport.scrollLeft + viewport.clientWidth / 2;
-    let nearest = 0, distance = Infinity;
-    cards.forEach((card, i) => {
-      const middle = card.offsetLeft + card.offsetWidth / 2;
-      const d = Math.abs(middle - center);
-      if (d < distance) { distance = d; nearest = i; }
-    });
+    const nearest = activeIndex(viewport, cards);
     cards.forEach((card, i) => {
       card.classList.toggle('is-active', i === nearest);
       card.classList.toggle('is-near', Math.abs(i - nearest) === 1);
@@ -50,6 +54,7 @@
     const next = document.createElement('button');
     next.type = 'button'; next.className = 'carousel-arrow'; next.textContent = '›';
     next.setAttribute('aria-label', `Next ${labels[category]} tool`);
+    prev.disabled = next.disabled = cards.length < 2;
     controls.append(prev, next);
     head.append(title, count, controls);
     const viewport = document.createElement('div');
@@ -73,9 +78,9 @@
       pagination.append(dot);
     });
     function step(direction) {
-      const card = track.querySelector('.tool-card');
-      const width = card ? card.getBoundingClientRect().width + 17 : 300;
-      viewport.scrollBy({left: direction * width, behavior:'smooth'});
+      const index = activeIndex(viewport, cards);
+      const target = cards[Math.max(0, Math.min(cards.length - 1, index + direction))];
+      if (target) target.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
     }
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
@@ -109,7 +114,10 @@
     if (!cards.length) return;
     rendering = true;
     const groups = new Map(order.map(key => [key, []]));
-    cards.forEach(card => groups.get(categoryFor(card)).push(card));
+    cards.forEach(card => {
+      const category = categoryFor(card);
+      if (groups.has(category)) groups.get(category).push(card);
+    });
     const sections = order.filter(key => groups.get(key).length).map(key => buildCarousel(key, groups.get(key)));
     root.replaceChildren(...sections);
     rendering = false;
