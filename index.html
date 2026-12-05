@@ -156,10 +156,160 @@
     }
     @media(max-width:380px){.hero h1{font-size:48px}.hero-visual{min-height:390px}.portrait-card{height:355px}.portrait-note{right:-8px}.project-card{flex-basis:220px}.tool-card{flex-basis:170px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+    /* Reuse the actual Projects page card design on this homepage carousel */
+    .project-card{
+      position:relative;flex:0 0 286px;min-width:0;min-height:0;padding:0;
+      overflow:hidden;border:1px solid rgba(99,174,255,.34);border-radius:22px;
+      background:linear-gradient(130deg,rgba(8,26,61,.96),rgba(5,13,36,.97));
+      box-shadow:0 16px 42px rgba(0,0,0,.28);scroll-snap-align:start;
+      transform-style:preserve-3d;transition:transform .22s,border-color .3s,box-shadow .3s;
+    }
+    .project-card:hover{border-color:#4deaff;box-shadow:0 0 30px rgba(19,217,232,.18),0 20px 45px #0006}
+    .project-card .project-art{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(ellipse at 50% 100%,rgba(37,152,255,.3),transparent 65%),linear-gradient(145deg,#071b3b,#101344 60%,#070d26);
+      border-bottom:1px solid rgba(104,174,255,.2)}
+    .project-card .project-art:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(73,207,255,.25);border-radius:50%;
+      box-shadow:0 0 35px rgba(46,175,255,.13),inset 0 0 35px rgba(46,175,255,.1)}
+    .project-card .project-art:after{content:"";position:absolute;width:320px;height:90px;border:1px solid rgba(37,218,239,.55);border-radius:50%;
+      transform:rotate(-23deg);box-shadow:0 0 20px rgba(37,218,239,.22)}
+    .project-card .art-index{position:absolute;left:15px;top:14px;z-index:2;color:#a9d9ff;font:8px Manrope,sans-serif;letter-spacing:1.5px}
+    .project-card .art-watermark{position:absolute;right:13px;bottom:10px;z-index:2;color:rgba(162,197,255,.13);font:800 27px Manrope,sans-serif;letter-spacing:2px}
+    .project-card .art-center{position:relative;z-index:1;text-align:center;text-shadow:0 0 24px rgba(39,194,255,.22)}
+    .project-card .art-kicker{font:8px Manrope,sans-serif;letter-spacing:2px;color:#8defff}
+    .project-card .art-center h3{font:800 25px/1.04 Manrope,sans-serif;letter-spacing:1px;margin:9px 0 6px;color:#f2f7ff}
+    .project-card .art-center h3 span{color:#20e0ed}
+    .project-card .art-center p{font-size:10px;color:#b8d0ef;margin:0}
+    .project-card .art-symbol{font-size:42px;line-height:1;color:#7befff;text-shadow:0 0 25px #20bfff;margin-bottom:6px}
+    .project-card .art-youtube .art-symbol{color:#ff6d9e;text-shadow:0 0 25px #ff3886}
+    .project-card .art-store .art-symbol{color:#c39aff;text-shadow:0 0 25px #975bff}
+    .project-card .art-books .art-symbol{color:#8cecff}
+    .project-card .project-info{padding:17px 18px 18px}
+    .project-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .project-card .tags span{padding:5px 8px;border:1px solid rgba(93,178,255,.25);border-radius:20px;color:#9eeaf2;background:rgba(5,23,53,.65);font-size:9px}
+    .project-card .project-info h3{font-size:19px;margin:0 0 7px;color:#f4f7ff}
+    .project-card .project-info>p{color:#b8c8e2;line-height:1.6;font-size:11px;margin:0 0 13px;min-height:53px}
+    .project-card .project-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .project-card .project-link{color:#4de8f1;font-weight:700;font-size:11px}
+    .project-card .status{font-size:9px;color:#a9f2ad}
+    .project-card .project-details{border-top:1px solid rgba(104,174,255,.2);padding-top:10px;margin-top:11px}
+    .project-card .project-details summary{color:#dcecff;cursor:pointer;font-size:11px;list-style:none;display:flex;justify-content:space-between}
+    .project-card .project-details summary::-webkit-details-marker{display:none}
+    .project-card .project-details summary:after{content:"＋";color:var(--cyan)}
+    .project-card .project-details[open] summary:after{content:"−"}
+    .project-card .details-content{padding-top:9px;color:#b7c8e2;font-size:10px;line-height:1.6}
+    .project-card .details-content p{margin:0 0 8px}
+    .project-card .store-links{display:flex;gap:8px;flex-wrap:wrap}
+    .project-card .store-links a{color:#52eaf1;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+
+    /* Reuse the real Utility Lab tool-card design, not the mock trading-card design */
+    .tool-card{
+      position:relative;flex:0 0 235px;min-height:205px;padding:20px;
+      border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(145deg,rgba(17,31,70,.88),rgba(8,14,35,.94));
+      box-shadow:0 0 30px rgba(49,127,255,.10);scroll-snap-align:start;
+      transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;
+    }
+    .tool-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(49,217,231,.10),transparent 42%);pointer-events:none}
+    .tool-card:hover{transform:translateY(-5px);border-color:#76dfff88;box-shadow:0 0 32px #318bff22}
+    .tool-card .tool-icon{position:relative;z-index:1;display:grid;place-items:center;width:43px;height:43px;border-radius:13px;
+      background:linear-gradient(135deg,#2c8bba55,#8c66d955);border:1px solid #9adfff44;font-size:22px;color:#fff}
+    .tool-card h3{position:relative;z-index:1;font:700 14px Manrope,sans-serif;margin:15px 0 7px;color:#f4f7ff}
+    .tool-card p{position:relative;z-index:1;font-size:11px;color:var(--muted);margin:0 0 18px;line-height:1.55;min-height:35px}
+    .tool-card .tool-status{position:relative;z-index:1;display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#75e8c0}
+    .tool-card .tool-status.dev{color:#f3c779}
+    .tool-card .tool-button{position:absolute;right:15px;bottom:15px;border:1px solid #70dfff77;border-radius:9px;background:linear-gradient(100deg,#147ca5,#526bd1);color:white;padding:8px 11px;font-size:10px;font-weight:700}
+    .tool-card .tool-button:hover{filter:brightness(1.15)}
+    .tools-section .section-heading h2 .gradient-text{color:var(--cyan)}
+
+    /* More designed portrait card: the photograph becomes the artwork, not a plain image */
+    .portrait-card{
+      width:min(365px,80%);height:480px;padding:8px;border-radius:27px;
+      background:conic-gradient(from 25deg,#f7f4ff,#47eaff,#8c68ff,#ff7ac8,#ffe18a,#50e9ef,#f7f4ff);
+      box-shadow:0 30px 75px rgba(0,0,0,.48),0 0 45px rgba(49,217,231,.24),inset 0 0 0 1px #ffffffaa;
+      transform-style:preserve-3d;overflow:visible;
+    }
+    .portrait-card:before{inset:0;border-radius:20px;opacity:.9;mix-blend-mode:screen}
+    .portrait-card:after{inset:5px;border:1px solid rgba(255,255,255,.8);border-radius:22px}
+    .portrait-inner{position:relative;height:100%;padding:5px;border-radius:20px;background:linear-gradient(145deg,#0b1530,#111b3d);overflow:hidden}
+    .portrait-inner:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+      linear-gradient(115deg,transparent 12%,rgba(255,255,255,.28) 28%,transparent 43%,rgba(89,220,255,.13) 62%,transparent 76%),
+      radial-gradient(circle at 70% 18%,rgba(255,255,255,.22),transparent 28%);mix-blend-mode:screen}
+    .portrait-inner img{width:100%;height:100%;object-fit:cover;object-position:center 34%;border-radius:15px;filter:saturate(1.12) contrast(1.04)}
+    .portrait-label{left:17px;right:17px;bottom:17px;padding:13px 15px;border:1px solid rgba(255,255,255,.56);border-radius:10px;
+      background:linear-gradient(120deg,rgba(5,10,27,.86),rgba(23,30,62,.68));box-shadow:0 8px 24px #0007;backdrop-filter:blur(14px)}
+    .portrait-label:before{content:"✦  ✧  ✦";display:block;margin-bottom:5px;color:#8cefff;font-size:9px;letter-spacing:5px}
+    .portrait-label small{color:#b9d9ed;font-size:8px}
+    .portrait-label strong{font-size:23px;letter-spacing:.2px}
+    .portrait-card .portrait-corner{position:absolute;z-index:5;width:23px;height:23px;border-color:#fff;border-style:solid;filter:drop-shadow(0 0 5px #5deeff)}
+    .portrait-corner.tl{top:13px;left:13px;border-width:1px 0 0 1px}
+    .portrait-corner.tr{top:13px;right:13px;border-width:1px 1px 0 0}
+    .portrait-corner.bl{bottom:13px;left:13px;border-width:0 0 1px 1px}
+    .portrait-corner.br{bottom:13px;right:13px;border-width:0 1px 1px 0}
+    .portrait-spark{position:absolute;z-index:6;color:#bffaff;text-shadow:0 0 13px #35dfff;pointer-events:none;animation:sparkPulse 3s ease-in-out infinite}
+    .portrait-spark.s1{top:12%;right:-9%;font-size:19px}
+    .portrait-spark.s2{left:-8%;bottom:24%;font-size:14px;animation-delay:-1s}
+    @keyframes sparkPulse{50%{opacity:.35;transform:scale(.75) rotate(25deg)}}
+
+    /* Animated cosmic scene: nebula clouds, stars, a moon and distant galaxy glows */
+    .cosmic-backdrop{overflow:hidden;background:
+      radial-gradient(ellipse at 75% 17%,rgba(50,126,198,.18),transparent 28%),
+      radial-gradient(ellipse at 13% 39%,rgba(112,68,186,.17),transparent 31%),
+      radial-gradient(ellipse at 85% 65%,rgba(24,123,164,.13),transparent 27%),
+      radial-gradient(ellipse at 48% 92%,rgba(88,54,160,.14),transparent 32%),
+      linear-gradient(145deg,#040716,#071329 52%,#050817)}
+    .cosmic-backdrop:before,.cosmic-backdrop:after{content:"";position:absolute;inset:-20%;pointer-events:none}
+    .cosmic-backdrop:before{background:
+      radial-gradient(ellipse at 25% 28%,rgba(93,58,180,.16),transparent 19%),
+      radial-gradient(ellipse at 72% 45%,rgba(30,176,207,.12),transparent 20%),
+      radial-gradient(ellipse at 48% 78%,rgba(143,68,180,.12),transparent 24%);
+      filter:blur(35px);animation:nebulaDrift 34s ease-in-out infinite alternate}
+    .cosmic-backdrop:after{opacity:.55;background-image:
+      radial-gradient(1px 1px at 8% 12%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 17% 63%,#b9eaff 98%,transparent),
+      radial-gradient(2px 2px at 29% 32%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 43% 82%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 57% 17%,#c8baff 98%,transparent),
+      radial-gradient(2px 2px at 69% 58%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 82% 26%,#bcefff 98%,transparent),
+      radial-gradient(1px 1px at 93% 77%,#fff 98%,transparent);
+      background-size:380px 420px;animation:starDrift 90s linear infinite}
+    @keyframes nebulaDrift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,-1.5%,0) scale(1.08)}}
+    @keyframes starDrift{to{background-position:380px 840px}}
+    .space-decor{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .space-moon{position:absolute;top:13%;right:8%;width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff9d9,#d6d7ef 42%,#777da9 72%,transparent 74%);box-shadow:0 0 28px rgba(210,220,255,.22);opacity:.7;animation:moonFloat 13s ease-in-out infinite}
+    .space-galaxy{position:absolute;top:48%;left:-78px;width:220px;height:85px;border:1px solid rgba(155,119,255,.26);border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 35px rgba(135,100,255,.12),inset 0 0 28px rgba(71,195,255,.1);animation:galaxyFloat 22s ease-in-out infinite alternate}
+    .space-galaxy:before{content:"";position:absolute;inset:19px 35px;border-radius:50%;background:radial-gradient(ellipse,#b9a1ff55,transparent 68%);filter:blur(8px)}
+    .space-star{position:absolute;color:#d8faff;text-shadow:0 0 12px #7feaff;animation:twinkle 3.4s ease-in-out infinite}
+    .space-star.a{top:21%;left:7%;font-size:13px}
+    .space-star.b{top:59%;right:12%;font-size:17px;animation-delay:-1.3s}
+    .space-star.c{top:83%;left:21%;font-size:11px;animation-delay:-2s}
+    .space-star.d{top:38%;right:31%;font-size:9px;animation-delay:-.7s}
+    @keyframes moonFloat{50%{transform:translateY(12px)}}
+    @keyframes galaxyFloat{to{transform:translate(28px,-18px) rotate(-18deg)}}
+    @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+    @media(max-width:700px){
+      .project-card{flex-basis:260px}
+      .project-card .project-art{height:178px}
+      .project-card .project-info{padding:15px}
+      .tool-card{flex-basis:220px;min-height:205px;padding:18px}
+      .portrait-card{width:min(315px,78%);height:410px}
+      .space-moon{top:10%;right:8%;width:29px;height:29px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .cosmic-backdrop:before,.cosmic-backdrop:after,.space-moon,.space-galaxy,.space-star,.portrait-spark{animation:none!important}
+    }
+
   </style>
 </head>
 <body>
   <div class="cosmic-backdrop" aria-hidden="true"></div>
+  <div class="space-decor" aria-hidden="true">
+    <span class="space-moon"></span><span class="space-galaxy"></span>
+    <span class="space-star a">✦</span><span class="space-star b">✧</span>
+    <span class="space-star c">✦</span><span class="space-star d">✧</span>
+  </div>
   <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <a href="index.html" class="brand">
@@ -195,6 +345,9 @@
           <div class="portrait-aura" aria-hidden="true"></div>
           <span class="orbit-dot one" aria-hidden="true"></span><span class="orbit-dot two" aria-hidden="true"></span>
           <div class="portrait-card tilt-card">
+            <span class="portrait-corner tl"></span><span class="portrait-corner tr"></span>
+            <span class="portrait-corner bl"></span><span class="portrait-corner br"></span>
+            <span class="portrait-spark s1">✦</span><span class="portrait-spark s2">✧</span>
             <div class="portrait-inner">
               <img src="assets/images/profile.jpg" alt="Portrait of Sitanshu Maurya" width="355" height="470" fetchpriority="high">
             </div>
@@ -208,73 +361,92 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">THE HOLOGRAPHIC COLLECTION</p><h2>Projects <span class="gradient-text">in motion.</span></h2><p class="section-subtitle">A few ideas, experiments and creative spaces from my universe.</p></div>
+          <div><p class="eyebrow">EXPLORE MY WORK</p><h2>Projects <span class="gradient-text">in motion.</span></h2><p class="section-subtitle">The same project cards and visual language used on my Projects page.</p></div>
           <div class="carousel-controls" aria-label="Project carousel controls">
             <button class="carousel-btn" type="button" data-scroll="projectsTrack" data-dir="-1" aria-label="Previous projects">‹</button>
             <button class="carousel-btn" type="button" data-scroll="projectsTrack" data-dir="1" aria-label="Next projects">›</button>
           </div>
         </div>
         <div class="carousel-track" id="projectsTrack" aria-label="Project cards">
-          <article class="project-card tilt-card">
-            <div class="holo-card">
-              <div class="project-art"><span class="project-symbol">🧠</span></div>
-              <div class="project-content"><span class="card-kicker">Psychology · Web</span><h3>Your Brain</h3><p>A space for psychology, self-discovery and understanding how the mind works.</p><div class="card-bottom"><span>Explore project</span><span class="card-arrow">↗</span></div></div>
+          <article class="project-card">
+            <div class="project-art art-blog">
+              <span class="art-index">01 / WORDS & IDEAS</span>
+              <div class="art-center"><div class="art-symbol">✎</div><span class="art-kicker">A PERSONAL BLOG</span><h3>LOOK AT<br><span>GUY LIFE.</span></h3><p>Stories · Ideas · Perspectives</p></div>
+              <span class="art-watermark">BLOG</span>
             </div>
-            <a href="projects.html" aria-label="Explore Your Brain project"></a>
+            <div class="project-info">
+              <div class="tags"><span>Blogging</span><span>Writing</span></div>
+              <h3>Look at Guy Life</h3>
+              <p>A personal blog featuring a mixture of topics, ideas and different things worth exploring.</p>
+              <div class="project-actions"><a class="project-link" href="https://lookatguylife.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer">Visit blog ↗</a><span class="status">Personal blog</span></div>
+              <details class="project-details"><summary>Discover this project</summary><div class="details-content"><p>My own blogging space where I can share different topics and publish written content. It reflects my interest in writing and expressing ideas.</p></div></details>
+            </div>
           </article>
-          <article class="project-card tilt-card">
-            <div class="holo-card">
-              <div class="project-art"><span class="project-symbol">🌌</span></div>
-              <div class="project-content"><span class="card-kicker">Sci-fi · Game concept</span><h3>Quantum Odyssey</h3><p>A science-fiction game concept exploring the Sitanshu Effect and imagined worlds.</p><div class="card-bottom"><span>Explore project</span><span class="card-arrow">↗</span></div></div>
+          <article class="project-card">
+            <div class="project-art art-youtube">
+              <span class="art-index">02 / VIDEO & STORYTELLING</span>
+              <div class="art-center"><div class="art-symbol">▶</div><span class="art-kicker">A PERSONAL CHANNEL</span><h3>SITANSHU<br><span>MAURYA.</span></h3><p>Ideas worth exploring.</p></div>
+              <span class="art-watermark">VIDEO</span>
             </div>
-            <a href="projects.html" aria-label="Explore Quantum Odyssey project"></a>
+            <div class="project-info">
+              <div class="tags"><span>Video creation</span><span>Media</span></div>
+              <h3>YouTube Channel</h3>
+              <p>My personal YouTube space for exploring and creating content across subjects that interest me.</p>
+              <div class="project-actions"><a class="project-link" href="https://www.youtube.com/@sitanshu-maurya" target="_blank" rel="noopener noreferrer">Explore my channel ↗</a><span class="status">Creator space</span></div>
+              <details class="project-details"><summary>Discover this project</summary><div class="details-content"><p>My content interests include educational videos, documentaries, science, technology, personal development and entertainment. I enjoy exploring different subjects rather than limiting myself to one category.</p></div></details>
+            </div>
           </article>
-          <article class="project-card tilt-card">
-            <div class="holo-card">
-              <div class="project-art"><span class="project-symbol">🎬</span></div>
-              <div class="project-content"><span class="card-kicker">Video · Storytelling</span><h3>YouTube Channel</h3><p>Documentary-style videos about psychology, science, technology and ideas.</p><div class="card-bottom"><span>Visit channel</span><span class="card-arrow">↗</span></div></div>
+          <article class="project-card">
+            <div class="project-art art-store">
+              <span class="art-index">03 / DIGITAL ENTREPRENEURSHIP</span>
+              <div class="art-center"><div class="art-symbol">◇</div><span class="art-kicker">MY DIGITAL SPACE</span><h3>CREATE.<br><span>DESIGN.</span><br>SHARE.</h3><p>Digital products & creative ideas</p></div>
+              <span class="art-watermark">DIGITAL</span>
             </div>
-            <a href="https://www.youtube.com/@sitanshu-maurya" target="_blank" rel="noopener noreferrer" aria-label="Visit Sitanshu Maurya YouTube channel"></a>
+            <div class="project-info">
+              <div class="tags"><span>Entrepreneurship</span><span>Digital products</span></div>
+              <h3>My Digital Stores</h3>
+              <p>Building and publishing digital products, from eBooks and printable activities to templates and creative resources.</p>
+              <div class="project-actions"><span class="status">Independent storefronts</span></div>
+              <details class="project-details"><summary>Explore my stores</summary><div class="details-content"><p>I independently create products and manage their digital storefronts.</p><div class="store-links"><a href="https://ownstreet.in/sitanshu" target="_blank" rel="noopener noreferrer">Ownstreet ↗</a><a href="https://payhip.com/Sitanshu" target="_blank" rel="noopener noreferrer">Payhip ↗</a><a href="https://mintlink.in/c/sitanshu" target="_blank" rel="noopener noreferrer">Mintlink ↗</a></div></div></details>
+            </div>
           </article>
-          <article class="project-card tilt-card">
-            <div class="holo-card">
-              <div class="project-art"><span class="project-symbol">✍️</span></div>
-              <div class="project-content"><span class="card-kicker">Blog · Writing</span><h3>Look at Guy Life</h3><p>Articles and reflections on psychology, life, technology and curiosity.</p><div class="card-bottom"><span>Read blog</span><span class="card-arrow">↗</span></div></div>
+          <article class="project-card">
+            <div class="project-art art-books">
+              <span class="art-index">04 / MY BOOK COLLECTION</span>
+              <div class="art-center"><div class="art-symbol">▤</div><span class="art-kicker">WRITING & PUBLISHING</span><h3>MY<br><span>BOOKS.</span></h3><p>Ideas turned into words.</p></div>
+              <span class="art-watermark">WORDS</span>
             </div>
-            <a href="https://lookatguylife.blogspot.com" target="_blank" rel="noopener noreferrer" aria-label="Read Look at Guy Life blog"></a>
-          </article>
-          <article class="project-card tilt-card">
-            <div class="holo-card">
-              <div class="project-art"><span class="project-symbol">🛍️</span></div>
-              <div class="project-content"><span class="card-kicker">Digital products · Stores</span><h3>Digital Stores</h3><p>A growing collection of digital resources, templates and creative products.</p><div class="card-bottom"><span>Explore stores</span><span class="card-arrow">↗</span></div></div>
+            <div class="project-info">
+              <div class="tags"><span>Books</span><span>Writing</span></div>
+              <h3>My Books</h3>
+              <p>A growing collection of my books, writing projects and published works.</p>
+              <div class="project-actions"><a class="project-link" href="https://payhip.com/Sitanshu" target="_blank" rel="noopener noreferrer">Explore my store ↗</a><span class="status">More books coming soon</span></div>
+              <details class="project-details"><summary>Discover this project</summary><div class="details-content"><p>Every book has its own idea, subject and story. This is where I bring my written work together.</p></div></details>
             </div>
-            <a href="projects.html" aria-label="Explore digital stores"></a>
           </article>
         </div>
+        <div style="margin-top:8px"><a class="text-link" href="projects.html">View all projects ↗</a></div>
       </div>
     </section>
 
     <section class="section tools-section" id="utility-lab">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">THE CLASSIC TOOL DECK</p><h2>Utility <span class="gradient-text">Lab.</span></h2><p class="section-subtitle">Useful little tools, presented as a collectible card set.</p></div>
+          <div><p class="eyebrow">UTILITY LAB</p><h2>Tools for <span class="gradient-text">everyday tasks.</span></h2><p class="section-subtitle">The same compact tool-card style used inside the Utility Lab.</p></div>
           <div class="carousel-controls" aria-label="Tool carousel controls">
             <button class="carousel-btn" type="button" data-scroll="toolsTrack" data-dir="-1" aria-label="Previous tools">‹</button>
             <button class="carousel-btn" type="button" data-scroll="toolsTrack" data-dir="1" aria-label="Next tools">›</button>
           </div>
         </div>
         <div class="carousel-track tools-track" id="toolsTrack" aria-label="Utility tool cards">
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 001</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📄</span></div><h3>PDF & Documents</h3><p>Work with everyday document tasks in one place.</p><div class="tool-stats"><span>Document</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open PDF and Documents tools"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 002</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🖼️</span></div><h3>Image Resizer</h3><p>Resize images for common formats and dimensions.</p><div class="tool-stats"><span>Image</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Image Resizer"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 003</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">▦</span></div><h3>QR Code Generator</h3><p>Create QR codes for links and useful information.</p><div class="tool-stats"><span>Generator</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open QR Code Generator"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 004</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🌐</span></div><h3>Web & Internet</h3><p>Simple helpers for common web-related tasks.</p><div class="tool-stats"><span>Web</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Web and Internet tools"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 005</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📝</span></div><h3>Text Summariser</h3><p>Turn long text into shorter, clearer notes.</p><div class="tool-stats"><span>Text</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Text Summariser"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 006</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🔢</span></div><h3>Word Counter</h3><p>Count words, characters and other text details.</p><div class="tool-stats"><span>Text</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Word Counter"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 007</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">📐</span></div><h3>Unit Converter</h3><p>Convert common units quickly and easily.</p><div class="tool-stats"><span>Utility</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Unit Converter"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 008</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">⏱️</span></div><h3>Pomodoro Timer</h3><p>Focus with structured work and break sessions.</p><div class="tool-stats"><span>Productivity</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Pomodoro Timer"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 009</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🗂️</span></div><h3>Flashcards</h3><p>Review concepts with simple question-and-answer cards.</p><div class="tool-stats"><span>Learning</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open Flashcards"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 010</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">☑️</span></div><h3>To-Do List</h3><p>Organise tasks and keep track of what matters.</p><div class="tool-stats"><span>Productivity</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open To-Do List"></a></article>
-          <article class="tool-card tilt-card"><div class="tool-inner"><div class="tool-topline"><span>Utility Lab · 011</span><span class="tool-rarity">CORE</span></div><div class="tool-art"><span class="tool-icon">🗃️</span></div><h3>PDF Merger</h3><p>Combine multiple PDF files into one document.</p><div class="tool-stats"><span>Document</span><span>Open ↗</span></div></div><a href="tools.html" aria-label="Open PDF Merger"></a></article>
+          <article class="tool-card"><div class="tool-icon">📄</div><h3>PDF Merger & Splitter</h3><p>Combine PDF files or extract selected pages.</p><span class="tool-status dev">Available in original hub</span><a class="tool-button" href="tools.html">View Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">▧</div><h3>Image Resizer</h3><p>Resize images to your preferred dimensions and download them.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">▦</div><h3>QR Code Generator</h3><p>Create downloadable QR codes from text or website links.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">¶</div><h3>Word Counter</h3><p>Count words, characters, sentences, paragraphs and reading time.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">⇄</div><h3>Unit Converter</h3><p>Convert length, weight, temperature, volume and more.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">◷</div><h3>Pomodoro Timer</h3><p>Work in focused sessions with regular short breaks.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">▤</div><h3>Flashcards</h3><p>Create digital flashcards and revise topics effectively.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
+          <article class="tool-card"><div class="tool-icon">✓</div><h3>To-Do List</h3><p>Organise your tasks, track progress and stay productive.</p><span class="tool-status">Available</span><a class="tool-button" href="tools.html">Use Tool ↗</a></article>
         </div>
         <div style="text-align:center;margin-top:14px"><a class="pill-btn" href="tools.html">Explore the complete Utility Lab <span aria-hidden="true">↗</span></a></div>
       </div>
