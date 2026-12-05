@@ -22,20 +22,21 @@
   const widget = document.querySelector(".rating-widget");
   if (!widget) return;
 
-  if (!window.supabase) {
-    widget.querySelector(".rating-message").textContent = "The rating service is temporarily unavailable.";
-    return;
-  }
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const submit = widget.querySelector(".rating-submit");
   const message = widget.querySelector(".rating-message");
   const average = widget.querySelector(".rating-average");
   const count = widget.querySelector(".rating-count");
   if (!submit || !message || !average || !count) return;
 
+  if (!window.supabase?.createClient) {
+    message.textContent = "The rating service could not be initialized. Please refresh and try again.";
+    return;
+  }
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const ratings = { design: 0, content: 0, experience: 0 };
   let submitted = false;
+  let submitting = false;
 
   widget.querySelectorAll(".rating-criterion").forEach(row => {
     const category = row.dataset.criterion;
@@ -50,7 +51,7 @@
       star.setAttribute("aria-label", `${n} out of 5`);
       star.setAttribute("aria-pressed", "false");
       star.addEventListener("click", () => {
-        if (submitted) return;
+        if (submitted || submitting) return;
         ratings[category] = n;
         container.querySelectorAll(".rating-star").forEach((item, index) => {
           item.classList.toggle("selected", index < n);
@@ -80,40 +81,64 @@
       count.textContent = Number.isFinite(total) ? total.toLocaleString() : "0";
       average.textContent = total > 0 && Number.isFinite(score) ? score.toFixed(1) : "—";
     } catch (error) {
-      console.error("Summary error:", error);
-      message.textContent = "Could not load the rating summary right now.";
+      console.error("Rating summary error:", error);
+      message.textContent = "The rating summary is temporarily unavailable. You can still submit a rating.";
     }
   }
 
   submit.addEventListener("click", async () => {
-    if (submitted) return;
+    if (submitted || submitting) return;
     if (!Object.values(ratings).every(value => value >= 1)) {
       message.textContent = "Please rate all three categories.";
       return;
     }
 
+    submitting = true;
     submit.disabled = true;
+    submit.textContent = "Submitting…";
     message.textContent = "Submitting your rating…";
+
     try {
-      const response = await fetch(`${SUPABASE_URL}/functions/v1/clever-endpoint`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-        body: JSON.stringify(ratings)
+      // Use the Supabase SDK consistently with the summary RPC. This avoids
+      // hand-built auth headers and gives useful function error responses.
+      const { data, error } = await db.functions.invoke("clever-endpoint", {
+        body: ratings
       });
-      const result = await response.json().catch(() => ({}));
-      if (response.status === 409) {
+      if (error) {
+        const status = error.context?.status;
+        if (status === 409) {
+          submitted = true;
+          message.textContent = "This internet connection has already submitted a rating.";
+          return;
+        }
+        throw error;
+      }
+      if (data?.status === 409 || data?.code === 409) {
         submitted = true;
         message.textContent = "This internet connection has already submitted a rating.";
         return;
       }
-      if (!response.ok) throw new Error(result.error || result.message || `Rating submission failed (${response.status}).`);
+
       submitted = true;
       message.textContent = "Thank you! Your rating has been submitted successfully.";
       await loadSummary();
     } catch (error) {
       console.error("Rating submission error:", error);
-      message.textContent = error.message || "Something went wrong. Please try again.";
-      submit.disabled = false;
+      const status = error.context?.status;
+      if (status === 409) {
+        submitted = true;
+        message.textContent = "This internet connection has already submitted a rating.";
+      } else if (!navigator.onLine || error instanceof TypeError) {
+        message.textContent = "Could not reach the rating service. Check your connection; if this keeps happening, the Supabase function may be offline or missing CORS support.";
+      } else if (status) {
+        message.textContent = `The rating service returned an error (${status}). Please try again later.`;
+      } else {
+        message.textContent = error.message || "Something went wrong. Please try again.";
+      }
+    } finally {
+      submitting = false;
+      submit.textContent = submitted ? "Rating submitted" : "Submit rating";
+      submit.disabled = submitted || !Object.values(ratings).every(value => value >= 1);
     }
   });
 
