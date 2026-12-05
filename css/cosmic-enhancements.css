@@ -1,0 +1,107 @@
+/* Shared cosmic atmosphere and compact, performant project-card refinements. */
+:root {
+  --space-nebula-cyan: rgba(31, 191, 224, .16);
+  --space-nebula-blue: rgba(54, 91, 190, .18);
+  --space-nebula-violet: rgba(124, 76, 195, .15);
+}
+
+/* Shared fixed backdrop on the Home, About, Projects and Contact pages. */
+body:has(.cosmic-backdrop) {
+  background-color: #030817;
+}
+.cosmic-backdrop {
+  position: fixed;
+  z-index: -1 !important;
+  inset: -18%;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 28%, var(--space-nebula-violet), transparent 38%),
+    radial-gradient(ellipse at 78% 24%, var(--space-nebula-cyan), transparent 36%),
+    radial-gradient(ellipse at 55% 78%, var(--space-nebula-blue), transparent 44%),
+    #030817 !important;
+  transform: translateZ(0);
+}
+.cosmic-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(ellipse at 35% 45%, rgba(35, 122, 205, .18), transparent 34%),
+    radial-gradient(ellipse at 72% 58%, rgba(130, 77, 195, .15), transparent 38%),
+    radial-gradient(ellipse at 58% 18%, rgba(29, 180, 203, .12), transparent 34%);
+  animation: shared-nebula-drift 150s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.cosmic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(237,249,255,.62) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(175,199,255,.52) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 72%, rgba(237,249,255,.48) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 64%, rgba(126,224,255,.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 86%, rgba(208,190,255,.48) 50%, transparent 100%),
+    linear-gradient(180deg, rgba(2,7,22,.20), rgba(2,7,19,.58));
+  opacity: .9;
+}
+@keyframes shared-nebula-drift {
+  from { transform: rotate(-3deg) scale(1.02) translate3d(-.5%, .3%, 0); }
+  to { transform: rotate(3deg) scale(1.08) translate3d(.5%, -.3%, 0); }
+}
+
+/* Project cards remain swipeable and perspective-based, with less artwork and
+   simpler hover rendering to keep the carousel responsive on smaller devices. */
+.project-grid.project-carousel {
+  padding-inline: max(5%, calc((100% - 280px) / 2));
+  contain: layout paint;
+}
+.project-grid.project-carousel > .project-card {
+  flex-basis: clamp(240px, 26vw, 280px);
+  border-radius: 18px;
+  transition: transform .28s ease, opacity .22s ease, border-color .22s ease;
+}
+.project-grid.project-carousel .project-art {
+  height: clamp(120px, 13vw, 145px);
+}
+.project-grid.project-carousel .project-info {
+  position: relative;
+  padding: 16px;
+}
+.project-grid.project-carousel .project-info::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(113, 231, 255, .36);
+  border-radius: 8px;
+  background-color: rgba(12, 31, 68, .84);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371e7ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Cpath d='M12 4.5v3M19.5 12h-3M12 19.5v-3M4.5 12h3M9 12h6M12 9v6'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 15px;
+  pointer-events: none;
+}
+.project-grid.project-carousel .project-info > .tags { padding-right: 32px; }
+.project-grid.project-carousel .project-info > h3,
+.project-grid.project-carousel .project-info > p,
+.project-grid.project-carousel .project-info > .project-actions,
+.project-grid.project-carousel .project-info > details { overflow-wrap: anywhere; }
+.project-grid.project-carousel > .project-card.is-active,
+.project-grid.project-carousel > .project-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .24), 0 0 18px rgba(49, 188, 255, .10);
+}
+@media (max-width: 700px) {
+  .project-grid.project-carousel { padding-inline: 12vw; }
+  .project-grid.project-carousel > .project-card { flex-basis: min(78vw, 280px); }
+  .project-grid.project-carousel .project-art { height: 128px; }
+  .cosmic-backdrop::before { animation-duration: 200s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-backdrop::before { animation: none !important; }
+  .project-grid.project-carousel { scroll-behavior: auto; }
+  .project-grid.project-carousel > .project-card { transition: none !important; }
+}
