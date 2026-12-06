@@ -991,6 +991,7 @@
   </style>
 
   <link rel="stylesheet" href="css/card-rarity.css?v=1">
+  <link rel="stylesheet" href="css/site-typography.css?v=1">
 </head>
 
 <body>
@@ -1331,7 +1332,7 @@
 
           <!-- BOOKS -->
 
-          <article class="project-card" data-category="writing">
+          <article class="project-card book-project-card" data-category="writing" tabindex="0" role="link" aria-label="Open My Bookshelf" data-href="books.html">
 
             <div class="project-art art-books">
 
@@ -1362,10 +1363,8 @@
               </p>
 
               <div class="project-actions">
-                <a class="project-link"
-                  href="https://payhip.com/Sitanshu"
-                  target="_blank" rel="noopener noreferrer">
-                  Explore my store ↗
+                <a class="project-link" href="books.html">
+                  Explore my bookshelf ↗
                 </a>
 
                 <span class="status">More books coming soon</span>
@@ -1667,5 +1666,7 @@
     });
   </script>
 <script src="js/magnetic-glow.js" defer></script>
+<script src="js/books-card.js" defer></script>
+
 </body>
 </html>

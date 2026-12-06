@@ -1,89 +1,224 @@
+/* Cosmic identity refinements for the existing portfolio. */
+:root { --refine-cyan:#31d9e7; --refine-violet:#a58cff; --refine-line:rgba(123,178,230,.24); }
+@media(min-width:701px){body .hero .container.hero-grid,body .hero .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:clamp(24px,4vw,56px)!important}body .hero .hero-copy{grid-column:1;grid-row:1;text-align:left}body .hero .hero-visual{grid-column:2;grid-row:1}body .hero .hero-copy .eyebrow{justify-content:flex-start}body .hero .hero-description{margin-left:0;margin-right:0}body .hero .hero-actions,body .hero .hero-tags{justify-content:flex-start}}
+.hero-visual{overflow:visible}.portrait-aura{width:min(460px,94%);aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 34% 31%,rgba(49,217,231,.16),transparent 34%),radial-gradient(ellipse at 69% 67%,rgba(165,140,255,.14),transparent 40%),radial-gradient(circle,rgba(48,96,180,.1),transparent 69%)}
+/* Keep orbit behind the image center but let bright tips overlap the portrait edge. */
+.portrait-card{position:relative;z-index:3;overflow:visible;isolation:isolate}.portrait-card img{position:relative;z-index:1}.portrait-card::before,.portrait-card::after{content:"";position:absolute;z-index:2;inset:-9% -14%;border:2px solid rgba(88,239,255,.78);border-top-color:rgba(88,239,255,.15);border-bottom-color:rgba(98,170,255,.72);border-radius:50%;transform:rotate(-25deg) scaleY(.43);pointer-events:none;box-shadow:0 0 10px rgba(88,239,255,.3);animation:portrait-edge-orbit-one 38s linear infinite}.portrait-card::after{inset:-14% -10%;border-color:rgba(169,140,255,.72);border-left-color:rgba(169,140,255,.13);border-right-color:rgba(88,239,255,.74);transform:rotate(29deg) scaleY(.53);animation:portrait-edge-orbit-two 52s linear infinite reverse}.orbit-dot{z-index:4}
+@keyframes portrait-edge-orbit-one{to{rotate:360deg}}@keyframes portrait-edge-orbit-two{to{rotate:-360deg}}
+.rating-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,7vw,82px) 20px;background:radial-gradient(ellipse at 15% 30%,rgba(91,94,210,.12),transparent 42%),radial-gradient(ellipse at 86% 70%,rgba(22,185,218,.1),transparent 38%),transparent}.rating-widget{position:relative;overflow:hidden;max-width:760px;padding:clamp(22px,4vw,38px);border:1px solid rgba(98,194,240,.32);border-radius:24px;color:#f2f7ff;background:radial-gradient(ellipse at 50% 0,rgba(71,84,166,.2),transparent 55%),rgba(7,14,35,.9);box-shadow:0 22px 65px rgba(0,0,0,.28),0 0 34px rgba(49,217,231,.08)}.rating-widget::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(1px 1px at 12% 18%,#dffbff 80%,transparent),radial-gradient(1px 1px at 82% 24%,#b8a7ff 80%,transparent),radial-gradient(1px 1px at 67% 84%,#dffbff 80%,transparent)}.rating-heading{text-align:center;margin-bottom:26px}.rating-eyebrow{color:var(--refine-cyan);font-size:11px;font-weight:800;letter-spacing:.2em}.rating-heading h2{margin:10px 0;color:#f4f7ff}.rating-heading p,.rating-criterion p,.rating-summary p{color:#aebbd3}.rating-criterion{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--refine-line)}.rating-criterion h3{margin:0 0 4px;color:#f1f7ff}.rating-criterion p{margin:0;font-size:13px}.rating-stars{display:flex;gap:clamp(1px,.7vw,7px);flex-shrink:0}.rating-star{min-width:34px;min-height:40px;padding:2px;border:0;border-radius:9px;color:#7d89a4;background:transparent;font-size:clamp(22px,4vw,28px);cursor:pointer;transition:color .2s,transform .2s,text-shadow .2s,background .2s}.rating-star:hover,.rating-star.selected{color:#78eaff;text-shadow:0 0 15px rgba(49,217,231,.75)}.rating-star:hover{transform:translateY(-2px) scale(1.08)}.rating-star.selected{background:rgba(49,217,231,.08)}.rating-submit{width:100%;margin-top:24px;padding:15px 20px;border:1px solid rgba(49,217,231,.5);border-radius:14px;color:#04121a;background:linear-gradient(105deg,#6de8ee,#8cb8ff);font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}.rating-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 28px rgba(49,217,231,.2)}.rating-submit:disabled{opacity:.48;cursor:not-allowed}.rating-message{min-height:22px;text-align:center;color:#c5d4eb;font-size:14px}.rating-summary{display:flex;justify-content:space-between;gap:18px;margin-top:20px;padding:17px 19px;border:1px solid rgba(123,178,230,.16);border-radius:15px;background:rgba(15,28,60,.75)}.rating-summary strong{color:var(--refine-cyan);font-size:28px}.rating-summary p{margin:3px 0 0;font-size:12px}.rating-star:focus-visible,.rating-submit:focus-visible{outline:3px solid var(--refine-cyan);outline-offset:3px}
+/* Compact 3D swipe carousel; keep the existing cards, links and filter UI. */
+.project-grid.project-carousel{display:flex!important;align-items:stretch;gap:14px;overflow-x:auto;padding:25px max(5%,calc((100% - 270px)/2)) 32px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-inline:calc((100% - 270px)/2);perspective:1000px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;}
+.project-grid.project-carousel::-webkit-scrollbar{display:none}.project-grid.project-carousel>.project-card{flex:0 0 clamp(235px,24vw,270px);min-width:0;scroll-snap-align:center;transform:perspective(900px) rotateY(5deg) scale(.96);opacity:.83;transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .3s ease,border-color .3s ease;backface-visibility:hidden}.project-grid.project-carousel>.project-card:nth-child(even){transform:perspective(900px) rotateY(-5deg) scale(.96)}.project-grid.project-carousel>.project-card.is-active,.project-grid.project-carousel>.project-card:hover{z-index:2;transform:perspective(900px) rotateY(0) translateY(-3px) scale(1);opacity:1;border-color:rgba(113,231,255,.75);box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 18px rgba(49,188,255,.1)}.project-grid.project-carousel .project-art{height:132px}.project-grid.project-carousel .art-index{left:12px;top:10px;font-size:8px;letter-spacing:1px}.project-grid.project-carousel .art-symbol{font-size:42px}.project-grid.project-carousel .art-center h3{font-size:15px}.project-grid.project-carousel .project-info{padding:14px}.project-grid.project-carousel .tags{gap:5px;margin-bottom:8px}.project-grid.project-carousel .tags span{padding:4px 7px;font-size:10px}.project-grid.project-carousel .project-info>h3{margin:5px 0;font-size:17px}.project-grid.project-carousel .project-info>p{margin:7px 0 11px;font-size:12px;line-height:1.55}.project-grid.project-carousel .project-actions{gap:8px}.project-grid.project-carousel .project-link,.project-grid.project-carousel .status{font-size:11px}.project-grid.project-carousel .project-details{padding-top:10px;margin-top:10px}.project-carousel-controls,.tools-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px}.carousel-arrow,.tools-carousel-controls button{width:44px;height:44px;border:1px solid rgba(113,231,255,.4);border-radius:50%;color:#eafcff;background:rgba(8,20,48,.82);font-size:20px;cursor:pointer;transition:transform .2s,border-color .2s}.carousel-arrow:hover,.tools-carousel-controls button:hover{transform:translateY(-2px);border-color:var(--refine-cyan)}.carousel-hint{margin-right:auto;color:#9aabc9;font-size:12px}
+@media(max-width:700px){.project-grid.project-carousel{gap:10px;margin-inline:-5vw;padding:18px max(14px,calc((100vw - min(78vw,270px))/2)) 25px;scroll-padding-inline:14px}.project-grid.project-carousel>.project-card{flex-basis:min(78vw,270px)}.project-grid.project-carousel .project-art{height:125px}.project-carousel-controls .carousel-hint,.tools-carousel-controls .carousel-hint{display:none}.rating-criterion{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.portrait-card::before,.portrait-card::after,.portrait-aura::before,.portrait-aura::after,.orbit-dot{animation:none!important}.project-grid.project-carousel,.tools-card-carousel{scroll-behavior:auto}.project-grid.project-carousel>.project-card,.tools-card-carousel .tool-card,.rating-star,.rating-submit,.carousel-arrow,.tools-carousel-controls button{transition:none!important}}
 
-/* --------------------------------
-   SITANSHU MAURYA — PORTFOLIO
---------------------------------- */
 
-:root {
-  --bg: #050711;
-  --surface: #0b1020;
-  --surface-soft: #111a30;
-  --text: #edf5ff;
-  --muted: #9baac5;
-  --accent: #35e8ff;
-  --accent-dark: #9b83ff;
-  --border: rgba(113, 151, 255, 0.20);
-  --shadow: 0 15px 45px rgba(0, 0, 0, 0.45), 0 0 25px rgba(53, 232, 255, 0.06);
-  --header-bg: rgba(5, 7, 17, 0.88);
+/* =========================================
+   COSMIC PORTFOLIO — CSS FIXES
+   Add this at the END of your main CSS file
+========================================= */
+
+/* Rating widget background visibility */
+.rating-widget {
+  isolation: isolate;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(1160px,90%);margin-inline:auto}
-.section{padding:105px 0}
+.rating-widget::before {
+  z-index: 0;
+}
 
-.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
-html.js .reveal{opacity:0;transform:translateY(22px)}
-html.js .reveal.visible{opacity:1;transform:translateY(0)}
+.rating-widget > * {
+  position: relative;
+  z-index: 1;
+}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Rating widget responsive layout */
+.rating-widget {
+  width: 100%;
+  margin-inline: auto;
+}
 
+.rating-criterion {
+  min-width: 0;
+}
+
+.rating-stars {
+  flex-wrap: nowrap;
+}
+
+.rating-star {
+  flex: 0 0 auto;
+}
+
+/* Tools carousel — matches the updated tools.html */
+.tools-grid.tools-card-carousel {
+  display: flex !important;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 24px 5% 32px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.tools-grid.tools-card-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.tools-grid.tools-card-carousel > .tool-card {
+  flex: 0 0 clamp(235px, 24vw, 270px);
+  min-width: 0;
+  scroll-snap-align: center;
+  transform: perspective(900px) rotateY(4deg) scale(.96);
+  opacity: .86;
+  transition:
+    transform .35s ease,
+    opacity .3s ease,
+    border-color .3s ease;
+}
+
+.tools-grid.tools-card-carousel > .tool-card:nth-child(even) {
+  transform: perspective(900px) rotateY(-4deg) scale(.96);
+}
+
+.tools-grid.tools-card-carousel > .tool-card.is-active,
+.tools-grid.tools-card-carousel > .tool-card:hover {
+  transform: perspective(900px) rotateY(0) translateY(-3px) scale(1);
+  opacity: 1;
+  border-color: rgba(113,231,255,.75);
+}
+
+/* Make the existing Tools page cards responsive */
+.tools-grid:not(.tools-card-carousel) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tools-grid .tool-card {
+  min-width: 0;
+}
+
+/* Keep project carousel from breaking on small screens */
+.project-grid.project-carousel {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Portrait image and orbit safety */
+.portrait-card {
+  isolation: isolate;
+}
+
+.portrait-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons and interactive controls */
+.rating-star,
+.rating-submit,
+.carousel-arrow,
+.tools-carousel-controls button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .tools-grid:not(.tools-card-carousel) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .tools-grid:not(.tools-card-carousel) {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-grid.tools-card-carousel {
+    gap: 10px;
+    padding: 18px 11% 25px;
+  }
+
+  .tools-grid.tools-card-carousel > .tool-card {
+    flex-basis: 78%;
+  }
+
+  .project-grid.project-carousel > .project-card {
+    flex-basis: min(78vw, 270px);
+  }
+
+  .rating-widget {
+    padding: 20px 16px;
+  }
+
+  .rating-criterion {
+    gap: 10px;
+  }
+
+  .rating-summary {
+    flex-wrap: wrap;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 /* ==========================================
-   COSMIC UNIVERSE — CLEAN LAYERING
+   INTERACTIVE COSMIC UNIVERSE — FIXED
 ========================================== */
 
-body {
-  isolation: isolate;
-  background: #050817;
-}
-
-/* Keep the atmospheric gradient, remove old star field */
-.cosmic-backdrop {
-  z-index: -1 !important;
-}
-
-.cosmic-backdrop::after {
-  display: none !important;
-}
-
-/* Disable the expensive blurred moving nebula */
-.cosmic-backdrop::before {
-  animation: none !important;
-  filter: blur(25px);
-}
-
-/* Interactive particle layer */
+/* Keep the canvas above the body background but
+   behind the actual website content. */
 #cosmicCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
-  display: block;
   pointer-events: none;
+  display: block;
 }
 
-/* Touch-following glow */
+/* Keep website sections above the canvas without
+   changing their existing positioning. */
+body > *:not(#cosmicCanvas):not(.cosmic-magnetic-glow) {
+  isolation: isolate;
+}
+
 .cosmic-magnetic-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
-  z-index: 0;
   pointer-events: none;
-  opacity: 0;
+  z-index: 0;
+
   background: radial-gradient(
     circle,
-    rgba(49,217,231,.16),
-    rgba(112,76,220,.08) 38%,
+    rgba(49, 217, 231, 0.16) 0%,
+    rgba(112, 76, 220, 0.09) 38%,
     transparent 72%
   );
+
+  opacity: 0;
+  transform: translate3d(-1000px, -1000px, 0);
   transition: opacity .25s ease;
   will-change: transform;
 }
@@ -92,18 +227,16 @@ body {
   opacity: 1;
 }
 
-/* Website content sits above the effects */
-.site-header,
-main,
-.site-footer {
-  position: relative;
-  z-index: 1;
-}
-
 @media (max-width: 768px) {
   .cosmic-magnetic-glow {
     width: 190px;
     height: 190px;
+    background: radial-gradient(
+      circle,
+      rgba(49, 217, 231, 0.13) 0%,
+      rgba(112, 76, 220, 0.06) 40%,
+      transparent 72%
+    );
   }
 }
 
@@ -112,58 +245,145 @@ main,
     display: none;
   }
 }
+/* GLOBAL TYPOGRAPHY */
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-title,
+.section-title {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+button,
+.nav-links a,
+.eyebrow,
+small,
+.label {
+    font-family: "DM Sans", sans-serif;
+}
 
 /* =====================================
-   GLOBAL MAGNETIC GLOW — ALL PAGES
+   GLOBAL PERFORMANCE & SMOOTHNESS
 ===================================== */
 
-.magnetic-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-
-  background: radial-gradient(
-    circle,
-    rgba(80, 190, 255, 0.13) 0%,
-    rgba(130, 90, 255, 0.08) 35%,
-    transparent 70%
-  );
-
-  transform: translate3d(-50%, -50%, 0);
-  opacity: 0;
-  will-change: transform;
-  transition: opacity 0.25s ease;
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
-.magnetic-glow.is-visible {
-  opacity: 1;
+body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-/* Keep page content above the glow */
-body > *:not(.magnetic-glow) {
-  position: relative;
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-/* Mobile optimization */
+img,
+picture {
+    display: block;
+}
+
+img {
+    image-rendering: auto;
+}
+
+/* Smooth, lightweight interactions */
+a,
+button,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+.project-card,
+.destination-card,
+.tool-card {
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Avoid unnecessary hover movement on phones */
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover,
+    .destination-card:hover,
+    .tool-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Optimize cosmic effects */
+#cosmicCanvas,
+.cosmic-magnetic-glow {
+    pointer-events: none;
+    user-select: none;
+}
+
+#cosmicCanvas {
+    max-width: 100%;
+}
+
+/* Avoid expensive blur on small screens */
 @media (max-width: 768px) {
-  .magnetic-glow {
-    width: 190px;
-    height: 190px;
-    background: radial-gradient(
-      circle,
-      rgba(80, 190, 255, 0.12),
-      transparent 70%
-    );
-  }
+    .cosmic-magnetic-glow {
+        opacity: 0.35;
+        filter: blur(35px);
+    }
+
+    .cosmic-backdrop::before,
+    .cosmic-backdrop::after {
+        animation: none !important;
+    }
+
+    * {
+        scroll-margin-top: 80px;
+    }
 }
 
+/* Respect accessibility preferences */
 @media (prefers-reduced-motion: reduce) {
-  .magnetic-glow {
-    display: none !important;
-  }
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Better mobile rendering */
+@media (max-width: 600px) {
+    body {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hero,
+    .section,
+    main {
+        max-width: 100%;
+    }
 }

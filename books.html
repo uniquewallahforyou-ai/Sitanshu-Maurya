@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the books and writing of Sitanshu Maurya.">
+  <meta name="author" content="Sitanshu Maurya">
+  <meta name="theme-color" content="#030817">
+  <title>My Bookshelf | Sitanshu Maurya</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/books.css">
+  <link rel="stylesheet" href="css/site-typography.css?v=1">
+</head>
+<body>
+  <div class="books-backdrop" aria-hidden="true"></div>
+  <header class="books-header">
+    <nav class="books-nav" aria-label="Main navigation">
+      <a class="books-brand" href="index.html"><img src="assets/images/logo.jpg" alt=""><span>Sitanshu <strong>Maurya.</strong></span></a>
+      <div class="books-nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="books.html" aria-current="page">Books</a><a href="https://payhip.com/Sitanshu" target="_blank" rel="noopener noreferrer">Store ↗</a></div>
+    </nav>
+  </header>
+  <main class="books-main">
+    <section class="books-hero">
+      <p class="books-kicker">WRITING · IDEAS · PERSPECTIVES</p>
+      <h1>My <span>Bookshelf.</span></h1>
+      <p>Stories, ideas and thoughts, written into existence.</p>
+      <a class="books-back" href="projects.html">← Back to Projects</a>
+    </section>
+    <section class="books-collection" aria-labelledby="collection-title">
+      <div class="collection-heading"><div><p class="books-kicker">THE COLLECTION</p><h2 id="collection-title">Books by Sitanshu</h2></div><span class="collection-count">01 BOOK</span></div>
+      <article class="book-card">
+        <div class="book-cover-wrap">
+          <div class="book-cover" role="img" aria-label="Cover design for The Two Sides of My Mind"><span class="cover-topline">A GUIDE TO UNDERSTANDING</span><span class="cover-title">THE TWO<br><em>SIDES</em><br>OF MY MIND</span><span class="cover-subtitle">Understanding Bipolar Mood Disorder</span><span class="cover-author">SITANSHU MAURYA</span></div>
+        </div>
+        <div class="book-details">
+          <span class="book-category">NONFICTION · EDUCATIONAL GUIDE</span>
+          <h3>The Two Sides of My Mind</h3>
+          <p class="book-subtitle">Understanding Bipolar Mood Disorder</p>
+          <p class="book-description">An educational introduction to bipolar mood disorder, exploring the condition, its science, diagnosis and treatment, the experience of living with it, and ways families and communities can offer support.</p>
+          <p class="book-author">Written by <strong>Sitanshu Maurya</strong></p>
+          <div class="book-actions">
+            <a class="book-button primary" href="assets/images/The_Two_Sides_of_My_Mind_Professional_Ebook.pdf.pdf" target="_blank" rel="noopener noreferrer">Read PDF ↗</a>
+            <a class="book-button secondary" href="assets/images/The_Two_Sides_of_My_Mind_Professional_Ebook.pdf.pdf" download>Download PDF ↓</a>
+            <a class="book-store-link" href="https://payhip.com/Sitanshu" target="_blank" rel="noopener noreferrer">Visit my store ↗</a>
+          </div>
+          <p class="book-note">For general education only. This book is not a diagnostic tool and does not replace advice from a qualified healthcare professional.</p>
+        </div>
+      </article>
+    </section>
+    <section class="coming-soon"><span>MORE STORIES ARE IN THE MAKING</span><h2>A bookshelf that keeps growing.</h2><p>New writing projects and books will appear here as they are ready to share.</p></section>
+  </main>
+  <footer class="books-footer"><a href="index.html">Sitanshu Maurya.</a><span>© <span id="year"></span> Sitanshu Maurya</span></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/magnetic-glow.js" defer></script>
+</body>
+</html>

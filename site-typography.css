@@ -1,0 +1,11 @@
+/* Consistent, natural typography across the Sitanshu Maurya website. */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap');
+html, body, button, input, select, textarea { font-family: 'Lato', Arial, sans-serif !important; }
+body { line-height: 1.65; }
+h1, h2, h3, h4, h5, h6, p, a, label, summary, small, strong, .eyebrow, .brand, .nav-link, .footer-brand { font-family: 'Lato', Arial, sans-serif !important; }
+h1, h2, h3, h4, h5, h6 { font-weight: 800; letter-spacing: -0.025em; }
+p { line-height: 1.7; }
+button, input, select, textarea { font-size: inherit; }
+
+.book-project-card:focus-visible { outline: 3px solid #35dce8; outline-offset: 4px; }
+.book-project-card { cursor: pointer; }

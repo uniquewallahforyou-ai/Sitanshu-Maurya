@@ -1,0 +1,4 @@
+@media (max-width: 700px) {
+  .project-grid.project-carousel > .project-card,
+  .tools-card-carousel .tool-card { backface-visibility:hidden; }
+}
