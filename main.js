@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.matchMedia("(max-width: 768px)").matches;
 
     const particleCount = () =>
-      isMobile() ? 24 : 48;
+  isMobile() ? 32 : 60;
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
@@ -829,10 +829,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("pointerdown", (event) => {
-      addRipple(event.clientX, event.clientY);
+  updatePointer(event);
+  addRipple(event.clientX, event.clientY);
 
-      if (!reducedMotion) startAnimation();
-    }, { passive: true });
+  if (!reducedMotion) startAnimation();
+}, { passive: true });
 
     document.addEventListener("pointerup", () => {
       pointer.active = false;
