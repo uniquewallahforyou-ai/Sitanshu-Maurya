@@ -178,3 +178,79 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================
+   INTERACTIVE COSMIC UNIVERSE
+   Lightweight background effects
+========================================== */
+
+body {
+  isolation: isolate;
+}
+
+/* Particle canvas */
+
+#cosmicCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
+/* Magnetic glow */
+
+.cosmic-magnetic-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    circle,
+    rgba(91, 117, 255, 0.13) 0%,
+    rgba(112, 76, 220, 0.07) 35%,
+    transparent 72%
+  );
+
+  opacity: 0;
+  transform: translate3d(-1000px, -1000px, 0);
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* Activate glow when pointer moves */
+
+.cosmic-magnetic-glow.is-active {
+  opacity: 1;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 768px) {
+  .cosmic-magnetic-glow {
+    width: 190px;
+    height: 190px;
+
+    background: radial-gradient(
+      circle,
+      rgba(91, 117, 255, 0.11) 0%,
+      rgba(112, 76, 220, 0.05) 40%,
+      transparent 72%
+    );
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-magnetic-glow {
+    display: none;
+  }
+}
