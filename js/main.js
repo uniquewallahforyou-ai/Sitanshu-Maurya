@@ -53,5 +53,52 @@
       if (!Number.isFinite(total)) throw new Error("Invalid visitor count");
       countElement.textContent = total.toLocaleString("en-IN", { minimumIntegerDigits: 6, useGrouping: true });
     } catch (error) { console.error("Visitor counter error:", error); countElement.textContent = "—"; }
+  
+/* =====================================
+   GLOBAL PERFORMANCE HELPERS
+===================================== */
+
+// Let the browser decode images asynchronously.
+document.querySelectorAll("img").forEach((img, index) => {
+    img.decoding = "async";
+
+    // Keep the first/hero image eager.
+    if (index > 1 && !img.hasAttribute("loading")) {
+        img.loading = "lazy";
+    }
+});
+
+// Pause expensive animations when the tab is hidden.
+document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle(
+        "page-hidden",
+        document.hidden
+    );
+});
+
+// Prevent accidental repeated taps on buttons.
+document.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+        button.classList.add("recently-clicked");
+
+        setTimeout(() => {
+            button.classList.remove("recently-clicked");
+        }, 180);
+    }, { passive: true });
+});
+
+// Avoid unnecessary layout work during resize.
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+    document.documentElement.classList.add("resizing");
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+        document.documentElement.classList.remove("resizing");
+    }, 180);
+}, { passive: true });
+
   })();
 })();
