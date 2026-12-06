@@ -588,58 +588,305 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 
 
+  
   // ==========================================
-  // CREATE THE LIVING COSMOS
+  // INTERACTIVE COSMIC UNIVERSE
+  // Particles + Touch Ripples + Magnetic Glow
   // ==========================================
 
-  (function createCosmicScene() {
+  (function createInteractiveCosmos() {
+    if (document.getElementById("cosmicCanvas")) return;
 
-    if (document.querySelector(".cosmic-scene")) return;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const scene = document.createElement("div");
-    scene.className = "cosmic-scene";
-    scene.setAttribute("aria-hidden", "true");
+    const canvas = document.createElement("canvas");
+    canvas.id = "cosmicCanvas";
+    canvas.setAttribute("aria-hidden", "true");
 
-    // Stars
-    for (let i = 0; i < 85; i++) {
-      const star = document.createElement("span");
-      star.className = "cosmic-star";
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
 
-      star.style.setProperty("--x", Math.random() * 100 + "%");
-      star.style.setProperty("--y", Math.random() * 100 + "%");
-      star.style.setProperty(
-        "--star-size",
-        (Math.random() * 2 + 1) + "px"
-      );
-      star.style.setProperty("--delay", Math.random() * 5 + "s");
-      star.style.setProperty(
-        "--duration",
-        (2 + Math.random() * 4) + "s"
-      );
+    const glow = document.createElement("div");
+    glow.className = "cosmic-magnetic-glow";
+    glow.setAttribute("aria-hidden", "true");
 
-      scene.appendChild(star);
+    document.body.prepend(glow);
+    document.body.prepend(canvas);
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let ripples = [];
+    let animationFrame = null;
+    let isVisible = !document.hidden;
+
+    const pointer = {
+      x: -1000,
+      y: -1000,
+      active: false,
+      isTouch: false
+    };
+
+    const isMobile = () =>
+      window.matchMedia("(max-width: 768px)").matches;
+
+    const particleCount = () =>
+      isMobile() ? 24 : 48;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = particleCount();
+
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        radius: Math.random() * 1.3 + 0.6
+      }));
+
+      drawFrame(0);
     }
 
-    // Moon
-    const moon = document.createElement("div");
-    moon.className = "cosmic-moon";
-    scene.appendChild(moon);
+    function addRipple(x, y) {
+      if (reducedMotion) return;
 
-    // Black hole
-    const blackhole = document.createElement("div");
-    blackhole.className = "cosmic-blackhole";
-    scene.appendChild(blackhole);
+      if (ripples.length >= 5) {
+        ripples.shift();
+      }
 
-    // Shooting star — omitted for reduced-motion users
-    if (!prefersReducedMotion) {
-      const shootingStar = document.createElement("div");
-      shootingStar.className = "cosmic-shooting-star";
-      scene.appendChild(shootingStar);
+      ripples.push({
+        x,
+        y,
+        radius: 3,
+        opacity: 0.65
+      });
     }
 
-    document.body.prepend(scene);
+    function drawFrame(delta) {
+      ctx.clearRect(0, 0, width, height);
+
+      const step = Math.min(delta / 16.67 || 1, 2);
+      const connectionDistance = isMobile() ? 85 : 115;
+      const interactionRadius = isMobile() ? 95 : 135;
+
+      // Move and draw particles
+      particles.forEach((particle) => {
+
+        if (pointer.active) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < interactionRadius && distance > 0) {
+            const force = (interactionRadius - distance) /
+              interactionRadius;
+
+            particle.vx += (dx / distance) * force * 0.055;
+            particle.vy += (dy / distance) * force * 0.055;
+          }
+        }
+
+        particle.x += particle.vx * step;
+        particle.y += particle.vy * step;
+
+        particle.vx *= 0.992;
+        particle.vy *= 0.992;
+
+        if (particle.x < -5) particle.x = width + 5;
+        if (particle.x > width + 5) particle.x = -5;
+        if (particle.y < -5) particle.y = height + 5;
+        if (particle.y > height + 5) particle.y = -5;
+
+        ctx.beginPath();
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = "rgba(145, 175, 255, 0.65)";
+        ctx.fill();
+      });
+
+      // Connect nearby particles
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < connectionDistance) {
+            const opacity = (1 - distance / connectionDistance) * 0.16;
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(112, 139, 255, ${opacity})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw touch and click ripples
+      ripples = ripples.filter((ripple) => ripple.opacity > 0.015);
+
+      ripples.forEach((ripple) => {
+        ctx.beginPath();
+        ctx.arc(
+          ripple.x,
+          ripple.y,
+          ripple.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.strokeStyle =
+          `rgba(126, 155, 255, ${ripple.opacity})`;
+
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (!reducedMotion) {
+          ripple.radius += 1.6 * step;
+          ripple.opacity *= Math.pow(0.965, step);
+        }
+      });
+    }
+
+    let lastFrame = 0;
+
+    function animate(timestamp) {
+      if (!isVisible) {
+        animationFrame = null;
+        return;
+      }
+
+      const delta = lastFrame ? timestamp - lastFrame : 16.67;
+      lastFrame = timestamp;
+
+      drawFrame(delta);
+
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (reducedMotion || !isVisible || animationFrame !== null) {
+        return;
+      }
+
+      lastFrame = 0;
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    }
+
+    function updatePointer(event) {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+      pointer.isTouch = event.pointerType === "touch";
+
+      glow.style.transform =
+        `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+
+      glow.classList.add("is-active");
+
+      if (!reducedMotion) startAnimation();
+    }
+
+    canvas.addEventListener("pointermove", updatePointer, {
+      passive: true
+    });
+
+    document.addEventListener("pointermove", updatePointer, {
+      passive: true
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      addRipple(event.clientX, event.clientY);
+
+      if (!reducedMotion) startAnimation();
+    }, { passive: true });
+
+    document.addEventListener("pointerup", () => {
+      pointer.active = false;
+      glow.classList.remove("is-active");
+    }, { passive: true });
+
+    document.addEventListener("pointercancel", () => {
+      pointer.active = false;
+      glow.classList.remove("is-active");
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") {
+        pointer.active = false;
+        glow.classList.remove("is-active");
+      }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      isVisible = !document.hidden;
+
+      if (isVisible) {
+        if (reducedMotion) {
+          drawFrame(0);
+        } else {
+          startAnimation();
+        }
+      } else {
+        stopAnimation();
+      }
+    });
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+
+        if (!reducedMotion) startAnimation();
+      }, 120);
+    }, { passive: true });
+
+    resizeCanvas();
+
+    if (reducedMotion) {
+      drawFrame(0);
+    } else {
+      startAnimation();
+    }
 
   })();
+
 
 
   // ==========================================
