@@ -1,1291 +1,599 @@
 
-document.documentElement.classList.add("js");
+/* =====================================================
+   SITANSHU MAURYA — SITEWIDE ENHANCEMENTS
+   Performance • Visitor Counter • Mobile Layout
+   Carousel Integration
+===================================================== */
 
-// ============================================
-// SITANSHU MAURYA — WEBSITE
-// Shared interactions for all pages
-// ============================================
+(() => {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+  function initializeSite() {
 
-  // ==========================================
-  // MOBILE NAVIGATION
-  // ==========================================
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuToggle && navLinks) {
-
-    function closeMenu() {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    // Prevent duplicate initialization
+    if (document.documentElement.dataset.siteInitialized === "true") {
+      return;
     }
 
-    function toggleMenu() {
-      const isOpen = navLinks.classList.toggle("open");
+    document.documentElement.dataset.siteInitialized = "true";
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-    }
+    /* =====================================================
+       1. LOAD SHARED STYLESHEETS
+    ===================================================== */
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-controls", "navLinks");
+    const addStylesheet = (href, selector) => {
+      if (document.querySelector(selector)) return;
 
-    menuToggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-      toggleMenu();
-    });
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.dataset.sharedStyle = "true";
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
+      document.head.appendChild(link);
+    };
 
-    document.addEventListener("click", (event) => {
-      if (
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 768) {
-        closeMenu();
-      }
-    });
-  }
-
-
-  // ==========================================
-  // CURRENT PAGE NAVIGATION
-  // ==========================================
-
-  const currentPath = window.location.pathname
-    .replace(/\/+$/, "")
-    .split("/")
-    .pop()
-    .toLowerCase();
-
-  const currentPage = !currentPath || !currentPath.includes(".")
-    ? "index.html"
-    : currentPath;
-
-  document.querySelectorAll(".nav-link").forEach((link) => {
-    const href = link.getAttribute("href");
-
-    if (!href || href.startsWith("#")) return;
-
-    try {
-      const linkPath = new URL(href, window.location.href)
-        .pathname
-        .replace(/\/+$/, "")
-        .split("/")
-        .pop()
-        .toLowerCase();
-
-      if (linkPath === currentPage) {
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.classList.remove("active");
-        link.removeAttribute("aria-current");
-      }
-    } catch (error) {
-      console.warn("Navigation link could not be checked:", href);
-    }
-  });
-
-
-  // ==========================================
-  // DARK / LIGHT THEME
-  // Works with #themeToggle or [data-theme-toggle]
-  // ==========================================
-
-  const themeToggle =
-    document.getElementById("themeToggle") ||
-    document.querySelector("[data-theme-toggle]");
-
-  const root = document.documentElement;
-
-  function applyTheme(theme) {
-    const selectedTheme = theme === "light" ? "light" : "dark";
-
-    root.setAttribute("data-theme", selectedTheme);
-    root.classList.toggle("light-theme", selectedTheme === "light");
-
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        selectedTheme === "dark"
-          ? "Switch to light theme"
-          : "Switch to dark theme"
-      );
-
-      themeToggle.setAttribute("aria-pressed", String(selectedTheme === "light"));
-    }
-  }
-
-  let savedTheme = "dark";
-
-  try {
-    savedTheme = localStorage.getItem("sitanshu-theme") || "dark";
-  } catch (error) {
-    // Continue with the default theme if storage is unavailable.
-  }
-
-  applyTheme(savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const nextTheme =
-        root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-
-      applyTheme(nextTheme);
-
-      try {
-        localStorage.setItem("sitanshu-theme", nextTheme);
-      } catch (error) {
-        console.warn("Theme preference could not be saved.");
-      }
-    });
-  }
-
-
-  // ==========================================
-  // PROJECT CATEGORY FILTERS
-  // ==========================================
-
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
-
-  if (filterButtons.length && projectCards.length) {
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const selectedFilter = button.dataset.filter || "all";
-
-        filterButtons.forEach((item) => {
-          item.classList.remove("active");
-          item.setAttribute("aria-pressed", "false");
-        });
-
-        button.classList.add("active");
-        button.setAttribute("aria-pressed", "true");
-
-        projectCards.forEach((card) => {
-          const matches =
-            selectedFilter === "all" ||
-            card.dataset.category === selectedFilter;
-
-          card.classList.toggle("hidden", !matches);
-        });
-      });
-    });
-  }
-
-
-  // ==========================================
-  // THOUGHTS PAGE — DAILY THOUGHT
-  // ==========================================
-
-  const dailyThought = document.getElementById("dailyThought");
-
-  if (dailyThought) {
-    const thoughts = [
-      "Every question is an invitation to see the world a little differently.",
-      "Learning begins when we become comfortable with not knowing.",
-      "Sometimes the smallest observations lead to the biggest questions.",
-      "A different perspective can change the meaning of an entire experience.",
-      "The world is full of details we notice only when we slow down.",
-      "Understanding something deeply often begins with questioning it.",
-      "There is always more to discover beyond what we already know."
-    ];
-
-    const dayNumber = Math.floor(Date.now() / 86400000);
-    const thoughtIndex = dayNumber % thoughts.length;
-
-    dailyThought.textContent = thoughts[thoughtIndex];
-  }
-
-
-  // ==========================================
-  // THOUGHTS PAGE — SEARCH AND FILTERS
-  // ==========================================
-
-  const articleSearch = document.getElementById("articleSearch");
-  const topicCards = document.querySelectorAll(".thought-topic-card");
-  const categoryButtons = document.querySelectorAll(".thought-filter");
-  const searchEmpty = document.getElementById("searchEmpty");
-
-  let selectedCategory = "all";
-
-  function filterThoughtTopics() {
-    if (!topicCards.length) return;
-
-    const query = articleSearch
-      ? articleSearch.value.toLowerCase().trim()
-      : "";
-
-    let visibleCount = 0;
-
-    topicCards.forEach((card) => {
-      const category = card.dataset.category || "";
-
-      const searchableText = (
-        (card.dataset.title || "") + " " + card.textContent
-      ).toLowerCase();
-
-      const matchesCategory =
-        selectedCategory === "all" ||
-        category === selectedCategory;
-
-      const matchesSearch = searchableText.includes(query);
-      const isVisible = matchesCategory && matchesSearch;
-
-      card.classList.toggle("hidden", !isVisible);
-
-      if (isVisible) visibleCount++;
-    });
-
-    if (searchEmpty) {
-      searchEmpty.hidden = visibleCount !== 0;
-    }
-  }
-
-  if (articleSearch) {
-    articleSearch.addEventListener("input", filterThoughtTopics);
-  }
-
-  categoryButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category || "all";
-
-      categoryButtons.forEach((item) => {
-        const isActive = item === button;
-
-        item.classList.toggle("active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-
-      filterThoughtTopics();
-    });
-  });
-
-  filterThoughtTopics();
-
-
-  // ==========================================
-  // REVEAL ANIMATIONS
-  // ==========================================
-
-  const revealElements = document.querySelectorAll(".reveal");
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (
-    "IntersectionObserver" in window &&
-    !prefersReducedMotion
-  ) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
+    addStylesheet(
+      "css/style.css?v=cosmic-refinement-5",
+      'link[href^="css/style.css"]'
     );
 
-    revealElements.forEach((element) => {
-      revealObserver.observe(element);
-    });
-  } else {
-    revealElements.forEach((element) => {
-      element.classList.add("visible");
-    });
-  }
+    addStylesheet(
+      "css/cosmic-enhancements.css?v=4",
+      'link[href^="css/cosmic-enhancements.css"]'
+    );
+
+    if (
+      document.querySelector(
+        ".hero-visual .portrait-card"
+      )
+    ) {
+      addStylesheet(
+        "css/profile-aurora.css?v=3",
+        'link[href^="css/profile-aurora.css"]'
+      );
+    }
 
 
-  // ==========================================
-  // CURRENT YEAR
-  // ==========================================
+    /* =====================================================
+       2. CAROUSEL ENHANCEMENT
+    ===================================================== */
 
-  const currentYear = document.getElementById("currentYear");
+    const hasCarousel = document.querySelector(
+      ".project-grid.project-carousel, .group .grid"
+    );
 
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+    if (
+      hasCarousel &&
+      !document.querySelector(
+        'script[data-carousel-enhancement]'
+      )
+    ) {
+      const script = document.createElement("script");
 
+      script.src = "js/carousels.js";
+      script.defer = true;
+      script.dataset.carouselEnhancement = "true";
 
-  // ==========================================
-  // CREATIVE PORTFOLIO FILTERS
-  // ==========================================
-
-  const portfolioFilters =
-    document.querySelectorAll(".portfolio-filter");
-
-  const creativeProjects =
-    document.querySelectorAll(".creative-project");
-
-  if (portfolioFilters.length && creativeProjects.length) {
-    portfolioFilters.forEach((button) => {
-      button.addEventListener("click", () => {
-        const selectedCategory = button.dataset.filter || "all";
-
-        portfolioFilters.forEach((filter) => {
-          filter.classList.remove("active");
-          filter.setAttribute("aria-pressed", "false");
-        });
-
-        button.classList.add("active");
-        button.setAttribute("aria-pressed", "true");
-
-        creativeProjects.forEach((project) => {
-          const matches =
-            selectedCategory === "all" ||
-            project.dataset.category === selectedCategory;
-
-          project.classList.toggle("hidden", !matches);
-        });
-      });
-    });
-  }
+      document.head.appendChild(script);
+    }
 
 
-  // ==========================================
-  // PROJECT DETAILS — ONLY ONE OPEN AT A TIME
-  // ==========================================
+    /* =====================================================
+       3. GLOBAL IMAGE OPTIMIZATION
+    ===================================================== */
 
-  document.querySelectorAll(".project-details").forEach((details) => {
-    details.addEventListener("toggle", () => {
-      if (!details.open) return;
+    document.querySelectorAll("img").forEach((img, index) => {
 
-      document.querySelectorAll(".project-details").forEach((other) => {
-        if (other !== details) {
-          other.open = false;
-        }
-      });
-    });
-  });
+      img.decoding = "async";
 
-
-  // ==========================================
-  // CONTACT FORM — EMAIL APP HANDOFF
-  // ==========================================
-
-  const contactForm = document.getElementById("contactForm");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!contactForm.reportValidity()) return;
-
-      const name =
-        document.getElementById("senderName")?.value.trim() || "";
-
-      const senderEmail =
-        document.getElementById("senderEmail")?.value.trim() || "";
-
-      const subject =
-        document.getElementById("messageSubject")?.value || "";
-
-      const message =
-        document.getElementById("senderMessage")?.value.trim() || "";
-
-      const status =
-        document.getElementById("contactFormStatus");
-
-      const emailSubject = `Website enquiry: ${subject}`;
-
-      const emailBody = [
-        "Hello Sitanshu,",
-        "",
-        message,
-        "",
-        "--------------------------",
-        `Name: ${name}`,
-        `Reply email: ${senderEmail}`,
-        `Topic: ${subject}`,
-        "",
-        "Sent through your portfolio website."
-      ].join("\n");
-
-      const mailtoLink =
-        "mailto:sitanshumaurya463@gmail.com" +
-        `?subject=${encodeURIComponent(emailSubject)}` +
-        `&body=${encodeURIComponent(emailBody)}`;
-
-      if (status) {
-        status.textContent =
-          "Opening your email app. Review the message and press Send there.";
+      // Keep the first two images eager.
+      // Load remaining images when needed.
+      if (
+        index > 1 &&
+        !img.hasAttribute("loading")
+      ) {
+        img.loading = "lazy";
       }
 
-      window.location.href = mailtoLink;
     });
-  }
 
 
-  // ==========================================
-  // UNIQUE VISITORS COUNTER — SUPABASE
-  // ==========================================
+    /* =====================================================
+       4. PAUSE ANIMATIONS WHEN TAB IS HIDDEN
+    ===================================================== */
 
-  (async function updateVisitorCounter() {
+    const updateVisibility = () => {
+      document.documentElement.classList.toggle(
+        "page-hidden",
+        document.hidden
+      );
+    };
 
-    const SUPABASE_URL =
-      "https://bbyutzjshczlbroshfrp.supabase.co";
+    document.addEventListener(
+      "visibilitychange",
+      updateVisibility
+    );
 
-    const SUPABASE_KEY =
-      "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
+    updateVisibility();
 
-    const countElement =
-      document.getElementById("uniqueVisitorCount");
 
-    if (!countElement) return;
+    /* =====================================================
+       5. RESIZE OPTIMIZATION
+    ===================================================== */
 
-    countElement.style.cursor = "pointer";
-    countElement.setAttribute("role", "button");
-    countElement.setAttribute("tabindex", "0");
-    countElement.setAttribute("aria-label", "Visitor count");
+    let resizeTimer;
 
-    let thankYouMessage =
-      document.getElementById("visitorThankYou");
+    window.addEventListener(
+      "resize",
+      () => {
 
-    if (!thankYouMessage) {
-      thankYouMessage = document.createElement("div");
-      thankYouMessage.id = "visitorThankYou";
+        document.documentElement.classList.add(
+          "resizing"
+        );
 
-      thankYouMessage.textContent =
-        "✨ You made this little corner of the internet brighter. Thank you for visiting! 💙";
+        clearTimeout(resizeTimer);
 
-      thankYouMessage.style.cssText = `
-        display: none;
-        margin-top: 10px;
-        padding: 10px 14px;
-        border-radius: 12px;
-        background: var(--surface-soft);
-        color: var(--text);
-        font-size: 14px;
-        text-align: center;
-        animation: fadeIn 0.3s ease;
+        resizeTimer = setTimeout(() => {
+
+          document.documentElement.classList.remove(
+            "resizing"
+          );
+
+        }, 180);
+
+      },
+      { passive: true }
+    );
+
+
+    /* =====================================================
+       6. PERFORMANCE CSS
+    ===================================================== */
+
+    if (!document.getElementById("site-performance-styles")) {
+
+      const performanceStyles = document.createElement("style");
+
+      performanceStyles.id = "site-performance-styles";
+
+      performanceStyles.textContent = `
+
+        /* Pause animations in background tabs */
+
+        .page-hidden *,
+        .page-hidden *::before,
+        .page-hidden *::after {
+          animation-play-state: paused !important;
+        }
+
+        /* Avoid transition calculations while resizing */
+
+        .resizing *,
+        .resizing *::before,
+        .resizing *::after {
+          transition: none !important;
+        }
+
+        /* Keep decorative effects non-interactive */
+
+        #cosmicCanvas,
+        .cosmic-magnetic-glow {
+          pointer-events: none !important;
+        }
+
       `;
 
-      countElement.insertAdjacentElement("afterend", thankYouMessage);
+      document.head.appendChild(performanceStyles);
+
     }
 
-    function toggleThankYou() {
-      const isHidden = thankYouMessage.style.display === "none";
 
-      thankYouMessage.style.display = isHidden ? "block" : "none";
-    }
+    /* =====================================================
+       7. HOMEPAGE VISITOR COUNTER
+    ===================================================== */
 
-    countElement.addEventListener("click", toggleThankYou);
+    const hero = document.querySelector(".hero#home");
 
-    countElement.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleThankYou();
+    // Other pages do not need the homepage counter.
+    if (!hero) return;
+
+    // Do not inject the counter twice.
+    if (hero.querySelector(".hero-visitor-counter")) return;
+
+
+    /* =====================================================
+       8. RESPONSIVE VISITOR COUNTER STYLES
+    ===================================================== */
+
+    const mobileStyles = document.createElement("style");
+
+    mobileStyles.id = "visitor-counter-styles";
+
+    mobileStyles.textContent = `
+
+      .hero-visitor-counter {
+        position: absolute;
+        z-index: 5;
+        top: 24px;
+        right: max(5%, calc((100% - 1180px) / 2));
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        width: 220px;
+        min-height: 56px;
+        padding: 6px 18px;
+
+        border: 1px solid rgba(49,217,231,.8);
+        border-radius: 999px;
+
+        background: rgba(14,22,47,.82);
+        color: #f4f7ff;
+
+        text-align: center;
+
+        box-shadow: 0 0 16px rgba(49,217,231,.08);
       }
-    });
 
-    function createVisitorUUID() {
-      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"
-        .replace(/[xy]/g, (character) => {
-          const random = Math.random() * 16 | 0;
+      .hero-visitor-counter-label {
+        color: #67dce8;
+        font: 700 10px Georgia,serif;
+        letter-spacing: .12em;
+      }
 
-          const value =
-            character === "x"
-              ? random
-              : (random & 3 | 8);
+      .hero-visitor-counter-number {
+        margin-top: 2px;
+        font-size: 17px;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
 
-          return value.toString(16);
-        });
-    }
+      @media(max-width:700px) {
 
-    try {
-      let visitorId = null;
+        .hero {
+          min-height: 0;
+          padding: 0 0 48px !important;
+          align-items: flex-start;
+        }
+
+        .hero-grid {
+          display: flex !important;
+          flex-direction: column;
+          gap: 0 !important;
+        }
+
+        .hero-visitor-counter {
+          top: 18px;
+          right: 6%;
+          width: 220px;
+          min-height: 54px;
+        }
+
+        .hero-visual {
+          order: -1;
+          width: 100%;
+          min-height: clamp(520px,140vw,700px);
+          margin-top: 66px;
+        }
+
+        .hero-visual .portrait-card {
+          width: min(88%,440px);
+          height: clamp(330px,90vw,490px);
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .hero-visual .portrait-card img {
+          object-fit: contain;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+        }
+
+        .hero-visual .portrait-note {
+          right: 0;
+          bottom: 0;
+          left: 0;
+          min-width: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+          text-align: center;
+          font-size: clamp(16px,4vw,20px);
+        }
+
+        .hero-visual .portrait-note span {
+          margin-top: 6px;
+          font-size: clamp(22px,6vw,30px);
+        }
+
+        .hero-copy {
+          order: 1;
+          width: 100%;
+          max-width: none;
+          padding-top: 34px;
+          text-align: center;
+        }
+
+        .hero-copy .eyebrow {
+          justify-content: center;
+          font-size: clamp(10px,3vw,13px);
+        }
+
+        .hero h1 {
+          font-size: clamp(52px,13vw,78px);
+        }
+
+        .hero-description {
+          max-width: 560px;
+          margin-inline: auto;
+          font-size: clamp(16px,4.2vw,20px);
+          line-height: 1.8;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          gap: 22px;
+          margin-top: 30px;
+        }
+
+        .hero-actions .pill-btn {
+          width: min(82%,360px);
+          min-height: 64px;
+          background: #fff;
+          border-color: #fff;
+          color: #091126;
+        }
+
+        .hero-actions .pill-btn span {
+          display: none;
+        }
+
+        .hero-actions .text-link {
+          border: 0;
+          color: #f4f7ff;
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(mobileStyles);
+
+
+    /* =====================================================
+       9. CREATE VISITOR COUNTER
+    ===================================================== */
+
+    const counter = document.createElement("div");
+
+    counter.className = "hero-visitor-counter";
+
+    counter.setAttribute(
+      "aria-label",
+      "Live unique visitor counter"
+    );
+
+    counter.innerHTML = `
+      <span class="hero-visitor-counter-label">
+        VISITOR COUNTER
+      </span>
+
+      <span
+        class="hero-visitor-counter-number"
+        id="uniqueVisitorCount"
+        aria-live="polite"
+      >…</span>
+    `;
+
+    hero.appendChild(counter);
+
+
+    /* =====================================================
+       10. SUPABASE VISITOR COUNTER
+    ===================================================== */
+
+    const updateVisitorCount = async () => {
+
+      const countElement = counter.querySelector(
+        "#uniqueVisitorCount"
+      );
+
+      const supabaseUrl =
+        "https://bbyutzjshczlbroshfrp.supabase.co";
+
+      const supabaseKey =
+        "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
 
       try {
-        visitorId = localStorage.getItem("sitanshu_visitor_uuid");
-      } catch (storageError) {
-        console.warn("Local storage is unavailable.");
-      }
 
-      const uuidPattern =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        let visitorId = localStorage.getItem(
+          "sitanshu_visitor_uuid"
+        );
 
-      if (!visitorId || !uuidPattern.test(visitorId)) {
-        visitorId = createVisitorUUID();
+        const validId =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-        try {
-          localStorage.setItem("sitanshu_visitor_uuid", visitorId);
-        } catch (storageError) {
-          console.warn("Visitor ID could not be saved.");
+        if (!visitorId || !validId.test(visitorId)) {
+
+          visitorId = crypto.randomUUID();
+
+          localStorage.setItem(
+            "sitanshu_visitor_uuid",
+            visitorId
+          );
+
         }
-      }
 
-      const headers = {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${SUPABASE_KEY}`
-      };
+        const headers = {
+          "Content-Type": "application/json",
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`
+        };
 
-      const registerResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/rpc/register_unique_visitor`,
-        {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            p_visitor_id: visitorId
-          })
+
+        // Register unique visitor
+
+        const registered = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/register_unique_visitor`,
+          {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              p_visitor_id: visitorId
+            }),
+            cache: "no-store"
+          }
+        );
+
+        if (!registered.ok) {
+          throw new Error("Could not register visitor");
         }
-      );
 
-      if (!registerResponse.ok) {
-        throw new Error("Visitor registration failed.");
-      }
 
-      const countResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/rpc/get_unique_visitor_count`,
-        {
-          method: "POST",
-          headers,
-          body: "{}"
+        // Fetch total visitor count
+
+        const response = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/get_unique_visitor_count`,
+          {
+            method: "POST",
+            headers,
+            body: "{}",
+            cache: "no-store"
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Could not load visitor count");
         }
-      );
 
-      if (!countResponse.ok) {
-        throw new Error("Could not retrieve visitor count.");
+        const total = Number(await response.json());
+
+        if (!Number.isFinite(total)) {
+          throw new Error("Invalid visitor count");
+        }
+
+        countElement.textContent = String(total).padStart(6, "0");
+
+      } catch (error) {
+
+        console.error(
+          "Visitor counter error:",
+          error
+        );
+
+        countElement.textContent = "—";
+
       }
 
-      const total = Number(await countResponse.json());
-
-      if (!Number.isFinite(total)) {
-        throw new Error("Invalid visitor count.");
-      }
-
-      countElement.textContent = total.toLocaleString("en-IN");
-
-    } catch (error) {
-      console.error("Visitor Counter Error:", error);
-      countElement.textContent = "--";
-    }
-
-  })();
-
-
-  
-  // ==========================================
-  // INTERACTIVE COSMIC UNIVERSE
-  // Particles + Touch Ripples + Magnetic Glow
-  // ==========================================
-
-  (function createInteractiveCosmos() {
-    if (document.getElementById("cosmicCanvas")) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const canvas = document.createElement("canvas");
-    canvas.id = "cosmicCanvas";
-    canvas.setAttribute("aria-hidden", "true");
-
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
-
-    const glow = document.createElement("div");
-    glow.className = "cosmic-magnetic-glow";
-    glow.setAttribute("aria-hidden", "true");
-
-    document.body.prepend(glow);
-    document.body.prepend(canvas);
-
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    let ripples = [];
-    let animationFrame = null;
-    let isVisible = !document.hidden;
-
-    const pointer = {
-      x: -1000,
-      y: -1000,
-      active: false,
-      isTouch: false
     };
 
-    const isMobile = () =>
-      window.matchMedia("(max-width: 768px)").matches;
+    updateVisitorCount();
 
-    const particleCount = () =>
-  isMobile() ? 32 : 60;
+  }
 
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
-      width = window.innerWidth;
-      height = window.innerHeight;
+  /* =====================================================
+     11. SAFE INITIALIZATION
+  ===================================================== */
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+  if (document.readyState === "loading") {
 
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeSite,
+      { once: true }
+    );
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  } else {
 
-      const count = particleCount();
+    initializeSite();
 
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        radius: Math.random() * 1.3 + 0.6
-      }));
+  }
 
-      drawFrame(0);
-    }
+})();
+         
+/* =====================================
+   MAGNETIC GLOW — ALL PAGES
+===================================== */
+(() => {
+  if (window.magneticGlowInitialized) return;
+  window.magneticGlowInitialized = true;
 
-    function addRipple(x, y) {
-      if (reducedMotion) return;
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
 
-      if (ripples.length >= 5) {
-        ripples.shift();
-      }
-
-      ripples.push({
-        x,
-        y,
-        radius: 3,
-        opacity: 0.65
-      });
-    }
-
-    function drawFrame(delta) {
-      ctx.clearRect(0, 0, width, height);
-
-      const step = Math.min(delta / 16.67 || 1, 2);
-      const connectionDistance = isMobile() ? 85 : 115;
-      const interactionRadius = isMobile() ? 95 : 135;
-
-      // Move and draw particles
-      particles.forEach((particle) => {
-
-        if (pointer.active) {
-          const dx = particle.x - pointer.x;
-          const dy = particle.y - pointer.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < interactionRadius && distance > 0) {
-            const force = (interactionRadius - distance) /
-              interactionRadius;
-
-            particle.vx += (dx / distance) * force * 0.055;
-            particle.vy += (dy / distance) * force * 0.055;
-          }
-        }
-
-        particle.x += particle.vx * step;
-        particle.y += particle.vy * step;
-
-        particle.vx *= 0.992;
-        particle.vy *= 0.992;
-
-        if (particle.x < -5) particle.x = width + 5;
-        if (particle.x > width + 5) particle.x = -5;
-        if (particle.y < -5) particle.y = height + 5;
-        if (particle.y > height + 5) particle.y = -5;
-
-        ctx.beginPath();
-        ctx.arc(
-          particle.x,
-          particle.y,
-          particle.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fillStyle = "rgba(145, 175, 255, 0.65)";
-        ctx.fill();
-      });
-
-      // Connect nearby particles
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < connectionDistance) {
-            const opacity = (1 - distance / connectionDistance) * 0.16;
-
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(112, 139, 255, ${opacity})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw touch and click ripples
-      ripples = ripples.filter((ripple) => ripple.opacity > 0.015);
-
-      ripples.forEach((ripple) => {
-        ctx.beginPath();
-        ctx.arc(
-          ripple.x,
-          ripple.y,
-          ripple.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.strokeStyle =
-          `rgba(126, 155, 255, ${ripple.opacity})`;
-
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        if (!reducedMotion) {
-          ripple.radius += 1.6 * step;
-          ripple.opacity *= Math.pow(0.965, step);
-        }
-      });
-    }
-
-    let lastFrame = 0;
-
-    function animate(timestamp) {
-      if (!isVisible) {
-        animationFrame = null;
-        return;
-      }
-
-      const delta = lastFrame ? timestamp - lastFrame : 16.67;
-      lastFrame = timestamp;
-
-      drawFrame(delta);
-
-      animationFrame = requestAnimationFrame(animate);
-    }
-
-    function startAnimation() {
-      if (reducedMotion || !isVisible || animationFrame !== null) {
-        return;
-      }
-
-      lastFrame = 0;
-
-  // ==========================================
-  // INTERACTIVE COSMIC UNIVERSE
-  // Optimized particles + touch ripples + glow
-  // ==========================================
-
-  (function createInteractiveCosmos() {
-    if (document.getElementById("cosmicCanvas")) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const canvas = document.createElement("canvas");
-    canvas.id = "cosmicCanvas";
-    canvas.setAttribute("aria-hidden", "true");
-
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
+  function initMagneticGlow() {
+    if (document.querySelector(".magnetic-glow")) return;
 
     const glow = document.createElement("div");
-    glow.className = "cosmic-magnetic-glow";
+    glow.className = "magnetic-glow";
     glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
 
-    document.body.prepend(glow);
-    document.body.prepend(canvas);
+    let x = -300, y = -300;
+    let targetX = x, targetY = y;
+    let frame = null;
 
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    let ripples = [];
-    let animationFrame = null;
-    let visible = !document.hidden;
-    let lastFrame = 0;
-    let resizeTimer = null;
-
-    const pointer = {
-      x: -1000,
-      y: -1000,
-      active: false
-    };
-
-    const mobileQuery = window.matchMedia("(max-width: 768px)");
-
-    function getParticleCount() {
-      return mobileQuery.matches ? 22 : 42;
-    }
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-
-      width = window.innerWidth;
-      height = window.innerHeight;
-
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      particles = Array.from(
-        { length: getParticleCount() },
-        () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          radius: Math.random() * 1.2 + 0.6
-        })
-      );
-
-      drawFrame(16.67);
-    }
-
-    function addRipple(x, y) {
-      if (reducedMotion) return;
-
-      if (ripples.length >= 4) {
-        ripples.shift();
-      }
-
-      ripples.push({
-        x,
-        y,
-        radius: 3,
-        opacity: 0.65
-      });
-    }
-
-    function drawFrame(delta) {
-      ctx.clearRect(0, 0, width, height);
-
-      const step = Math.min(delta / 16.67, 2);
-      const connectionDistance = mobileQuery.matches ? 78 : 105;
-      const interactionRadius = mobileQuery.matches ? 85 : 120;
-
-      // Move and draw particles
-      for (const particle of particles) {
-        if (pointer.active) {
-          const dx = particle.x - pointer.x;
-          const dy = particle.y - pointer.y;
-          const distance = Math.hypot(dx, dy);
-
-          if (distance < interactionRadius && distance > 0) {
-            const force =
-              (interactionRadius - distance) / interactionRadius;
-
-            particle.vx += (dx / distance) * force * 0.045;
-            particle.vy += (dy / distance) * force * 0.045;
-          }
-        }
-
-        particle.x += particle.vx * step;
-        particle.y += particle.vy * step;
-
-        particle.vx *= 0.994;
-        particle.vy *= 0.994;
-
-        if (particle.x < -5) particle.x = width + 5;
-        if (particle.x > width + 5) particle.x = -5;
-        if (particle.y < -5) particle.y = height + 5;
-        if (particle.y > height + 5) particle.y = -5;
-
-        ctx.beginPath();
-        ctx.arc(
-          particle.x,
-          particle.y,
-          particle.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fillStyle = "rgba(145, 190, 255, 0.7)";
-        ctx.fill();
-      }
-
-      // Connect nearby particles
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distance = Math.hypot(dx, dy);
-
-          if (distance < connectionDistance) {
-            const opacity =
-              (1 - distance / connectionDistance) * 0.15;
-
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle =
-              `rgba(112, 139, 255, ${opacity})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Touch and click ripples
-      ripples = ripples.filter(
-        ripple => ripple.opacity > 0.015
-      );
-
-      for (const ripple of ripples) {
-        ctx.beginPath();
-        ctx.arc(
-          ripple.x,
-          ripple.y,
-          ripple.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.strokeStyle =
-          `rgba(126, 180, 255, ${ripple.opacity})`;
-
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ripple.radius += 1.5 * step;
-        ripple.opacity *= Math.pow(0.965, step);
-      }
-    }
-
-    function animate(timestamp) {
-      if (!visible) {
-        animationFrame = null;
-        return;
-      }
-
-      // Limit drawing to around 30 FPS
-      if (timestamp - lastFrame < 33) {
-        animationFrame = requestAnimationFrame(animate);
-        return;
-      }
-
-      const delta = lastFrame
-        ? timestamp - lastFrame
-        : 33;
-
-      lastFrame = timestamp;
-
-      drawFrame(delta);
-      animationFrame = requestAnimationFrame(animate);
-    }
-
-    function startAnimation() {
-      if (
-        reducedMotion ||
-        !visible ||
-        animationFrame !== null
-      ) return;
-
-      lastFrame = 0;
-      animationFrame = requestAnimationFrame(animate);
-    }
-
-    function stopAnimation() {
-      if (animationFrame !== null) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
-    }
-
-    function updatePointer(event) {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
+    function animate() {
+      x += (targetX - x) * 0.16;
+      y += (targetY - y) * 0.16;
 
       glow.style.transform =
-        `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
 
-      glow.classList.add("is-active");
-    }
-
-    // Pointer movement
-    document.addEventListener("pointermove", updatePointer, {
-      passive: true
-    });
-
-    // Touch and mouse interaction
-    document.addEventListener("pointerdown", event => {
-      updatePointer(event);
-      addRipple(event.clientX, event.clientY);
-      startAnimation();
-    }, { passive: true });
-
-    document.addEventListener("pointerup", () => {
-      pointer.active = false;
-      glow.classList.remove("is-active");
-    }, { passive: true });
-
-    document.addEventListener("pointercancel", () => {
-      pointer.active = false;
-      glow.classList.remove("is-active");
-    }, { passive: true });
-
-    document.addEventListener("pointerout", event => {
-      if (!event.relatedTarget) {
-        pointer.active = false;
-        glow.classList.remove("is-active");
-      }
-    }, { passive: true });
-
-    // Pause when the page is hidden
-    document.addEventListener("visibilitychange", () => {
-      visible = !document.hidden;
-
-      if (visible) {
-        if (reducedMotion) {
-          drawFrame(16.67);
-        } else {
-          startAnimation();
-        }
+      if (Math.abs(targetX - x) > 0.5 ||
+          Math.abs(targetY - y) > 0.5) {
+        frame = requestAnimationFrame(animate);
       } else {
-        stopAnimation();
+        frame = null;
       }
-    });
+    }
 
-    // Responsive resizing
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
+    function update(px, py) {
+      targetX = px;
+      targetY = py;
+      glow.classList.add("is-visible");
 
-      resizeTimer = setTimeout(() => {
-        resizeCanvas();
+      if (frame === null) {
+        frame = requestAnimationFrame(animate);
+      }
+    }
 
-        if (!reducedMotion) startAnimation();
-      }, 150);
+    window.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") {
+        update(e.clientX, e.clientY);
+      }
     }, { passive: true });
 
-    resizeCanvas();
-
-    if (!reducedMotion) {
-      startAnimation();
-    }
-
-  })();
-
-
-
-  // ==========================================
-  // PROJECT CAROUSEL NAVIGATION
-  // ==========================================
-
-  (function setupProjectCarousel() {
-
-    const carousel = document.querySelector(".project-carousel");
-    const previous = document.getElementById("projectPrev");
-    const next = document.getElementById("projectNext");
-    const counter = document.getElementById("projectCount");
-
-    if (!carousel) return;
-
-    const getVisibleProjects = () =>
-      [...carousel.querySelectorAll(".creative-project")]
-        .filter((card) => !card.classList.contains("hidden"));
-
-    function getClosestCardIndex() {
-      const cards = getVisibleProjects();
-
-      if (!cards.length) return -1;
-
-      const carouselRect = carousel.getBoundingClientRect();
-      const carouselCenter = carouselRect.left + carouselRect.width / 2;
-
-      let closestIndex = 0;
-      let closestDistance = Infinity;
-
-      cards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        const cardCenter = rect.left + rect.width / 2;
-        const distance = Math.abs(carouselCenter - cardCenter);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestIndex = index;
-        }
-      });
-
-      return closestIndex;
-    }
-
-    function updateCarousel() {
-      const cards = getVisibleProjects();
-
-      if (counter) {
-        if (!cards.length) {
-          counter.textContent = "00 / 00";
-        } else {
-          const index = Math.max(0, getClosestCardIndex());
-
-          counter.textContent =
-            String(index + 1).padStart(2, "0") +
-            " / " +
-            String(cards.length).padStart(2, "0");
-        }
-      }
-
-      const index = getClosestCardIndex();
-
-      if (previous) {
-        previous.disabled = index <= 0;
-      }
-
-      if (next) {
-        next.disabled = index < 0 || index >= getVisibleProjects().length - 1;
-      }
-    }
-
-    function getScrollAmount() {
-      const firstCard = getVisibleProjects()[0];
-
-      if (!firstCard) return 290;
-
-      const styles = window.getComputedStyle(carousel);
-      const gap =
-        parseFloat(styles.columnGap || styles.gap) || 0;
-
-      return firstCard.getBoundingClientRect().width + gap;
-    }
-
-    if (previous) {
-      previous.addEventListener("click", () => {
-        carousel.scrollBy({
-          left: -getScrollAmount(),
-          behavior: "smooth"
-        });
-      });
-    }
-
-    if (next) {
-      next.addEventListener("click", () => {
-        carousel.scrollBy({
-          left: getScrollAmount(),
-          behavior: "smooth"
-        });
-      });
-    }
-
-    carousel.addEventListener("scroll", updateCarousel, {
-      passive: true
-    });
-
-    window.addEventListener("resize", updateCarousel);
-
-    document.querySelectorAll(".portfolio-filter").forEach((button) => {
-      button.addEventListener("click", () => {
-        setTimeout(() => {
-          carousel.scrollTo({
-            left: 0,
-            behavior: prefersReducedMotion ? "auto" : "smooth"
-          });
-
-          updateCarousel();
-        }, 100);
-      });
-    });
-
-    updateCarousel();
-
-  })();
-
-
-  // ==========================================
-  // COSMIC PROJECT CAROUSEL — ACTIVE CARD
-  // ==========================================
-
-  (function setupActiveProjectCard() {
-
-    const carousel = document.querySelector(".project-carousel");
-
-    if (!carousel) return;
-
-    const getVisibleCards = () =>
-      [...carousel.querySelectorAll(".creative-project")]
-        .filter((card) => !card.classList.contains("hidden"));
-
-    function updateActiveCard() {
-      const visibleCards = getVisibleCards();
-
-      const carouselRect = carousel.getBoundingClientRect();
-      const center = carouselRect.left + carouselRect.width / 2;
-
-      let closestCard = null;
-      let closestDistance = Infinity;
-
-      visibleCards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const cardCenter = rect.left + rect.width / 2;
-        const distance = Math.abs(center - cardCenter);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestCard = card;
-        }
-      });
-
-      visibleCards.forEach((card) => {
-        card.classList.toggle("is-active", card === closestCard);
-      });
-    }
-
-    let ticking = false;
-
-    carousel.addEventListener("scroll", () => {
-      if (ticking) return;
-
-      window.requestAnimationFrame(() => {
-        updateActiveCard();
-        ticking = false;
-      });
-
-      ticking = true;
+    window.addEventListener("touchstart", e => {
+      const t = e.touches[0];
+      if (t) update(t.clientX, t.clientY);
     }, { passive: true });
 
-    document.querySelectorAll(".portfolio-filter").forEach((button) => {
-      button.addEventListener("click", () => {
-        setTimeout(updateActiveCard, 150);
-      });
+    window.addEventListener("touchmove", e => {
+      const t = e.touches[0];
+      if (t) update(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      glow.classList.remove("is-visible");
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMagneticGlow, {
+      once: true
     });
-
-    window.addEventListener("resize", updateActiveCard);
-
-    updateActiveCard();
-
-  })();
-
-});
+  } else {
+    initMagneticGlow();
+  }
+})();
