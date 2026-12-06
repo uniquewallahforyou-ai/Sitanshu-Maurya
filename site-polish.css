@@ -185,3 +185,39 @@ header.navbar .menu-toggle {
 }
 .tools-page .tools-carousel-controls button:disabled {opacity:.3;cursor:not-allowed}
 .tools-page .tools-carousel-status {margin-right:auto;color:rgba(207,229,255,.6);font-size:12px}
+
+
+/* Mobile viewport safety: horizontal rails scroll internally, never the page. */
+html, body { max-width:100%; overflow-x:clip; }
+.projects-page, .projects-page main, .projects-page .container,
+.projects-page .section, .projects-page .project-carousel-shell { min-width:0; max-width:100%; }
+.projects-page .project-grid {
+  width:100%; max-width:100%; box-sizing:border-box;
+  overscroll-behavior-x:contain; touch-action:pan-y pan-x;
+}
+.projects-page .project-grid .project-card { box-sizing:border-box; min-width:0; }
+.projects-page .project-art { height:clamp(155px,22vw,190px); }
+.projects-page .project-info { min-width:0; overflow-wrap:anywhere; }
+.projects-page .project-info p { overflow-wrap:anywhere; }
+
+/* Quantum Odyssey is a standalone featured project, never a carousel card. */
+.projects-page .quantum-featured-section {
+  position:relative; display:block; clear:both; width:100%; max-width:100%;
+  margin:clamp(30px,5vw,64px) 0 0; padding:clamp(26px,4vw,48px) 0;
+  overflow:hidden;
+}
+.projects-page .quantum-featured-section[hidden] { display:none!important; }
+.projects-page .quantum-featured-section .container { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
+.projects-page .quantum-featured-section .quantum-panel { width:100%; box-sizing:border-box; }
+@media(max-width:700px) {
+  .projects-page .project-grid { padding-inline:14px!important; scroll-padding-inline:14px; }
+  .projects-page .project-grid .project-card { flex-basis:min(84vw,350px)!important; width:min(84vw,350px); }
+  .projects-page .quantum-featured-section { padding:24px 0; }
+  .projects-page .quantum-featured-section .container { width:calc(100% - 28px); }
+  .projects-page .quantum-featured-section .quantum-panel {
+    grid-template-columns:minmax(0,1fr); gap:18px; padding:24px 18px; border-radius:22px;
+  }
+  .projects-page .quantum-featured-section .quantum-visual { min-height:250px; overflow:hidden; }
+  .projects-page .quantum-featured-section .q-orbit.one,
+  .projects-page .quantum-featured-section .q-orbit.two { max-width:85vw; }
+}
