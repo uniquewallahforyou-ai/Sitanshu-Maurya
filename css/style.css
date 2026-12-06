@@ -11,3 +11,170 @@
 .project-grid.project-carousel::-webkit-scrollbar{display:none}.project-grid.project-carousel>.project-card{flex:0 0 clamp(235px,24vw,270px);min-width:0;scroll-snap-align:center;transform:perspective(900px) rotateY(5deg) scale(.96);opacity:.83;transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .3s ease,border-color .3s ease;backface-visibility:hidden}.project-grid.project-carousel>.project-card:nth-child(even){transform:perspective(900px) rotateY(-5deg) scale(.96)}.project-grid.project-carousel>.project-card.is-active,.project-grid.project-carousel>.project-card:hover{z-index:2;transform:perspective(900px) rotateY(0) translateY(-3px) scale(1);opacity:1;border-color:rgba(113,231,255,.75);box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 18px rgba(49,188,255,.1)}.project-grid.project-carousel .project-art{height:132px}.project-grid.project-carousel .art-index{left:12px;top:10px;font-size:8px;letter-spacing:1px}.project-grid.project-carousel .art-symbol{font-size:42px}.project-grid.project-carousel .art-center h3{font-size:15px}.project-grid.project-carousel .project-info{padding:14px}.project-grid.project-carousel .tags{gap:5px;margin-bottom:8px}.project-grid.project-carousel .tags span{padding:4px 7px;font-size:10px}.project-grid.project-carousel .project-info>h3{margin:5px 0;font-size:17px}.project-grid.project-carousel .project-info>p{margin:7px 0 11px;font-size:12px;line-height:1.55}.project-grid.project-carousel .project-actions{gap:8px}.project-grid.project-carousel .project-link,.project-grid.project-carousel .status{font-size:11px}.project-grid.project-carousel .project-details{padding-top:10px;margin-top:10px}.project-carousel-controls,.tools-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px}.carousel-arrow,.tools-carousel-controls button{width:44px;height:44px;border:1px solid rgba(113,231,255,.4);border-radius:50%;color:#eafcff;background:rgba(8,20,48,.82);font-size:20px;cursor:pointer;transition:transform .2s,border-color .2s}.carousel-arrow:hover,.tools-carousel-controls button:hover{transform:translateY(-2px);border-color:var(--refine-cyan)}.carousel-hint{margin-right:auto;color:#9aabc9;font-size:12px}
 @media(max-width:700px){.project-grid.project-carousel{gap:10px;margin-inline:-5vw;padding:18px max(14px,calc((100vw - min(78vw,270px))/2)) 25px;scroll-padding-inline:14px}.project-grid.project-carousel>.project-card{flex-basis:min(78vw,270px)}.project-grid.project-carousel .project-art{height:125px}.project-carousel-controls .carousel-hint,.tools-carousel-controls .carousel-hint{display:none}.rating-criterion{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.portrait-card::before,.portrait-card::after,.portrait-aura::before,.portrait-aura::after,.orbit-dot{animation:none!important}.project-grid.project-carousel,.tools-card-carousel{scroll-behavior:auto}.project-grid.project-carousel>.project-card,.tools-card-carousel .tool-card,.rating-star,.rating-submit,.carousel-arrow,.tools-carousel-controls button{transition:none!important}}
+
+
+/* =========================================
+   COSMIC PORTFOLIO — CSS FIXES
+   Add this at the END of your main CSS file
+========================================= */
+
+/* Rating widget background visibility */
+.rating-widget {
+  isolation: isolate;
+}
+
+.rating-widget::before {
+  z-index: 0;
+}
+
+.rating-widget > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rating widget responsive layout */
+.rating-widget {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.rating-criterion {
+  min-width: 0;
+}
+
+.rating-stars {
+  flex-wrap: nowrap;
+}
+
+.rating-star {
+  flex: 0 0 auto;
+}
+
+/* Tools carousel — matches the updated tools.html */
+.tools-grid.tools-card-carousel {
+  display: flex !important;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 24px 5% 32px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.tools-grid.tools-card-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.tools-grid.tools-card-carousel > .tool-card {
+  flex: 0 0 clamp(235px, 24vw, 270px);
+  min-width: 0;
+  scroll-snap-align: center;
+  transform: perspective(900px) rotateY(4deg) scale(.96);
+  opacity: .86;
+  transition:
+    transform .35s ease,
+    opacity .3s ease,
+    border-color .3s ease;
+}
+
+.tools-grid.tools-card-carousel > .tool-card:nth-child(even) {
+  transform: perspective(900px) rotateY(-4deg) scale(.96);
+}
+
+.tools-grid.tools-card-carousel > .tool-card.is-active,
+.tools-grid.tools-card-carousel > .tool-card:hover {
+  transform: perspective(900px) rotateY(0) translateY(-3px) scale(1);
+  opacity: 1;
+  border-color: rgba(113,231,255,.75);
+}
+
+/* Make the existing Tools page cards responsive */
+.tools-grid:not(.tools-card-carousel) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tools-grid .tool-card {
+  min-width: 0;
+}
+
+/* Keep project carousel from breaking on small screens */
+.project-grid.project-carousel {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Portrait image and orbit safety */
+.portrait-card {
+  isolation: isolate;
+}
+
+.portrait-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons and interactive controls */
+.rating-star,
+.rating-submit,
+.carousel-arrow,
+.tools-carousel-controls button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .tools-grid:not(.tools-card-carousel) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .tools-grid:not(.tools-card-carousel) {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-grid.tools-card-carousel {
+    gap: 10px;
+    padding: 18px 11% 25px;
+  }
+
+  .tools-grid.tools-card-carousel > .tool-card {
+    flex-basis: 78%;
+  }
+
+  .project-grid.project-carousel > .project-card {
+    flex-basis: min(78vw, 270px);
+  }
+
+  .rating-widget {
+    padding: 20px 16px;
+  }
+
+  .rating-criterion {
+    gap: 10px;
+  }
+
+  .rating-summary {
+    flex-wrap: wrap;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
