@@ -520,3 +520,80 @@
 
 })();
          
+/* =====================================
+   MAGNETIC GLOW — ALL PAGES
+===================================== */
+(() => {
+  if (window.magneticGlowInitialized) return;
+  window.magneticGlowInitialized = true;
+
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
+
+  function initMagneticGlow() {
+    if (document.querySelector(".magnetic-glow")) return;
+
+    const glow = document.createElement("div");
+    glow.className = "magnetic-glow";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+
+    let x = -300, y = -300;
+    let targetX = x, targetY = y;
+    let frame = null;
+
+    function animate() {
+      x += (targetX - x) * 0.16;
+      y += (targetY - y) * 0.16;
+
+      glow.style.transform =
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+
+      if (Math.abs(targetX - x) > 0.5 ||
+          Math.abs(targetY - y) > 0.5) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        frame = null;
+      }
+    }
+
+    function update(px, py) {
+      targetX = px;
+      targetY = py;
+      glow.classList.add("is-visible");
+
+      if (frame === null) {
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    window.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") {
+        update(e.clientX, e.clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchstart", e => {
+      const t = e.touches[0];
+      if (t) update(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchmove", e => {
+      const t = e.touches[0];
+      if (t) update(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      glow.classList.remove("is-visible");
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMagneticGlow, {
+      once: true
+    });
+  } else {
+    initMagneticGlow();
+  }
+})();
