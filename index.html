@@ -50,6 +50,7 @@
       color: var(--text);
       font-family: 'Manrope', sans-serif;
       overflow-x: hidden;
+      isolation: isolate;
     }
 
     a {
@@ -67,15 +68,14 @@
       margin-inline: auto;
     }
 
-    /* COSMIC BACKGROUND */
+    /* STATIC COSMIC GRADIENT */
 
     .cosmic-backdrop {
       position: fixed;
-      z-index: -5;
+      z-index: -2;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-
       background:
         radial-gradient(ellipse at 75% 17%, rgba(50,126,198,.18), transparent 28%),
         radial-gradient(ellipse at 13% 39%, rgba(112,68,186,.17), transparent 31%),
@@ -83,84 +83,41 @@
         linear-gradient(145deg,#040716,#071329 52%,#050817);
     }
 
-    .cosmic-backdrop::before {
-      content: "";
-      position: absolute;
-      inset: -20%;
-      background:
-        radial-gradient(ellipse at 25% 28%,rgba(93,58,180,.16),transparent 19%),
-        radial-gradient(ellipse at 72% 45%,rgba(30,176,207,.12),transparent 20%),
-        radial-gradient(ellipse at 48% 78%,rgba(143,68,180,.12),transparent 24%);
-      filter: blur(35px);
-      animation: nebula 30s ease-in-out infinite alternate;
-    }
+    /* INTERACTIVE PARTICLE LAYER */
 
-    .cosmic-backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .5;
-      background-image:
-        radial-gradient(1px 1px at 8% 12%,#fff 98%,transparent),
-        radial-gradient(1px 1px at 17% 63%,#b9eaff 98%,transparent),
-        radial-gradient(2px 2px at 29% 32%,#fff 98%,transparent),
-        radial-gradient(1px 1px at 43% 82%,#fff 98%,transparent),
-        radial-gradient(1px 1px at 57% 17%,#c8baff 98%,transparent),
-        radial-gradient(2px 2px at 69% 58%,#fff 98%,transparent),
-        radial-gradient(1px 1px at 82% 26%,#bcefff 98%,transparent);
-      background-size: 380px 420px;
-      animation: stars 80s linear infinite;
-    }
-
-    @keyframes nebula {
-      to {
-        transform: translate(2%,-1.5%) scale(1.08);
-      }
-    }
-
-    @keyframes stars {
-      to {
-        background-position: 380px 840px;
-      }
-    }
-
-    .space-decor {
-      position: absolute;
+    #cosmicCanvas {
+      position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
+      display: block;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
     }
 
-    .space-moon {
-      position: absolute;
-      top: 13%;
-      right: 8%;
-      width: 39px;
-      height: 39px;
+    .cosmic-magnetic-glow {
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%,#fff9d9,#d6d7ef 42%,#777da9 72%,transparent 74%);
-      box-shadow: 0 0 28px rgba(210,220,255,.22);
-      animation: moon 13s ease-in-out infinite;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle,
+        rgba(49,217,231,.13) 0%,
+        rgba(112,95,220,.08) 35%,
+        transparent 72%
+      );
+      transform: translate3d(-1000px,-1000px,0);
+      transition: opacity .35s ease;
+      will-change: transform;
     }
 
-    .space-star {
-      position: absolute;
-      color: #d8faff;
-      text-shadow: 0 0 12px var(--cyan);
-      animation: twinkle 3s ease-in-out infinite;
-    }
-
-    .space-star.one { top: 21%; left: 7%; }
-    .space-star.two { top: 59%; right: 12%; animation-delay: -1s; }
-    .space-star.three { top: 83%; left: 21%; animation-delay: -2s; }
-
-    @keyframes moon {
-      50% { transform: translateY(12px); }
-    }
-
-    @keyframes twinkle {
-      50% { opacity: .35; transform: scale(.8); }
+    .cosmic-magnetic-glow.is-active {
+      opacity: 1;
     }
 
     /* HEADER */
@@ -172,6 +129,7 @@
       background: rgba(5,8,23,.88);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .navbar {
@@ -482,7 +440,7 @@
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 18px var(--cyan);
-      animation: moon 5s ease-in-out infinite;
+      animation: float 5s ease-in-out infinite;
     }
 
     .orbit-dot.one {
@@ -514,6 +472,14 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes float {
+      50% { transform: translateY(12px); }
+    }
+
+    @keyframes twinkle {
+      50% { opacity: .35; transform: scale(.8); }
     }
 
     /* DESTINATION LINKS */
@@ -717,9 +683,9 @@
         font-size: 32px;
       }
 
-      .space-moon {
-        width: 29px;
-        height: 29px;
+      .cosmic-magnetic-glow {
+        width: 230px;
+        height: 230px;
       }
     }
 
@@ -753,20 +719,19 @@
         opacity: 1;
         transform: none;
       }
+
+      .cosmic-magnetic-glow {
+        display: none;
+      }
     }
   </style>
+
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
   <div class="cosmic-backdrop" aria-hidden="true"></div>
-
-  <div class="space-decor" aria-hidden="true">
-    <span class="space-moon"></span>
-    <span class="space-star one">✦</span>
-    <span class="space-star two">✧</span>
-    <span class="space-star three">✦</span>
-  </div>
 
   <!-- HEADER -->
 
@@ -778,6 +743,8 @@
           src="assets/images/logo.jpg"
           alt="SM logo"
           class="brand-logo"
+          width="46"
+          height="46"
         >
         <span>Sitanshu <strong>Maurya.</strong></span>
       </a>
@@ -809,8 +776,6 @@
   <!-- MAIN -->
 
   <main>
-
-    <!-- HERO SECTION -->
 
     <section class="hero" id="home">
 
@@ -847,8 +812,6 @@
           </div>
 
         </div>
-
-        <!-- PROFILE IMAGE -->
 
         <div
           class="hero-visual"
@@ -911,10 +874,7 @@
 
         </a>
 
-        <a
-          class="destination-headline tools-destination"
-          href="tools.html"
-        >
+        <a class="destination-headline tools-destination" href="tools.html">
 
           <span class="eyebrow">
             UTILITY LAB
@@ -952,125 +912,12 @@
       </span>
 
       <span>
-        © <span id="year"></span> Sitanshu Maurya
+        © <span id="currentYear"></span> Sitanshu Maurya
       </span>
 
     </div>
 
   </footer>
-
-  <!-- JAVASCRIPT -->
-
-  <script>
-    (() => {
-
-      const menuButton = document.getElementById("menuToggle");
-      const navLinks = document.getElementById("navLinks");
-
-      // Mobile navigation
-
-      if (menuButton && navLinks) {
-
-        menuButton.addEventListener("click", () => {
-
-          const opened = navLinks.classList.toggle("open");
-
-          menuButton.setAttribute(
-            "aria-expanded",
-            String(opened)
-          );
-
-          menuButton.setAttribute(
-            "aria-label",
-            opened ? "Close navigation menu" : "Open navigation menu"
-          );
-
-        });
-
-        // Close menu after selecting a page
-
-        navLinks.querySelectorAll("a").forEach(link => {
-
-          link.addEventListener("click", () => {
-
-            navLinks.classList.remove("open");
-
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute(
-              "aria-label",
-              "Open navigation menu"
-            );
-
-          });
-
-        });
-
-        // Close menu when clicking outside
-
-        document.addEventListener("click", event => {
-
-          if (
-            !menuButton.contains(event.target) &&
-            !navLinks.contains(event.target)
-          ) {
-
-            navLinks.classList.remove("open");
-
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute(
-              "aria-label",
-              "Open navigation menu"
-            );
-
-          }
-
-        });
-
-      }
-
-      // Dynamic copyright year
-
-      const year = document.getElementById("year");
-
-      if (year) {
-        year.textContent = new Date().getFullYear();
-      }
-
-      // Desktop portrait tilt effect
-
-      const canTilt =
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (canTilt) {
-
-        document.querySelectorAll(".tilt-card").forEach(card => {
-
-          card.addEventListener("pointermove", event => {
-
-            const rect = card.getBoundingClientRect();
-
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-
-            card.style.transform =
-              `perspective(900px)
-               rotateX(${(.5-y)*13}deg)
-               rotateY(${(x-.5)*13}deg)
-               translateY(-4px)`;
-
-          });
-
-          card.addEventListener("pointerleave", () => {
-            card.style.transform = "";
-          });
-
-        });
-
-      }
-
-    })();
-  </script>
 
 </body>
 </html>
