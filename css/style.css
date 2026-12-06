@@ -178,29 +178,27 @@
     transition-duration: .01ms !important;
   }
 }
-
 /* ==========================================
-   INTERACTIVE COSMIC UNIVERSE
-   Lightweight background effects
+   INTERACTIVE COSMIC UNIVERSE — FIXED
 ========================================== */
 
-body {
-  isolation: isolate;
-}
-
-/* Particle canvas */
-
+/* Keep the canvas above the body background but
+   behind the actual website content. */
 #cosmicCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   display: block;
 }
 
-/* Magnetic glow */
+/* Keep website sections above the canvas without
+   changing their existing positioning. */
+body > *:not(#cosmicCanvas):not(.cosmic-magnetic-glow) {
+  isolation: isolate;
+}
 
 .cosmic-magnetic-glow {
   position: fixed;
@@ -210,44 +208,37 @@ body {
   height: 280px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 
   background: radial-gradient(
     circle,
-    rgba(91, 117, 255, 0.13) 0%,
-    rgba(112, 76, 220, 0.07) 35%,
+    rgba(49, 217, 231, 0.16) 0%,
+    rgba(112, 76, 220, 0.09) 38%,
     transparent 72%
   );
 
   opacity: 0;
   transform: translate3d(-1000px, -1000px, 0);
-  transition: opacity 0.3s ease;
+  transition: opacity .25s ease;
   will-change: transform;
 }
-
-/* Activate glow when pointer moves */
 
 .cosmic-magnetic-glow.is-active {
   opacity: 1;
 }
 
-/* Mobile optimization */
-
 @media (max-width: 768px) {
   .cosmic-magnetic-glow {
     width: 190px;
     height: 190px;
-
     background: radial-gradient(
       circle,
-      rgba(91, 117, 255, 0.11) 0%,
-      rgba(112, 76, 220, 0.05) 40%,
+      rgba(49, 217, 231, 0.13) 0%,
+      rgba(112, 76, 220, 0.06) 40%,
       transparent 72%
     );
   }
 }
-
-/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .cosmic-magnetic-glow {
