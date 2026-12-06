@@ -245,3 +245,28 @@ body > *:not(#cosmicCanvas):not(.cosmic-magnetic-glow) {
     display: none;
   }
 }
+/* GLOBAL TYPOGRAPHY */
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-title,
+.section-title {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+button,
+.nav-links a,
+.eyebrow,
+small,
+.label {
+    font-family: "DM Sans", sans-serif;
+}
