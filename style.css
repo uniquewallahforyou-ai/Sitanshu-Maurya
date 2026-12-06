@@ -112,3 +112,58 @@ main,
     display: none;
   }
 }
+
+/* =====================================
+   GLOBAL MAGNETIC GLOW — ALL PAGES
+===================================== */
+
+.magnetic-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    circle,
+    rgba(80, 190, 255, 0.13) 0%,
+    rgba(130, 90, 255, 0.08) 35%,
+    transparent 70%
+  );
+
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.magnetic-glow.is-visible {
+  opacity: 1;
+}
+
+/* Keep page content above the glow */
+body > *:not(.magnetic-glow) {
+  position: relative;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  .magnetic-glow {
+    width: 190px;
+    height: 190px;
+    background: radial-gradient(
+      circle,
+      rgba(80, 190, 255, 0.12),
+      transparent 70%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-glow {
+    display: none !important;
+  }
+}
