@@ -796,6 +796,225 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       lastFrame = 0;
+
+  // ==========================================
+  // INTERACTIVE COSMIC UNIVERSE
+  // Optimized particles + touch ripples + glow
+  // ==========================================
+
+  (function createInteractiveCosmos() {
+    if (document.getElementById("cosmicCanvas")) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "cosmicCanvas";
+    canvas.setAttribute("aria-hidden", "true");
+
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    const glow = document.createElement("div");
+    glow.className = "cosmic-magnetic-glow";
+    glow.setAttribute("aria-hidden", "true");
+
+    document.body.prepend(glow);
+    document.body.prepend(canvas);
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let ripples = [];
+    let animationFrame = null;
+    let visible = !document.hidden;
+    let lastFrame = 0;
+    let resizeTimer = null;
+
+    const pointer = {
+      x: -1000,
+      y: -1000,
+      active: false
+    };
+
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+
+    function getParticleCount() {
+      return mobileQuery.matches ? 22 : 42;
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      particles = Array.from(
+        { length: getParticleCount() },
+        () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          radius: Math.random() * 1.2 + 0.6
+        })
+      );
+
+      drawFrame(16.67);
+    }
+
+    function addRipple(x, y) {
+      if (reducedMotion) return;
+
+      if (ripples.length >= 4) {
+        ripples.shift();
+      }
+
+      ripples.push({
+        x,
+        y,
+        radius: 3,
+        opacity: 0.65
+      });
+    }
+
+    function drawFrame(delta) {
+      ctx.clearRect(0, 0, width, height);
+
+      const step = Math.min(delta / 16.67, 2);
+      const connectionDistance = mobileQuery.matches ? 78 : 105;
+      const interactionRadius = mobileQuery.matches ? 85 : 120;
+
+      // Move and draw particles
+      for (const particle of particles) {
+        if (pointer.active) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+
+          if (distance < interactionRadius && distance > 0) {
+            const force =
+              (interactionRadius - distance) / interactionRadius;
+
+            particle.vx += (dx / distance) * force * 0.045;
+            particle.vy += (dy / distance) * force * 0.045;
+          }
+        }
+
+        particle.x += particle.vx * step;
+        particle.y += particle.vy * step;
+
+        particle.vx *= 0.994;
+        particle.vy *= 0.994;
+
+        if (particle.x < -5) particle.x = width + 5;
+        if (particle.x > width + 5) particle.x = -5;
+        if (particle.y < -5) particle.y = height + 5;
+        if (particle.y > height + 5) particle.y = -5;
+
+        ctx.beginPath();
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = "rgba(145, 190, 255, 0.7)";
+        ctx.fill();
+      }
+
+      // Connect nearby particles
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.hypot(dx, dy);
+
+          if (distance < connectionDistance) {
+            const opacity =
+              (1 - distance / connectionDistance) * 0.15;
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle =
+              `rgba(112, 139, 255, ${opacity})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Touch and click ripples
+      ripples = ripples.filter(
+        ripple => ripple.opacity > 0.015
+      );
+
+      for (const ripple of ripples) {
+        ctx.beginPath();
+        ctx.arc(
+          ripple.x,
+          ripple.y,
+          ripple.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.strokeStyle =
+          `rgba(126, 180, 255, ${ripple.opacity})`;
+
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ripple.radius += 1.5 * step;
+        ripple.opacity *= Math.pow(0.965, step);
+      }
+    }
+
+    function animate(timestamp) {
+      if (!visible) {
+        animationFrame = null;
+        return;
+      }
+
+      // Limit drawing to around 30 FPS
+      if (timestamp - lastFrame < 33) {
+        animationFrame = requestAnimationFrame(animate);
+        return;
+      }
+
+      const delta = lastFrame
+        ? timestamp - lastFrame
+        : 33;
+
+      lastFrame = timestamp;
+
+      drawFrame(delta);
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (
+        reducedMotion ||
+        !visible ||
+        animationFrame !== null
+      ) return;
+
+      lastFrame = 0;
       animationFrame = requestAnimationFrame(animate);
     }
 
@@ -810,30 +1029,24 @@ document.addEventListener("DOMContentLoaded", () => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
-      pointer.isTouch = event.pointerType === "touch";
 
       glow.style.transform =
         `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
 
       glow.classList.add("is-active");
-
-      if (!reducedMotion) startAnimation();
     }
 
-    canvas.addEventListener("pointermove", updatePointer, {
-      passive: true
-    });
-
+    // Pointer movement
     document.addEventListener("pointermove", updatePointer, {
       passive: true
     });
 
-    document.addEventListener("pointerdown", (event) => {
-  updatePointer(event);
-  addRipple(event.clientX, event.clientY);
-
-  if (!reducedMotion) startAnimation();
-}, { passive: true });
+    // Touch and mouse interaction
+    document.addEventListener("pointerdown", event => {
+      updatePointer(event);
+      addRipple(event.clientX, event.clientY);
+      startAnimation();
+    }, { passive: true });
 
     document.addEventListener("pointerup", () => {
       pointer.active = false;
@@ -845,19 +1058,20 @@ document.addEventListener("DOMContentLoaded", () => {
       glow.classList.remove("is-active");
     }, { passive: true });
 
-    document.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") {
+    document.addEventListener("pointerout", event => {
+      if (!event.relatedTarget) {
         pointer.active = false;
         glow.classList.remove("is-active");
       }
     }, { passive: true });
 
+    // Pause when the page is hidden
     document.addEventListener("visibilitychange", () => {
-      isVisible = !document.hidden;
+      visible = !document.hidden;
 
-      if (isVisible) {
+      if (visible) {
         if (reducedMotion) {
-          drawFrame(0);
+          drawFrame(16.67);
         } else {
           startAnimation();
         }
@@ -866,8 +1080,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    let resizeTimer;
-
+    // Responsive resizing
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
 
@@ -875,14 +1088,12 @@ document.addEventListener("DOMContentLoaded", () => {
         resizeCanvas();
 
         if (!reducedMotion) startAnimation();
-      }, 120);
+      }, 150);
     }, { passive: true });
 
     resizeCanvas();
 
-    if (reducedMotion) {
-      drawFrame(0);
-    } else {
+    if (!reducedMotion) {
       startAnimation();
     }
 
