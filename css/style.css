@@ -270,3 +270,120 @@ small,
 .label {
     font-family: "DM Sans", sans-serif;
 }
+
+/* =====================================
+   GLOBAL PERFORMANCE & SMOOTHNESS
+===================================== */
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+img,
+picture {
+    display: block;
+}
+
+img {
+    image-rendering: auto;
+}
+
+/* Smooth, lightweight interactions */
+a,
+button,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+.project-card,
+.destination-card,
+.tool-card {
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Avoid unnecessary hover movement on phones */
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover,
+    .destination-card:hover,
+    .tool-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Optimize cosmic effects */
+#cosmicCanvas,
+.cosmic-magnetic-glow {
+    pointer-events: none;
+    user-select: none;
+}
+
+#cosmicCanvas {
+    max-width: 100%;
+}
+
+/* Avoid expensive blur on small screens */
+@media (max-width: 768px) {
+    .cosmic-magnetic-glow {
+        opacity: 0.35;
+        filter: blur(35px);
+    }
+
+    .cosmic-backdrop::before,
+    .cosmic-backdrop::after {
+        animation: none !important;
+    }
+
+    * {
+        scroll-margin-top: 80px;
+    }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Better mobile rendering */
+@media (max-width: 600px) {
+    body {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hero,
+    .section,
+    main {
+        max-width: 100%;
+    }
+}
