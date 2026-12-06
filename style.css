@@ -31,3 +31,84 @@ html.js .reveal{opacity:0;transform:translateY(22px)}
 html.js .reveal.visible{opacity:1;transform:translateY(0)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ==========================================
+   COSMIC UNIVERSE — CLEAN LAYERING
+========================================== */
+
+body {
+  isolation: isolate;
+  background: #050817;
+}
+
+/* Keep the atmospheric gradient, remove old star field */
+.cosmic-backdrop {
+  z-index: -1 !important;
+}
+
+.cosmic-backdrop::after {
+  display: none !important;
+}
+
+/* Disable the expensive blurred moving nebula */
+.cosmic-backdrop::before {
+  animation: none !important;
+  filter: blur(25px);
+}
+
+/* Interactive particle layer */
+#cosmicCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* Touch-following glow */
+.cosmic-magnetic-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(49,217,231,.16),
+    rgba(112,76,220,.08) 38%,
+    transparent 72%
+  );
+  transition: opacity .25s ease;
+  will-change: transform;
+}
+
+.cosmic-magnetic-glow.is-active {
+  opacity: 1;
+}
+
+/* Website content sits above the effects */
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .cosmic-magnetic-glow {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-magnetic-glow {
+    display: none;
+  }
+}
