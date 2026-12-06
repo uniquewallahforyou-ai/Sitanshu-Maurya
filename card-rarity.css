@@ -204,3 +204,6 @@
   .group .grid > .tool-card,
   .tools-card-carousel > .tool-card {transition:none}
 }
+body {
+  outline: 4px solid red !important;
+}

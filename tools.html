@@ -548,9 +548,10 @@
     }
   </style>
   <link rel="stylesheet" href="css/site-typography.css?v=1">
+  <link rel="stylesheet" href="css/site-polish.css?v=2">
 </head>
 
-<body>
+<body class="tools-page">
 
   <!-- Navigation -->
   <header class="navbar">
@@ -613,6 +614,11 @@
         <p id="toolCount">15 tools</p>
       </div>
 
+      <div class="tools-carousel-controls" aria-label="Tool carousel controls">
+        <span class="tools-carousel-status" id="toolsCarouselStatus">Swipe or use arrows to explore</span>
+        <button type="button" data-tool-direction="-1" aria-label="Previous tools">←</button>
+        <button type="button" data-tool-direction="1" aria-label="Next tools">→</button>
+      </div>
       <div class="tools-grid" id="toolsGrid">
 
         <article class="tool-card" data-category="pdf" data-name="PDF Merger">
@@ -937,6 +943,7 @@
     </div>
   </footer>
 
+  <script src="js/tools-carousel.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 

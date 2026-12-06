@@ -992,9 +992,11 @@
 
   <link rel="stylesheet" href="css/card-rarity.css?v=1">
   <link rel="stylesheet" href="css/site-typography.css?v=1">
+  <link rel="stylesheet" href="css/cosmic-card-skin.css?v=2">
+  <link rel="stylesheet" href="css/site-polish.css?v=2">
 </head>
 
-<body>
+<body class="projects-page">
 
   <div class="cosmic-backdrop" aria-hidden="true">
     <div class="starfield"></div>
@@ -1145,6 +1147,12 @@
         </div>
 
         <!-- PROJECT CARDS -->
+
+        <div class="project-carousel-controls" aria-label="Project carousel controls">
+          <span class="project-carousel-status" id="projectCarouselStatus">Swipe or use arrows to explore</span>
+          <button class="carousel-arrow" type="button" data-project-direction="-1" aria-label="Previous project">←</button>
+          <button class="carousel-arrow" type="button" data-project-direction="1" aria-label="Next project">→</button>
+        </div>
 
         <div class="project-grid" id="projectGrid">
 
@@ -1660,6 +1668,7 @@
 
     });
   </script>
+<script src="js/project-carousel.js" defer></script>
 <script src="js/magnetic-glow.js" defer></script>
 <script src="js/books-card.js" defer></script>
 

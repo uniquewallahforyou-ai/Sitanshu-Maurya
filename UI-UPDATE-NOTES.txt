@@ -1,0 +1,14 @@
+UI UPDATE — 06 DEC 2026
+
+- Projects page now uses a smooth, touch-friendly horizontal legendary-card carousel.
+- Added previous/next controls and live position status for project cards.
+- Quantum Odyssey remains a separate featured section below the project carousel.
+- Utility Lab tool cards now form a clean horizontal Pokémon-card-style carousel with controls.
+- Added shared compact navigation styling across Home, About, Projects, Tools and Contact.
+- Preserved the existing cosmic theme, profile aurora styling, project content, links, filters and tool interactions.
+- Added reduced-motion handling and responsive mobile sizing.
+
+New files:
+- css/site-polish.css
+- js/project-carousel.js
+- js/tools-carousel.js

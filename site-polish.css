@@ -1,0 +1,187 @@
+/* Shared navigation + smooth horizontal card rails */
+.site-header .navbar,
+header.navbar .nav-inner {
+  min-height: 68px;
+}
+.site-header .navbar {
+  gap: 18px;
+}
+.site-header .nav-links,
+header.navbar .nav-links {
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,1.5vw,18px);
+}
+.site-header .nav-link,
+header.navbar .nav-links a {
+  font-size:13px;
+  letter-spacing:.01em;
+  padding:9px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:background .22s ease,color .22s ease,transform .22s ease;
+}
+.site-header .nav-link:hover,
+header.navbar .nav-links a:hover {
+  transform:translateY(-1px);
+  background:rgba(89,220,255,.09);
+}
+.site-header .menu-toggle,
+header.navbar .menu-toggle {
+  flex:0 0 auto;
+}
+@media(max-width:760px) {
+  .site-header .navbar,
+  header.navbar .nav-inner {min-height:62px}
+  .site-header .nav-links,
+  header.navbar .nav-links {
+    gap:6px;
+    padding:12px;
+    border:1px solid rgba(112,202,255,.18);
+    border-radius:16px;
+    background:rgba(5,13,35,.97);
+    box-shadow:0 16px 40px rgba(0,0,0,.32);
+  }
+  .site-header .nav-link,
+  header.navbar .nav-links a {
+    display:block;
+    width:100%;
+    padding:11px 13px;
+    font-size:14px;
+  }
+  .site-header .nav-links:not(.open),
+  header.navbar .nav-links:not(.open) {display:none!important}
+  .site-header .nav-links.open,
+  header.navbar .nav-links.open {display:flex!important}
+}
+
+/* Legendary project-card rail */
+.projects-page .project-carousel-shell {position:relative}
+.projects-page .project-grid {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch;
+  gap:22px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:15px 8px 28px!important;
+  margin:0;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:10px;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(104,225,255,.52) rgba(255,255,255,.06);
+}
+.projects-page .project-grid::-webkit-scrollbar {height:7px}
+.projects-page .project-grid::-webkit-scrollbar-track {background:rgba(255,255,255,.055);border-radius:99px}
+.projects-page .project-grid::-webkit-scrollbar-thumb {background:linear-gradient(90deg,#55dff4,#a78bfa);border-radius:99px}
+.projects-page .project-grid .project-card {
+  flex:0 0 clamp(270px,31vw,350px)!important;
+  width:clamp(270px,31vw,350px);
+  min-width:0;
+  scroll-snap-align:center;
+  scroll-snap-stop:normal;
+  border:2px solid transparent;
+  border-radius:22px;
+  background:
+    linear-gradient(150deg,rgba(16,37,78,.98),rgba(5,13,37,.99)) padding-box,
+    linear-gradient(135deg,#f8e8b7,#70dff0 35%,#a58cff 66%,#f5d69a) border-box;
+  box-shadow:0 14px 38px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.08);
+  transform:translateZ(0);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease;
+}
+.projects-page .project-grid .project-card:hover,
+.projects-page .project-grid .project-card:focus-within {
+  transform:translateY(-5px)!important;
+  border-color:rgba(255,230,166,.92);
+  box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 24px rgba(86,220,255,.16);
+}
+.projects-page .project-carousel-controls {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:9px;
+  margin:0 4px 3px;
+}
+.projects-page .project-carousel-controls .carousel-arrow {
+  display:grid;
+  place-items:center;
+  width:39px;height:39px;
+  border:1px solid rgba(116,218,255,.45);
+  border-radius:50%;
+  color:#effbff;
+  background:linear-gradient(145deg,rgba(18,49,91,.95),rgba(9,19,48,.96));
+  cursor:pointer;
+  transition:transform .2s ease,opacity .2s ease,border-color .2s ease;
+}
+.projects-page .project-carousel-controls .carousel-arrow:hover {transform:translateY(-2px);border-color:#fff0b5}
+.projects-page .project-carousel-controls .carousel-arrow:disabled {opacity:.3;cursor:not-allowed;transform:none}
+.projects-page .project-carousel-status {margin-right:auto;color:rgba(207,229,255,.62);font-size:12px}
+.projects-page .project-grid .project-card[hidden] {display:none!important}
+.projects-page #quantumSection {margin-top:12px}
+@media(max-width:650px) {
+  .projects-page .project-grid {gap:14px!important;padding:12px 5px 22px!important}
+  .projects-page .project-grid .project-card {flex-basis:84vw!important;width:84vw}
+  .projects-page .project-carousel-controls .carousel-arrow {width:35px;height:35px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .projects-page .project-grid,.projects-page .project-grid .project-card,
+  .projects-page .project-carousel-controls .carousel-arrow {scroll-behavior:auto!important;transition:none!important}
+}
+
+/* Simple Pokémon-style tool-card carousel: clean face, cosmic edge */
+.tools-page .tools-grid {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:16px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:10px 4px 22px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:8px;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(91,218,255,.48) rgba(255,255,255,.05);
+}
+.tools-page .tools-grid .tool-card {
+  flex:0 0 clamp(205px,23vw,245px);
+  min-width:0;
+  min-height:220px;
+  scroll-snap-align:center;
+  border:1px solid rgba(105,203,255,.35);
+  border-radius:17px;
+  background:linear-gradient(150deg,rgba(18,39,82,.98),rgba(7,16,43,.99));
+  box-shadow:0 10px 27px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.tools-page .tools-grid .tool-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(111,226,255,.8);
+  box-shadow:0 16px 34px rgba(0,0,0,.3),0 0 19px rgba(49,190,255,.13);
+}
+.tools-page .tools-grid .tool-card[hidden] {display:none!important}
+.tools-page .tools-grid .empty-state {flex:0 0 100%}
+@media(max-width:600px) {
+  .tools-page .tools-grid .tool-card {flex-basis:74vw;max-width:260px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .tools-page .tools-grid .tool-card {transition:none}
+}
+
+.tools-page .tools-carousel-controls {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  margin:-2px 2px 6px;
+}
+.tools-page .tools-carousel-controls button {
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(105,203,255,.42);
+  color:#effbff;background:rgba(14,35,75,.92);
+  cursor:pointer;
+}
+.tools-page .tools-carousel-controls button:disabled {opacity:.3;cursor:not-allowed}
+.tools-page .tools-carousel-status {margin-right:auto;color:rgba(207,229,255,.6);font-size:12px}
