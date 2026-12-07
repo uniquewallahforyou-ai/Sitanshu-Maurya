@@ -199,3 +199,29 @@
   .group .grid > .tool-card,
   .tools-card-carousel > .tool-card {transition:none}
 }
+
+/* PROJECT CARD SIZE CONSISTENCY */
+
+.project-grid {
+  align-items: stretch;
+}
+
+.project-grid .project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-grid .project-card .project-art {
+  flex: 0 0 190px;
+}
+
+.project-grid .project-card .project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-grid .project-card .project-actions {
+  margin-top: auto;
+}
