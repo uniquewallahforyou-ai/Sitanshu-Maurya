@@ -7,7 +7,7 @@
 
   <meta name="description" content="Explore the personal universe of Sitanshu Maurya — projects, ideas, creativity and useful digital tools.">
   <meta name="author" content="Sitanshu Maurya">
-  <meta name="theme-color" content="#050817">
+  <meta name="theme-color" content="#f4fbff">
 
   <meta property="og:title" content="Sitanshu Maurya | Personal Universe">
   <meta property="og:description" content="Ideas, projects and possibilities — all in one universe.">
@@ -707,6 +707,248 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site-typography.css?v=1">
   <link rel="stylesheet" href="css/site-polish.css?v=2">
+
+  <style id="aurora-experience-homepage">
+    :root {
+      --space: #f4fbff;
+      --space2: #eaf7fc;
+      --cyan: #078f9e;
+      --violet: #8c83d8;
+      --text: #183448;
+      --muted: #637d8e;
+      --line: rgba(34, 126, 151, .16);
+    }
+
+    body {
+      color: var(--text);
+      background: #f4fbff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 78% 18%, rgba(113, 232, 221, .25), transparent 34%),
+        radial-gradient(ellipse at 12% 72%, rgba(145, 202, 255, .22), transparent 38%),
+        linear-gradient(135deg, #fbfeff 0%, #f0f9ff 52%, #f7fbff 100%);
+    }
+
+    .cosmic-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .75;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.95) 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 36%, rgba(8,143,158,.22) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 78%, rgba(140,131,216,.20) 0 1px, transparent 2px);
+      background-size: 170px 170px, 230px 230px, 190px 190px;
+    }
+
+    .site-header {
+      background: rgba(250, 254, 255, .82);
+      border-bottom: 1px solid rgba(43, 132, 153, .13);
+      box-shadow: 0 8px 30px rgba(47, 112, 137, .045);
+    }
+
+    .brand { color: #183448; }
+    .brand strong { color: #078f9e; }
+    .nav-link { color: #587487; }
+    .nav-link:hover, .nav-link.active { color: #078f9e; }
+
+    .menu-toggle {
+      background: rgba(255,255,255,.85);
+      border-color: rgba(43,132,153,.2);
+    }
+    .menu-toggle span { background: #183448; }
+
+    .hero {
+      min-height: 660px;
+      padding: 66px 0 42px;
+    }
+
+    .hero-grid {
+      gap: clamp(28px, 5vw, 70px);
+    }
+
+    .eyebrow {
+      color: #39798a;
+      letter-spacing: .20em;
+    }
+    .eyebrow::before { background: #12b9bd; }
+
+    .hero h1 {
+      color: #183448;
+      font-size: clamp(58px, 7vw, 91px);
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+    .hero h1 em {
+      color: #078f9e;
+      font-style: italic;
+    }
+
+    .hero-description {
+      color: #637d8e;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .pill-btn.primary {
+      color: #fff;
+      background: #087f91;
+      border-color: #087f91;
+      box-shadow: 0 12px 28px rgba(8,127,145,.18);
+    }
+    .pill-btn.primary:hover {
+      background: #066c7b;
+      box-shadow: 0 15px 34px rgba(8,127,145,.23);
+    }
+
+    .text-link {
+      color: #39798a;
+      border-color: rgba(8,143,158,.35);
+    }
+    .text-link:hover { color: #087f91; }
+
+    /* Soft, layered aurora behind the existing portrait card */
+    .hero-visual {
+      min-height: 520px;
+      overflow: visible;
+    }
+
+    .portrait-aura {
+      width: min(470px, 100%);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(58,218,205,.25), rgba(130,191,255,.15) 43%, transparent 72%);
+      filter: blur(3px);
+    }
+
+    .portrait-aura::before {
+      inset: 5%;
+      border: 1px solid rgba(8,143,158,.22);
+      box-shadow: 0 0 45px rgba(48,205,202,.12), inset 0 0 35px rgba(117,194,255,.10);
+    }
+
+    .portrait-card {
+      width: min(350px, 78%);
+      height: 455px;
+      padding: 6px;
+      border-radius: 190px 190px 34px 34px;
+      background: conic-gradient(
+        from 0deg,
+        #b9fff0, #6bdedb, #a7d9ff, #c8b9ff, #a6f4e8, #b9fff0
+      );
+      box-shadow:
+        0 28px 65px rgba(52,126,153,.18),
+        0 0 42px rgba(55,208,199,.20);
+      animation: aurora-card-turn 16s linear infinite;
+    }
+
+    @keyframes aurora-card-turn {
+      to { filter: hue-rotate(360deg); }
+    }
+
+    .portrait-inner {
+      padding: 5px;
+      border-radius: 184px 184px 29px 29px;
+      background: #f5fcff;
+    }
+
+    .portrait-inner img {
+      border-radius: 180px 180px 24px 24px;
+      object-position: center 30%;
+    }
+
+    .portrait-corner {
+      border-color: rgba(255,255,255,.95);
+      filter: drop-shadow(0 0 5px rgba(8,143,158,.6));
+    }
+
+    .portrait-spark {
+      color: #078f9e;
+      text-shadow: 0 0 13px rgba(49,217,231,.75);
+    }
+
+    .orbit-dot {
+      background: #25c9c4;
+      box-shadow: 0 0 18px rgba(37,201,196,.7);
+    }
+    .orbit-dot.two {
+      background: #a58cff;
+      box-shadow: 0 0 18px rgba(165,140,255,.65);
+    }
+
+    .home-destination-links {
+      padding: 28px 0 82px;
+    }
+
+    .destination-headline {
+      min-height: 155px;
+      border-top: 1px solid rgba(8,143,158,.23);
+      border-bottom: 1px solid rgba(8,143,158,.15);
+      background: linear-gradient(110deg, rgba(255,255,255,.78), rgba(231,248,251,.58));
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(52,126,153,.055);
+    }
+
+    .destination-headline:hover {
+      background: rgba(255,255,255,.95);
+      border-color: rgba(8,143,158,.45);
+      box-shadow: 0 16px 38px rgba(52,126,153,.10);
+    }
+
+    .destination-title { color: #183448; }
+    .destination-title em { color: #078f9e; }
+    .destination-arrow { color: #078f9e; }
+
+    .site-footer {
+      color: #6d8797;
+      border-top-color: rgba(34,126,151,.16);
+      background: rgba(248,253,255,.58);
+    }
+
+    .site-footer strong { color: #183448 !important; }
+
+    .cosmic-magnetic-glow {
+      background: radial-gradient(
+        circle,
+        rgba(49,217,231,.16) 0%,
+        rgba(112,160,220,.10) 38%,
+        transparent 72%
+      );
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        background: rgba(250,254,255,.98);
+        box-shadow: 0 16px 35px rgba(36,104,128,.10);
+      }
+      .nav-link {
+        color: #496b7e;
+        border-bottom-color: rgba(34,126,151,.10);
+      }
+      .hero { padding-top: 45px; }
+      .hero-visual { min-height: 405px; }
+      .portrait-card {
+        width: min(290px, 76%);
+        height: 380px;
+      }
+      .portrait-inner {
+        border-radius: 180px 180px 25px 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-card { animation: none !important; }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -773,9 +1015,7 @@
           </h1>
 
           <p class="hero-description reveal delay2">
-            I'm Sitanshu — a curious mind exploring science,
-            technology, design and creativity. This is my personal
-            space for the things I build, learn and imagine.
+            I'm Sitanshu — exploring ideas, creativity and new possibilities. This is my personal space for the things I create, discover and imagine.
           </p>
 
           <div class="hero-actions reveal delay3">
