@@ -9,7 +9,7 @@
   <meta name="author" content="Sitanshu Maurya">
   <meta name="theme-color" content="#050817">
 
-  <meta property="og:title" content="Sitanshu Maurya ">
+  <meta property="og:title" content="Sitanshu Maurya | Personal Universe">
   <meta property="og:description" content="Ideas, projects and possibilities — all in one universe.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://raw.githubusercontent.com/uniquewallahforyou-ai/Sitanshu-Maurya/main/assets/images/profile.jpg">
@@ -185,6 +185,21 @@
     .menu-toggle[aria-expanded="true"] span:nth-child(3) {
       transform: translateY(-7px) rotate(-45deg);
     }
+
+    /* LIVE VISITOR COUNT */
+    .live-visitor {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      flex: 0 0 auto; padding: 9px 13px; border: 1px solid rgba(8,127,145,.18);
+      border-radius: 999px; background: rgba(255,255,255,.72); color: #245965;
+      font-size: 12px; font-weight: 800; letter-spacing: .02em; white-space: nowrap;
+    }
+    .live-visitor-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #20b889;
+      box-shadow: 0 0 0 4px rgba(32,184,137,.12); animation: visitorPulse 2s ease-in-out infinite;
+    }
+    #liveVisitorCount { min-width: 1ch; color: #087f91; font-variant-numeric: tabular-nums; }
+    .live-visitor-label { color: #71878e; font-size: 9px; letter-spacing: .12em; }
+    @keyframes visitorPulse { 50% { box-shadow: 0 0 0 7px rgba(32,184,137,.04); } }
 
     /* HERO */
 
@@ -571,6 +586,11 @@
       }
     }
 
+    @media(max-width:900px) and (min-width:701px) {
+      .nav-links { gap: 16px; }
+      .live-visitor { padding: 8px 10px; }
+    }
+
     @media(max-width:700px) {
       .navbar {
         min-height: 72px;
@@ -584,6 +604,8 @@
       .menu-toggle {
         display: block;
       }
+
+      .live-visitor { margin-left: auto; margin-right: 10px; padding: 8px 10px; }
 
       .nav-links {
         display: none;
@@ -832,6 +854,12 @@
         <a href="contact.html" class="nav-link">Contact</a>
       </div>
 
+      <div class="live-visitor" aria-label="Website visitor count">
+        <span class="live-visitor-dot" aria-hidden="true"></span>
+        <span id="liveVisitorCount" aria-live="polite">—</span>
+        <span class="live-visitor-label">VISITORS</span>
+      </div>
+
     </nav>
   </header>
 
@@ -1056,6 +1084,46 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="js/magnetic-particles.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/rating.js" defer></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://bbyutzjshczlbroshfrp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_YBSYVmowX68upKApnPJA8g_e4yt8H5a";
+  const countEl = document.getElementById("liveVisitorCount");
+  if (!countEl) return;
+  const formatCount = value => {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n.toLocaleString() : "—";
+  };
+  async function startCounter() {
+    if (!window.supabase?.createClient) return;
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const storageKey = "sitanshu_counted_visit_v1";
+    let counted = false;
+    try { counted = localStorage.getItem(storageKey) === "yes"; } catch (_) {}
+    try {
+      const { data, error } = counted
+        ? await db.rpc("get_visitor_count")
+        : await db.rpc("thank_you_visit");
+      if (error) throw error;
+      countEl.textContent = formatCount(data);
+      if (!counted) { try { localStorage.setItem(storageKey, "yes"); } catch (_) {} }
+    } catch (error) {
+      console.error("Visitor count could not load:", error);
+      countEl.textContent = "—";
+    }
+    window.setInterval(async () => {
+      try {
+        const { data, error } = await db.rpc("get_visitor_count");
+        if (error) throw error;
+        countEl.textContent = formatCount(data);
+      } catch (error) { console.warn("Visitor count refresh failed:", error); }
+    }, 30000);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startCounter, { once: true });
+  } else { startCounter(); }
+})();
+</script>
 </body>
 </html>
 
