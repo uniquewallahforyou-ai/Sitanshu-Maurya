@@ -808,6 +808,106 @@
         transform: none;
       }
     }
+    
+/* VISITOR COUNTER */
+.visitor-section {
+  padding: 65px 20px 75px;
+  display: flex;
+  justify-content: center;
+}
+
+.visitor-card {
+  width: min(100%, 620px);
+  position: relative;
+  text-align: center;
+  padding: 42px 25px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #f0faff, #f8f4ff);
+  border: 1px solid rgba(100, 170, 220, .22);
+  box-shadow: 0 15px 50px rgba(80, 130, 180, .10);
+  overflow: hidden;
+}
+
+.visitor-sparkle {
+  display: block;
+  font-size: 28px;
+  color: #35a9bb;
+  margin-bottom: 12px;
+}
+
+.visitor-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #568b9b;
+}
+
+.visitor-card h2 {
+  margin: 12px 0;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(28px, 5vw, 39px);
+  font-weight: 400;
+  color: #23475b;
+}
+
+.visitor-description {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #718594;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.visitor-number {
+  margin-top: 25px;
+  font-size: clamp(38px, 8vw, 55px);
+  font-weight: 800;
+  color: #258eaa;
+  letter-spacing: -2px;
+}
+
+.visitor-caption {
+  color: #8295a3;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.visitor-thanks-btn {
+  margin-top: 25px;
+  padding: 13px 23px;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(110deg, #39b5c4, #8e83d8);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.visitor-thanks-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(90, 150, 200, .25);
+}
+
+.visitor-thanks-btn:disabled {
+  opacity: .7;
+  cursor: default;
+  transform: none;
+}
+
+.visitor-message {
+  min-height: 20px;
+  margin-top: 13px;
+  color: #398b91;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .visitor-card {
+    padding: 35px 18px;
+  }
+}
+    
   </style>
 
   <script src="js/main.js" defer></script>
@@ -1012,6 +1112,31 @@
 
   </main>
 
+<!-- VISITOR COUNTER -->
+<section class="visitor-section">
+  <div class="visitor-card">
+    <span class="visitor-sparkle">✦</span>
+    <p class="visitor-eyebrow">A LITTLE THANK YOU</p>
+
+    <h2>Every visit leaves a little light.</h2>
+
+    <p class="visitor-description">
+      Thank you for exploring my little universe.
+      Your visit means more than you know.
+    </p>
+
+    <div class="visitor-number" id="visitorCount">—</div>
+    <p class="visitor-caption">Visitors who left a little light</p>
+
+    <button id="thankYouVisit" class="visitor-thanks-btn" type="button">
+      ✨ Leave a little thank you
+    </button>
+
+    <p id="visitorMessage" class="visitor-message"
+       role="status" aria-live="polite"></p>
+  </div>
+</section>
+  
   <!-- FOOTER -->
 
   <footer class="home-footer">
