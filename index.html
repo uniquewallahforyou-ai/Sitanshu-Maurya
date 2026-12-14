@@ -5,39 +5,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Sitanshu Maurya | A Little Universe</title>
-
-  <meta name="description" content="Welcome to the personal universe of Sitanshu Maurya. Discover creative projects, ideas, experiments and useful digital tools.">
+  <meta name="description" content="Explore the personal universe of Sitanshu Maurya — projects, ideas, creativity and useful digital tools.">
   <meta name="author" content="Sitanshu Maurya">
-  <meta name="theme-color" content="#f4fbff">
+  <meta name="theme-color" content="#050817">
 
-  <meta property="og:title" content="Sitanshu Maurya | Personal Universe">
-  <meta property="og:description" content="A little world of ideas, creativity and possibilities.">
+  <meta property="og:title" content="Sitanshu Maurya ">
+  <meta property="og:description" content="Ideas, projects and possibilities — all in one universe.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/profile.jpg">
+  <meta property="og:image" content="https://raw.githubusercontent.com/uniquewallahforyou-ai/Sitanshu-Maurya/main/assets/images/profile.jpg">
+
+  <title>Sitanshu Maurya | Personal Universe</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/site-typography.css?v=1">
-  <link rel="stylesheet" href="css/site-polish.css?v=2">
   <link rel="stylesheet" href="css/profile-aurora.css">
   <link rel="stylesheet" href="css/card-rarity.css">
+  <link rel="stylesheet" href="css/site-typography.css?v=1">
+  <link rel="stylesheet" href="css/site-polish.css?v=2">
 
   <style>
     :root {
-      --bg: #f4fbff;
-      --white: #ffffff;
-      --ink: #19394c;
-      --muted: #6e8796;
-      --teal: #087f91;
-      --cyan: #4acfc7;
-      --lavender: #a99be9;
-      --line: rgba(39, 117, 140, .14);
-      --serif: 'Instrument Serif', Georgia, serif;
-      --sans: 'DM Sans', sans-serif;
+      --space: #f7fbfc;
+      --space2: #edf7f8;
+      --cyan: #087f91;
+      --violet: #8b78c8;
+      --text: #18323c;
+      --muted: #607780;
+      --line: rgba(20,91,108,.16);
     }
 
     * {
@@ -50,10 +48,11 @@
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
+      background: var(--space);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
       overflow-x: hidden;
+      isolation: isolate;
     }
 
     a {
@@ -62,948 +61,844 @@
     }
 
     img {
-      max-width: 100%;
       display: block;
+      max-width: 100%;
     }
 
-    button {
-      font: inherit;
+    .container {
+      width: min(1180px, 90%);
+      margin-inline: auto;
     }
 
-    .home-container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
 
-    /* BACKGROUND */
-
-    .home-background {
+    .cosmic-magnetic-glow {
       position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 85% 15%, rgba(111,225,215,.17), transparent 35%),
-        radial-gradient(ellipse at 10% 75%, rgba(163,177,255,.16), transparent 35%),
-        linear-gradient(135deg, #fbfeff, #eff9ff 55%, #f8fbff);
-    }
-
-    .home-grain {
-      position: fixed;
-      inset: 0;
       z-index: -1;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
       pointer-events: none;
-      opacity: .22;
-      background-image: radial-gradient(#7bb6c6 0.65px, transparent .65px);
-      background-size: 27px 27px;
+      opacity: 0;
+      background: radial-gradient(
+        circle,
+        rgba(49,217,231,.13) 0%,
+        rgba(112,95,220,.08) 35%,
+        transparent 72%
+      );
+      transform: translate3d(-1000px,-1000px,0);
+      transition: opacity .35s ease;
+      will-change: transform;
     }
 
-    /* NAVIGATION */
+    .cosmic-magnetic-glow.is-active {
+      opacity: 1;
+    }
 
-    .home-header {
+    /* HEADER */
+
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(248,253,255,.86);
+      background: rgba(247,251,252,.86);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
-    .home-nav {
-      min-height: 76px;
+    .navbar {
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .home-brand {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-size: 15px;
+      gap: 12px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    .home-brand img {
-      width: 43px;
-      height: 43px;
-      border-radius: 13px;
+    .brand-logo {
+      width: 46px;
+      height: 46px;
       object-fit: cover;
-      border: 1px solid var(--line);
+      border-radius: 14px;
+      border: 1px solid rgba(49,217,231,.4);
     }
 
-    .home-brand span span {
-      color: var(--teal);
+    .brand strong {
+      color: var(--cyan);
     }
 
-    .home-nav-links {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 29px;
+      gap: 28px;
     }
 
-    .home-nav-links a {
-      color: #668092;
-      font-size: 13px;
-      font-weight: 600;
-      transition: color .2s;
+    .nav-link {
+      color: #526b75;
+      font-size: 14px;
+      padding: 27px 0;
+      transition: color .25s;
     }
 
-    .home-nav-links a:hover,
-    .home-nav-links a.active {
-      color: var(--teal);
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--cyan);
     }
 
-    .home-menu {
+    .menu-toggle {
       display: none;
-      width: 43px;
-      height: 43px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: white;
-      color: var(--ink);
+      border-radius: 11px;
+      background: rgba(255,255,255,.9);
       cursor: pointer;
-      font-size: 20px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      width: 21px;
+      margin: 5px auto;
+      background: #18323c;
+      transition: .3s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* HERO */
 
-    .home-hero {
-      min-height: 670px;
+    main {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero {
+      min-height: 690px;
+      padding: 65px 0 48px;
       display: flex;
       align-items: center;
-      padding: 65px 0 75px;
+      overflow: hidden;
     }
 
-    .home-hero-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr .92fr;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 60px;
+      gap: 52px;
     }
 
-    .home-intro {
-      max-width: 590px;
+    .hero-copy {
+      max-width: 620px;
     }
 
-    .home-kicker {
-      display: inline-flex;
+    .eyebrow {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 26px;
-      color: var(--teal);
+      gap: 12px;
+      margin: 0 0 19px;
+      color: #58727b;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: .2em;
+      letter-spacing: .24em;
     }
 
-    .home-kicker::before {
+    .eyebrow::before {
       content: "";
-      width: 25px;
+      width: 34px;
       height: 1px;
-      background: var(--teal);
+      background: var(--cyan);
     }
 
-    .home-heading {
-      margin: 0;
-      font-family: var(--serif);
+    .hero h1 {
+      margin: 0 0 24px;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(62px,7vw,94px);
       font-weight: 400;
-      font-size: clamp(70px, 8.5vw, 112px);
-      line-height: .88;
-      letter-spacing: -.045em;
+      line-height: .98;
+      letter-spacing: -.035em;
     }
 
-    .home-heading span {
+    .hero h1 em {
       display: block;
-      color: var(--teal);
-      font-style: italic;
-      margin-top: 9px;
+      color: var(--cyan);
+      font-weight: 400;
     }
 
-    .home-heading .heading-small {
-      display: block;
-      margin: 17px 0 0;
-      color: #9aafbc;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-style: normal;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-
-    .home-description {
-      max-width: 435px;
-      margin: 31px 0 0;
+    .hero-description {
+      max-width: 575px;
+      margin: 0;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
+      font-size: 16px;
+      line-height: 1.9;
     }
 
-    .home-actions {
+    .hero-actions {
       display: flex;
       align-items: center;
-      gap: 24px;
       flex-wrap: wrap;
+      gap: 22px;
       margin-top: 32px;
     }
 
-    .home-primary {
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      min-height: 49px;
+      gap: 12px;
+      min-height: 51px;
       padding: 0 22px;
-      color: white;
-      background: var(--teal);
-      border-radius: 8px;
-      font-size: 12px;
+      border: 1px solid rgba(49,217,231,.38);
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 9px 23px rgba(8,127,145,.17);
       transition: .25s;
     }
 
-    .home-primary:hover {
+    .pill-btn.primary {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #04121a;
+      box-shadow: 0 12px 32px rgba(49,217,231,.14);
+    }
+
+    .pill-btn:hover {
       transform: translateY(-3px);
-      background: #066b7a;
-      box-shadow: 0 13px 27px rgba(8,127,145,.23);
+      box-shadow: 0 14px 36px rgba(49,217,231,.2);
     }
 
-    .home-secondary {
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-      border-bottom: 1px solid #a8c4d0;
-      padding-bottom: 5px;
-      transition: .2s;
+    .text-link {
+      display: inline-flex;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(165,140,255,.55);
+      color: #67589e;
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    .home-secondary:hover {
-      color: var(--teal);
-      border-color: var(--teal);
+    .text-link:hover {
+      color: var(--cyan);
     }
 
     /* PORTRAIT */
 
-    .home-portrait-area {
+    .hero-visual {
       position: relative;
-      min-height: 510px;
+      min-height: 525px;
       display: grid;
       place-items: center;
+      perspective: 1200px;
     }
 
-    .home-orbit {
+    .portrait-aura {
       position: absolute;
-      width: 440px;
-      max-width: 100%;
+      width: min(450px,95%);
       aspect-ratio: 1;
-      border: 1px solid rgba(8,143,158,.13);
       border-radius: 50%;
-      animation: orbit-rotate 30s linear infinite;
+      background: radial-gradient(circle,rgba(49,217,231,.18),rgba(83,111,201,.07) 48%,transparent 70%);
     }
 
-    .home-orbit::before {
+    .portrait-aura::before {
       content: "";
       position: absolute;
-      inset: 24px;
-      border: 1px dashed rgba(140,131,216,.28);
+      inset: 8%;
+      border: 1px solid rgba(163,145,255,.25);
       border-radius: 50%;
     }
 
-    .home-orbit::after {
-      content: "✦";
-      position: absolute;
-      top: 15%;
-      right: 11%;
-      color: var(--teal);
-      font-size: 19px;
-      text-shadow: 0 0 14px var(--cyan);
-    }
-
-    .home-aura {
-      position: absolute;
-      width: 340px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(74,207,199,.25), rgba(169,155,233,.12) 55%, transparent 72%);
-      filter: blur(10px);
-    }
-
-    .home-photo-frame {
+    .portrait-card {
       position: relative;
       z-index: 2;
-      width: min(315px, 75%);
-      height: 420px;
-      padding: 6px;
-      border-radius: 165px 165px 25px 25px;
-      background: conic-gradient(
-        from 0deg,
-        #8ee8d9,
-        #a7d5ff,
-        #c4b4f6,
-        #e0d4ff,
-        #8ee8d9
-      );
-      box-shadow: 0 25px 65px rgba(49,126,153,.19);
-      animation: frame-glow 12s linear infinite;
+      width: min(365px,80%);
+      height: 480px;
+      padding: 8px;
+      border-radius: 27px;
+      background: conic-gradient(from 25deg,#f7f4ff,#47eaff,#8c68ff,#ff7ac8,#ffe18a,#50e9ef,#f7f4ff);
+      box-shadow: 0 30px 75px rgba(0,0,0,.48),0 0 45px rgba(49,217,231,.24);
+      transform-style: preserve-3d;
+      transition: transform .2s ease-out;
     }
 
-    .home-photo-inner {
+    .portrait-inner {
+      position: relative;
       height: 100%;
       padding: 5px;
+      border-radius: 20px;
+      background: #f5fbfc;
       overflow: hidden;
-      border-radius: 160px 160px 20px 20px;
-      background: #f5fcff;
     }
 
-    .home-photo-inner img {
+    .portrait-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 30%;
-      border-radius: 155px 155px 16px 16px;
+      object-position: center 34%;
+      border-radius: 15px;
     }
 
-    .home-photo-label {
+    .portrait-corner {
       position: absolute;
-      z-index: 3;
-      left: -45px;
-      bottom: 65px;
-      padding: 13px 17px;
-      border: 1px solid rgba(8,127,145,.13);
-      border-radius: 12px;
-      background: rgba(255,255,255,.92);
-      box-shadow: 0 10px 30px rgba(49,126,153,.09);
-      animation: gentle-float 5s ease-in-out infinite;
+      z-index: 5;
+      width: 23px;
+      height: 23px;
+      border-color: white;
+      border-style: solid;
+      filter: drop-shadow(0 0 5px var(--cyan));
     }
 
-    .home-photo-label small {
-      display: block;
-      margin-bottom: 5px;
-      color: #91a9b6;
-      font-size: 8px;
-      font-weight: 800;
-      letter-spacing: .15em;
+    .portrait-corner.tl {
+      top: 13px;
+      left: 13px;
+      border-width: 1px 0 0 1px;
     }
 
-    .home-photo-label strong {
-      color: var(--teal);
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 400;
-      font-style: italic;
+    .portrait-corner.tr {
+      top: 13px;
+      right: 13px;
+      border-width: 1px 1px 0 0;
     }
 
-    .home-photo-star {
+    .portrait-corner.bl {
+      bottom: 13px;
+      left: 13px;
+      border-width: 0 0 1px 1px;
+    }
+
+    .portrait-corner.br {
+      bottom: 13px;
+      right: 13px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .portrait-spark {
       position: absolute;
-      color: var(--teal);
-      font-size: 24px;
-      animation: gentle-float 4s ease-in-out infinite;
+      z-index: 6;
+      color: #bffaff;
+      text-shadow: 0 0 13px var(--cyan);
+      animation: twinkle 3s infinite;
     }
 
-    .home-photo-star.one {
-      top: 15%;
-      left: 5%;
+    .portrait-spark.s1 {
+      top: 12%;
+      right: -9%;
     }
 
-    .home-photo-star.two {
-      right: 5%;
-      bottom: 19%;
-      color: var(--lavender);
-      animation-delay: 1s;
+    .portrait-spark.s2 {
+      left: -8%;
+      bottom: 24%;
     }
 
-    /* SMALL INTRO STRIP */
-
-    .home-note {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 23px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    .orbit-dot {
+      position: absolute;
+      z-index: 4;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+      animation: float 5s ease-in-out infinite;
     }
 
-    .home-note p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .06em;
+    .orbit-dot.one {
+      top: 17%;
+      left: 8%;
     }
 
-    .home-note strong {
-      color: var(--teal);
-      font-weight: 800;
-    }
-
-    .home-note-mark {
-      color: #9db3bf;
-      font-size: 20px;
-    }
-
-    /* DESTINATIONS */
-
-    .home-explore {
-      padding: 85px 0 95px;
-    }
-
-    .home-section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-
-    .home-section-heading small {
-      display: block;
-      color: var(--teal);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      margin-bottom: 10px;
-    }
-
-    .home-section-heading h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(37px,5vw,55px);
-      font-weight: 400;
-    }
-
-    .home-section-heading p {
-      margin: 0 0 5px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .home-destinations {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .home-destination {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 230px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.72);
-      overflow: hidden;
-      transition: .3s ease;
-    }
-
-    .home-destination:hover {
-      transform: translateY(-6px);
-      border-color: rgba(8,127,145,.38);
-      box-shadow: 0 18px 40px rgba(49,126,153,.10);
-      background: white;
-    }
-
-    .home-destination-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .home-destination-number {
-      color: #a1b4bf;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .home-destination-icon {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      color: var(--teal);
-      background: #e8f8f8;
-      font-size: 20px;
-    }
-
-    .home-destination h3 {
-      margin: 25px 0 8px;
-      font-family: var(--serif);
-      font-size: 37px;
-      font-weight: 400;
-    }
-
-    .home-destination p {
-      max-width: 280px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.8;
-    }
-
-    .home-destination-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 24px;
-      color: var(--teal);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .home-destination-bottom span:last-child {
-      font-size: 22px;
-      transition: transform .25s;
-    }
-
-    .home-destination:hover .home-destination-bottom span:last-child {
-      transform: translate(4px,-4px);
-    }
-
-    .home-destination.tools .home-destination-icon {
-      color: #8075c6;
-      background: #f0edff;
-    }
-
-    .home-destination.tools .home-destination-bottom {
-      color: #8075c6;
-    }
-
-    /* FOOTER */
-
-    .home-footer {
-      padding: 27px 0;
-      border-top: 1px solid var(--line);
-      background: rgba(255,255,255,.42);
-    }
-
-    .home-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .home-footer-brand {
-      font-family: var(--serif);
-      font-size: 20px;
-    }
-
-    .home-footer-brand span {
-      color: var(--teal);
-      font-style: italic;
-    }
-
-    .home-footer p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .home-footer-copy {
-      color: var(--muted);
-      font-size: 10px;
+    .orbit-dot.two {
+      right: 8%;
+      bottom: 23%;
+      background: var(--violet);
+      box-shadow: 0 0 18px var(--violet);
     }
 
     /* ANIMATIONS */
 
-    @keyframes orbit-rotate {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes frame-glow {
-      to { filter: hue-rotate(360deg); }
-    }
-
-    @keyframes gentle-float {
-      50% { transform: translateY(-9px); }
-    }
-
-    .home-reveal {
+    .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      animation: reveal-in .8s ease forwards;
+      transform: translateY(18px);
+      animation: reveal .8s ease forwards;
     }
 
-    .home-delay-1 { animation-delay: .12s; }
-    .home-delay-2 { animation-delay: .25s; }
-    .home-delay-3 { animation-delay: .4s; }
+    .delay1 { animation-delay: .12s; }
+    .delay2 { animation-delay: .25s; }
+    .delay3 { animation-delay: .4s; }
 
-    @keyframes reveal-in {
+    @keyframes reveal {
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
+    @keyframes float {
+      50% { transform: translateY(12px); }
+    }
+
+    @keyframes twinkle {
+      50% { opacity: .35; transform: scale(.8); }
+    }
+
+    /* DESTINATION LINKS */
+
+    .home-destination-links {
+      padding: 55px 0 90px;
+    }
+
+    .destination-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .destination-headline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 165px;
+      padding: 25px 58px 25px 23px;
+      border-top: 1px solid rgba(112,190,255,.3);
+      border-bottom: 1px solid rgba(112,190,255,.18);
+      background: linear-gradient(100deg,rgba(8,20,48,.48),rgba(8,20,48,.12));
+      transition: .25s;
+    }
+
+    .destination-headline:hover {
+      background: rgba(18,55,90,.4);
+      border-color: rgba(49,217,231,.6);
+      transform: translateY(-3px);
+    }
+
+    .destination-headline .eyebrow {
+      margin: 0;
+      font-size: 9px;
+    }
+
+    .destination-title {
+      font-family: 'DM Serif Display',Georgia,serif;
+      font-size: clamp(27px,3.5vw,42px);
+      line-height: 1.05;
+    }
+
+    .destination-title em {
+      display: block;
+      color: var(--cyan);
+    }
+
+    .destination-arrow {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 27px;
+      color: var(--cyan);
+      transition: .25s;
+    }
+
+    .destination-headline:hover .destination-arrow {
+      transform: translate(4px,-55%);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: #657b83;
+      font-size: 12px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     /* RESPONSIVE */
 
-    @media(max-width: 850px) {
-      .home-hero {
-        padding: 55px 0;
+    @media(max-width:900px) {
+      .hero {
+        min-height: auto;
+        padding: 65px 0 35px;
       }
 
-      .home-hero-grid {
+      .hero-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 25px;
       }
 
-      .home-intro {
+      .hero-copy {
         text-align: center;
-        margin: auto;
-      }
-
-      .home-kicker {
-        justify-content: center;
-      }
-
-      .home-description {
         margin-inline: auto;
       }
 
-      .home-actions {
+      .hero-copy .eyebrow {
         justify-content: center;
       }
 
-      .home-portrait-area {
-        min-height: 480px;
+      .hero-description {
+        margin-inline: auto;
       }
 
-      .home-photo-label {
-        left: 3%;
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 490px;
       }
     }
 
-    @media(max-width: 650px) {
-      .home-nav {
-        min-height: 68px;
+    @media(max-width:700px) {
+      .navbar {
+        min-height: 72px;
       }
 
-      .home-menu {
+      .brand-logo {
+        width: 43px;
+        height: 43px;
+      }
+
+      .menu-toggle {
         display: block;
       }
 
-      .home-nav-links {
+      .nav-links {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 72px;
         left: 0;
         right: 0;
-        padding: 12px 5%;
+        padding: 18px 5%;
+        background: rgba(247,251,252,.98);
+        border-bottom: 1px solid var(--line);
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        background: rgba(250,254,255,.98);
-        border-bottom: 1px solid var(--line);
       }
 
-      .home-nav-links.open {
+      .nav-links.open {
         display: flex;
       }
 
-      .home-nav-links a {
+      .nav-link {
+        width: 100%;
         padding: 14px 0;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid rgba(123,178,230,.1);
       }
 
-      .home-heading {
-        font-size: clamp(65px,15vw,88px);
+      .hero {
+        padding-top: 48px;
       }
 
-      .home-description {
-        font-size: 13px;
+      .hero h1 {
+        font-size: clamp(49px,15vw,72px);
       }
 
-      .home-actions {
-        gap: 19px;
+      .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
       }
 
-      .home-portrait-area {
-        min-height: 420px;
+      .hero-actions {
+        gap: 16px;
       }
 
-      .home-orbit {
-        width: 340px;
-      }
-
-      .home-aura {
-        width: 270px;
-      }
-
-      .home-photo-frame {
-        width: 270px;
-        height: 365px;
-      }
-
-      .home-photo-label {
-        bottom: 40px;
-        left: 0;
-        padding: 10px 12px;
-      }
-
-      .home-note {
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-      }
-
-      .home-explore {
-        padding: 65px 0;
-      }
-
-      .home-section-heading {
-        display: block;
-      }
-
-      .home-section-heading p {
-        margin-top: 10px;
-      }
-
-      .home-destinations {
-        grid-template-columns: 1fr;
-        gap: 13px;
-      }
-
-      .home-destination {
-        min-height: 210px;
-        padding: 23px;
-      }
-
-      .home-footer-row {
-        text-align: center;
+      .hero-actions .pill-btn,
+      .hero-actions .text-link {
+        width: 100%;
         justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 425px;
+      }
+
+      .portrait-card {
+        width: min(315px,78%);
+        height: 410px;
+      }
+
+      .home-destination-links {
+        padding: 25px 0 60px;
+      }
+
+      .destination-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .destination-headline {
+        min-height: 125px;
+        padding: 20px 55px 20px 17px;
+      }
+
+      .destination-title {
+        font-size: 32px;
+      }
+
+      .cosmic-magnetic-glow {
+        width: 230px;
+        height: 230px;
       }
     }
 
-    @media(max-width: 370px) {
-      .home-photo-frame {
-        width: 245px;
-        height: 340px;
+    @media(max-width:380px) {
+      .hero h1 {
+        font-size: 48px;
       }
 
-      .home-portrait-area {
+      .hero-visual {
         min-height: 390px;
       }
 
-      .home-heading {
-        font-size: 59px;
+      .portrait-card {
+        height: 355px;
       }
     }
 
-    @media(prefers-reduced-motion: reduce) {
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       *,
       *::before,
       *::after {
         animation: none !important;
         transition: none !important;
-        scroll-behavior: auto !important;
       }
 
-      .home-reveal {
+      .reveal {
         opacity: 1;
         transform: none;
       }
+
+      .cosmic-magnetic-glow {
+        display: none;
+      }
     }
-    
-/* VISITOR COUNTER */
-.visitor-section {
-  padding: 65px 20px 75px;
-  display: flex;
-  justify-content: center;
-}
 
-.visitor-card {
-  width: min(100%, 620px);
-  position: relative;
-  text-align: center;
-  padding: 42px 25px;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #f0faff, #f8f4ff);
-  border: 1px solid rgba(100, 170, 220, .22);
-  box-shadow: 0 15px 50px rgba(80, 130, 180, .10);
-  overflow: hidden;
-}
 
-.visitor-sparkle {
-  display: block;
-  font-size: 28px;
-  color: #35a9bb;
-  margin-bottom: 12px;
-}
+    /* LIVING CANVAS — editorial portfolio treatment */
+    body { background: var(--space); color: var(--text); }
+    .cosmic-backdrop {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(8,203,208,.10), transparent 27%),
+        radial-gradient(circle at 88% 36%, rgba(165,140,255,.10), transparent 28%),
+        linear-gradient(135deg,#fbfdfd 0%,#f4f9fa 55%,#f8f6ff 100%);
+    }
+    .hero { min-height: 690px; padding-top: 72px; }
+    .hero h1 { color: #173641; font-size: clamp(64px,8.4vw,112px); letter-spacing:-.055em; }
+    .hero h1 em { color: #087f91; }
+    .hero-description { color: #607780; max-width: 510px; }
+    .eyebrow { color:#52717b; }
+    .pill-btn.primary { background:#087f91; border-color:#087f91; color:#fff; box-shadow:0 12px 30px rgba(8,127,145,.18); }
+    .text-link { color:#65589b; border-color:rgba(139,120,200,.48); }
+    .portrait-aura { background:radial-gradient(circle,rgba(8,203,208,.20),rgba(139,120,200,.12) 48%,transparent 72%); }
+    .portrait-card { box-shadow:0 28px 75px rgba(34,82,94,.18),0 0 38px rgba(8,203,208,.18); }
+    .home-destination-links { padding:42px 0 90px; }
+    .destination-headline { background:rgba(255,255,255,.72); border:1px solid rgba(20,91,108,.13); border-radius:22px; box-shadow:0 14px 40px rgba(26,75,88,.06); }
+    .destination-headline:hover { background:#fff; border-color:rgba(8,127,145,.38); }
+    .destination-title { color:#183640; }
+    .site-footer { color:#657b83; border-color:var(--line); }
+    .menu-toggle { background:#fff; border-color:var(--line); }
+    .menu-toggle span { background:#18323c; }
+    .nav-links.open { background:rgba(247,251,252,.98); }
 
-.visitor-eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  color: #568b9b;
-}
+    .canvas-intro { padding:76px 0 34px; }
+    .canvas-intro-inner { display:grid; grid-template-columns: .8fr 1.2fr; gap:40px; align-items:end; border-top:1px solid var(--line); padding-top:28px; }
+    .canvas-kicker { color:#087f91; font-size:10px; font-weight:800; letter-spacing:.22em; margin-bottom:15px; }
+    .canvas-intro h2 { font:400 clamp(38px,5.4vw,68px)/1.03 'DM Serif Display',Georgia,serif; letter-spacing:-.035em; color:#183640; }
+    .canvas-intro h2 em { color:#8b78c8; }
+    .canvas-intro p { max-width:470px; color:#657b83; line-height:1.9; font-size:14px; }
+    .canvas-marquee { overflow:hidden; padding:17px 0; border-block:1px solid var(--line); background:rgba(255,255,255,.48); }
+    .canvas-marquee-track { display:flex; width:max-content; gap:34px; animation:canvas-drift 34s linear infinite; color:#64818a; font-size:11px; font-weight:800; letter-spacing:.22em; }
+    .canvas-marquee-track span { white-space:nowrap; }
+    .canvas-marquee-track b { color:#0c9aaa; font-weight:400; }
+    @keyframes canvas-drift { to { transform:translateX(-50%); } }
+    .living-grid-section { padding:72px 0 100px; }
+    .living-grid-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:28px; }
+    .living-grid-heading h2 { font:400 clamp(38px,5vw,62px)/1 'DM Serif Display',Georgia,serif; color:#183640; letter-spacing:-.035em; }
+    .living-grid-heading p { max-width:300px; color:#71858c; font-size:13px; line-height:1.8; }
+    .living-grid { display:grid; grid-template-columns:1.15fr .85fr 1fr; grid-template-rows:230px 220px; gap:15px; }
+    .living-tile { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:23px; border-radius:20px; overflow:hidden; border:1px solid rgba(20,91,108,.12); background:#fff; box-shadow:0 14px 36px rgba(26,75,88,.055); transition:transform .35s,box-shadow .35s; }
+    .living-tile:hover { transform:translateY(-6px); box-shadow:0 22px 48px rgba(26,75,88,.11); }
+    .living-tile:nth-child(1) { grid-row:span 2; background:linear-gradient(145deg,#e3f7f7,#f7f4ff); }
+    .living-tile:nth-child(2) { background:linear-gradient(145deg,#f4efff,#fff); }
+    .living-tile:nth-child(3) { background:linear-gradient(145deg,#fff3e9,#fff); }
+    .living-tile:nth-child(4) { background:linear-gradient(145deg,#eaf3ff,#fff); }
+    .living-tile:nth-child(5) { background:linear-gradient(145deg,#edf8f1,#fff); }
+    .tile-index { color:#6c8991; font-size:10px; letter-spacing:.2em; font-weight:800; }
+    .tile-symbol { position:absolute; right:18px; top:24px; font:400 76px/1 'DM Serif Display',serif; color:rgba(8,127,145,.20); transform:rotate(-8deg); }
+    .living-tile h3 { position:relative; z-index:1; color:#183640; font:400 clamp(25px,3vw,38px)/1.05 'DM Serif Display',Georgia,serif; max-width:230px; }
+    .living-tile p { color:#68818a; font-size:12px; margin-top:9px; line-height:1.65; max-width:240px; }
+    .tile-link { display:inline-flex; align-items:center; gap:9px; color:#087f91; font-size:11px; font-weight:800; letter-spacing:.08em; }
+    .tile-link span { transition:transform .25s; }
+    .living-tile:hover .tile-link span { transform:translate(4px,-3px); }
+    .canvas-note { padding:0 0 86px; }
+    .canvas-note-inner { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:28px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .canvas-note blockquote { max-width:680px; color:#294b56; font:400 clamp(25px,3.5vw,42px)/1.2 'DM Serif Display',Georgia,serif; }
+    .canvas-note small { color:#789098; font-size:10px; letter-spacing:.18em; white-space:nowrap; }
+    @media(max-width:800px) {
+      .canvas-intro-inner { grid-template-columns:1fr; gap:17px; }
+      .living-grid { grid-template-columns:1fr 1fr; grid-template-rows:230px 190px 190px; }
+      .living-tile:nth-child(1) { grid-row:auto; grid-column:span 2; }
+      .living-grid-heading { align-items:start; flex-direction:column; }
+      .canvas-note-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:520px) {
+      .hero { padding-top:50px; }
+      .living-grid-section { padding:50px 0 70px; }
+      .living-grid { grid-template-columns:1fr 1fr; grid-template-rows:210px 185px 185px; gap:10px; }
+      .living-tile { padding:16px; border-radius:16px; }
+      .living-tile:nth-child(1) { grid-column:span 2; }
+      .living-tile h3 { font-size:27px; }
+      .tile-symbol { font-size:58px; }
+      .canvas-intro { padding-top:55px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .canvas-marquee-track { animation:none; } }
 
-.visitor-card h2 {
-  margin: 12px 0;
-  font-family: "Instrument Serif", serif;
-  font-size: clamp(28px, 5vw, 39px);
-  font-weight: 400;
-  color: #23475b;
-}
-
-.visitor-description {
-  max-width: 390px;
-  margin: 0 auto;
-  color: #718594;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.visitor-number {
-  margin-top: 25px;
-  font-size: clamp(38px, 8vw, 55px);
-  font-weight: 800;
-  color: #258eaa;
-  letter-spacing: -2px;
-}
-
-.visitor-caption {
-  color: #8295a3;
-  font-size: 12px;
-  margin-top: 3px;
-}
-
-.visitor-thanks-btn {
-  margin-top: 25px;
-  padding: 13px 23px;
-  border: none;
-  border-radius: 50px;
-  color: white;
-  background: linear-gradient(110deg, #39b5c4, #8e83d8);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform .25s, box-shadow .25s;
-}
-
-.visitor-thanks-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(90, 150, 200, .25);
-}
-
-.visitor-thanks-btn:disabled {
-  opacity: .7;
-  cursor: default;
-  transform: none;
-}
-
-.visitor-message {
-  min-height: 20px;
-  margin-top: 13px;
-  color: #398b91;
-  font-size: 13px;
-}
-
-@media (max-width: 480px) {
-  .visitor-card {
-    padding: 35px 18px;
-  }
-}
-    
   </style>
 
   <script src="js/main.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <div class="home-background" aria-hidden="true"></div>
-  <div class="home-grain" aria-hidden="true"></div>
+  <div class="cosmic-backdrop" aria-hidden="true"></div>
 
-  <!-- NAVIGATION -->
+  <!-- HEADER -->
 
-  <header class="home-header">
-    <nav class="home-nav home-container">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
 
-      <a href="index.html" class="home-brand">
-        <img src="assets/images/logo.jpg" alt="SM Logo">
-        <span>Sitanshu <span>Maurya.</span></span>
+      <a href="index.html" class="brand">
+        <img
+          src="assets/images/logo.jpg"
+          alt="SM logo"
+          class="brand-logo"
+          width="46"
+          height="46"
+        >
+        <span>Sitanshu <strong>Maurya.</strong></span>
       </a>
 
       <button
-        class="home-menu"
-        id="homeMenu"
-        aria-label="Open navigation"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
         aria-expanded="false"
-        aria-controls="homeNavLinks"
+        aria-controls="navLinks"
         type="button"
-      >☰</button>
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <div class="home-nav-links" id="homeNavLinks">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="tools.html">Tools</a>
-        <a href="contact.html">Contact</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="tools.html" class="nav-link">Tools</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </div>
 
     </nav>
   </header>
 
+  <!-- MAIN -->
+
   <main>
 
-    <!-- HERO -->
+    <section class="hero" id="home">
 
-    <section class="home-hero">
-      <div class="home-container home-hero-grid">
+      <div class="container hero-grid">
 
-        <div class="home-intro">
+        <div class="hero-copy">
 
-          <div class="home-kicker home-reveal">
-            A PERSONAL SPACE · EST. 2024
-          </div>
-
-          <h1 class="home-heading home-reveal home-delay-1">
-            A little
-            <span>world of</span>
-            my own.
-            <span class="heading-small">IDEAS · CREATION · POSSIBILITIES</span>
-          </h1>
-
-          <p class="home-description home-reveal home-delay-2">
-            Hello, I'm Sitanshu. This is where my ideas take shape,
-            creativity finds its way, and little experiments become
-            something meaningful. Welcome to my corner of the universe.
+          <p class="eyebrow reveal">
+            WELCOME TO MY UNIVERSE
           </p>
 
-          <div class="home-actions home-reveal home-delay-3">
+          <h1 class="reveal delay1">
+            Ideas have
+            <em>a universe.</em>
+          </h1>
 
-            <a href="projects.html" class="home-primary">
-              Explore my world <span>↗</span>
+          <p class="hero-description reveal delay2">
+            I'm Sitanshu. I explore science, technology, design
+            and creativity — collecting ideas, building things
+            and sharing what I discover along the way.
+          </p>
+
+          <div class="hero-actions reveal delay3">
+
+            <a class="pill-btn primary" href="projects.html">
+              Explore my projects
+              <span aria-hidden="true">↗</span>
             </a>
 
-            <a href="about.html" class="home-secondary">
-              A little about me
+            <a class="text-link" href="about.html">
+              Discover my story
             </a>
 
           </div>
 
         </div>
 
-        <!-- PORTRAIT -->
+        <div
+          class="hero-visual"
+          aria-label="Portrait of Sitanshu Maurya"
+        >
 
-        <div class="home-portrait-area">
+          <div class="portrait-aura" aria-hidden="true"></div>
 
-          <div class="home-orbit" aria-hidden="true"></div>
-          <div class="home-aura" aria-hidden="true"></div>
+          <span class="orbit-dot one" aria-hidden="true"></span>
+          <span class="orbit-dot two" aria-hidden="true"></span>
 
-          <span class="home-photo-star one">✧</span>
-          <span class="home-photo-star two">✦</span>
+          <div class="portrait-card tilt-card">
 
-          <div class="home-photo-frame">
+            <span class="portrait-corner tl"></span>
+            <span class="portrait-corner tr"></span>
+            <span class="portrait-corner bl"></span>
+            <span class="portrait-corner br"></span>
 
-            <div class="home-photo-inner">
+            <span class="portrait-spark s1">✦</span>
+            <span class="portrait-spark s2">✧</span>
+
+            <div class="portrait-inner">
               <img
                 src="assets/images/profile.jpg"
-                alt="Sitanshu Maurya"
+                alt="Portrait of Sitanshu Maurya"
                 width="355"
                 height="470"
                 fetchpriority="high"
@@ -1012,99 +907,92 @@
 
           </div>
 
-          <div class="home-photo-label">
-            <small>A LITTLE REMINDER</small>
-            <strong>Keep creating. ✦</strong>
-          </div>
-
         </div>
 
       </div>
+
     </section>
 
-    <!-- PERSONAL NOTE -->
 
-    <section class="home-container">
-      <div class="home-note">
-
-        <p>
-          <strong>01 / </strong>
-          Not everything needs a reason. Some things are made simply because they bring joy.
-        </p>
-
-        <span class="home-note-mark">✳</span>
-
+    <!-- LIVING CANVAS: editorial introduction -->
+    <section class="canvas-intro">
+      <div class="container canvas-intro-inner">
+        <div>
+          <p class="canvas-kicker">A PERSONAL COLLECTION · 2026</p>
+          <h2>Not just a portfolio.<br><em>A living canvas.</em></h2>
+        </div>
+        <p>A place for ideas taking shape — from small digital experiments to stories, photographs, useful tools and things I'm still figuring out. Every corner is a work in progress.</p>
       </div>
     </section>
 
-    <!-- EXPLORE -->
+    <div class="canvas-marquee" aria-label="Explore interests">
+      <div class="canvas-marquee-track" aria-hidden="true">
+        <span>SCIENCE <b>✳</b></span><span>DESIGN <b>✳</b></span><span>STORIES <b>✳</b></span><span>PHOTOGRAPHY <b>✳</b></span><span>TECHNOLOGY <b>✳</b></span><span>EXPERIMENTS <b>✳</b></span><span>SCIENCE <b>✳</b></span><span>DESIGN <b>✳</b></span><span>STORIES <b>✳</b></span><span>PHOTOGRAPHY <b>✳</b></span><span>TECHNOLOGY <b>✳</b></span><span>EXPERIMENTS <b>✳</b></span>
+      </div>
+    </div>
 
-    <section class="home-explore" id="explore">
-
-      <div class="home-container">
-
-        <div class="home-section-heading">
-
-          <div>
-            <small>TAKE A LOOK AROUND</small>
-            <h2>Explore my little world.</h2>
-          </div>
-
-          <p>Two doors. Many possibilities. ↗</p>
-
+    <section class="living-grid-section" aria-labelledby="livingGridTitle">
+      <div class="container">
+        <div class="living-grid-heading">
+          <div><p class="canvas-kicker">WANDER A LITTLE</p><h2 id="livingGridTitle">Different sides of<br>the same universe.</h2></div>
+          <p>Pick a direction. There's always something new being added here.</p>
         </div>
-
-        <div class="home-destinations">
-
-          <!-- PROJECTS -->
-
-          <a href="projects.html" class="home-destination">
-
-            <div class="home-destination-top">
-              <span class="home-destination-number">01 — THE COLLECTION</span>
-              <span class="home-destination-icon">✧</span>
-            </div>
-
-            <div>
-              <h3>Things I've created.</h3>
-              <p>
-                Projects, experiments, digital creations and ideas
-                that found their way into reality.
-              </p>
-            </div>
-
-            <div class="home-destination-bottom">
-              <span>Explore projects</span>
-              <span>↗</span>
-            </div>
-
-          </a>
-
-          <!-- UTILITY LAB -->
-
-          <a href="tools.html" class="home-destination tools">
-
-            <div class="home-destination-top">
-              <span class="home-destination-number">02 — THE UTILITY LAB</span>
-              <span class="home-destination-icon">⌘</span>
-            </div>
-
-            <div>
-              <h3>Little things that help.</h3>
-              <p>
-                Useful digital tools, simple utilities and
-                small solutions for everyday tasks.
-              </p>
-            </div>
-
-            <div class="home-destination-bottom">
-              <span>Enter Utility Lab</span>
-              <span>↗</span>
-            </div>
-
-          </a>
-
+        <div class="living-grid">
+          <a class="living-tile" href="projects.html"><span class="tile-index">01 / CREATE</span><span class="tile-symbol">✳</span><div><h3>Things made with ideas.</h3><p>Projects, digital creations and experiments in progress.</p></div><span class="tile-link">EXPLORE PROJECTS <span>↗</span></span></a>
+          <a class="living-tile" href="tools.html"><span class="tile-index">02 / MAKE</span><span class="tile-symbol">⌘</span><div><h3>Little useful things.</h3><p>Simple tools built to make everyday tasks easier.</p></div><span class="tile-link">OPEN THE LAB <span>↗</span></span></a>
+          <a class="living-tile" href="about.html"><span class="tile-index">03 / DISCOVER</span><span class="tile-symbol">◌</span><div><h3>The person behind it.</h3><p>Interests, experiences and the journey so far.</p></div><span class="tile-link">GET TO KNOW ME <span>↗</span></span></a>
+          <a class="living-tile" href="articles.html"><span class="tile-index">04 / THINK</span><span class="tile-symbol">✎</span><div><h3>Notes worth keeping.</h3><p>Books, thoughts and subjects I'm exploring.</p></div><span class="tile-link">READ & EXPLORE <span>↗</span></span></a>
+          <a class="living-tile" href="contact.html"><span class="tile-index">05 / CONNECT</span><span class="tile-symbol">↗</span><div><h3>Leave a little note.</h3><p>Ideas, conversations and collaborations start here.</p></div><span class="tile-link">SAY HELLO <span>↗</span></span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="canvas-note">
+      <div class="container canvas-note-inner">
+        <blockquote>“A small space to make, explore, and leave things a little better than I found them.”</blockquote>
+        <small>AN ONGOING WORK IN PROGRESS</small>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+
+    <section class="home-destination-links" aria-label="Explore more">
+
+      <div class="container destination-list">
+
+        <a class="destination-headline" href="projects.html">
+
+          <span class="eyebrow">
+            THE COLLECTION
+          </span>
+
+          <span class="destination-title">
+            Projects
+            <em>in motion.</em>
+          </span>
+
+          <span class="destination-arrow" aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
+
+        <a class="destination-headline tools-destination" href="tools.html">
+
+          <span class="eyebrow">
+            UTILITY LAB
+          </span>
+
+          <span class="destination-title">
+            Explore the
+            <em>Utility Lab.</em>
+          </span>
+
+          <span class="destination-arrow" aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
 
       </div>
 
@@ -1112,102 +1000,62 @@
 
   </main>
 
-<!-- VISITOR COUNTER -->
-<section class="visitor-section">
-  <div class="visitor-card">
-    <span class="visitor-sparkle">✦</span>
-    <p class="visitor-eyebrow">A LITTLE THANK YOU</p>
-
-    <h2>Every visit leaves a little light.</h2>
-
-    <p class="visitor-description">
-      Thank you for exploring my little universe.
-      Your visit means more than you know.
-    </p>
-
-    <div class="visitor-number" id="visitorCount">—</div>
-    <p class="visitor-caption">Visitors who left a little light</p>
-
-    <button id="thankYouVisit" class="visitor-thanks-btn" type="button">
-      ✨ Leave a little thank you
-    </button>
-
-    <p id="visitorMessage" class="visitor-message"
-       role="status" aria-live="polite"></p>
-  </div>
-</section>
-  
   <!-- FOOTER -->
 
-  <footer class="home-footer">
+  <footer class="site-footer">
 
-    <div class="home-container home-footer-row">
+    <div class="container footer-row">
 
-      <div>
-        <div class="home-footer-brand">
-          Sitanshu <span>Maurya.</span>
-        </div>
-        <p>A little corner of a very big universe.</p>
-      </div>
+      <span>
+        <strong style="color:#18323c">
+          Sitanshu Maurya.
+        </strong>
+        <br>
+        One small corner of a very big universe.
+      </span>
 
-      <div class="home-footer-copy">
-        © <span id="currentYear"></span> Sitanshu Maurya. Made with care.
-      </div>
+      <span>
+        © <span id="currentYear"></span> Sitanshu Maurya
+      </span>
 
     </div>
 
   </footer>
+  
+<script>
+document.getElementById("currentYear")?.append(String(new Date().getFullYear()));
+</script>
 
-  <!-- NAVIGATION + YEAR -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const menuButton = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
+  if (!menuButton || !navLinks) return;
 
-      const menu = document.getElementById("homeMenu");
-      const nav = document.getElementById("homeNavLinks");
+  menuButton.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("open");
 
-      if (menu && nav) {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
 
-        menu.addEventListener("click", function () {
-
-          const opened = nav.classList.toggle("open");
-
-          menu.setAttribute("aria-expanded", String(opened));
-          menu.textContent = opened ? "×" : "☰";
-          menu.setAttribute(
-            "aria-label",
-            opened ? "Close navigation" : "Open navigation"
-          );
-
-        });
-
-        nav.querySelectorAll("a").forEach(function (link) {
-
-          link.addEventListener("click", function () {
-            nav.classList.remove("open");
-            menu.setAttribute("aria-expanded", "false");
-            menu.textContent = "☰";
-            menu.setAttribute("aria-label", "Open navigation");
-          });
-
-        });
-
-      }
-
-      const year = document.getElementById("currentYear");
-
-      if (year) {
-        year.textContent = new Date().getFullYear();
-      }
-
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
     });
-  </script>
+  });
+});
+</script>
 
-  <!-- EXISTING SITE FEATURES -->
-
-  <script src="js/magnetic-particles.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="js/rating.js" defer></script>
-<script src="js/visitor-counter.js" defer></script>
+<script src="js/magnetic-particles.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="js/rating.js" defer></script>
 </body>
 </html>
+
