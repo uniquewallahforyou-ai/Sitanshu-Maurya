@@ -804,6 +804,201 @@
     }
     @media(prefers-reduced-motion:reduce) { .canvas-marquee-track { animation:none; } }
 
+
+    
+/* HACKIAN × LIVING CANVAS */
+.hackian-section {
+  position: relative;
+  padding: 90px 0;
+  overflow: hidden;
+  background: #070b17;
+  color: #edfaff;
+  isolation: isolate;
+}
+
+.hackian-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 40%, rgba(0,220,255,.13), transparent 35%),
+    radial-gradient(circle at 85% 60%, rgba(133,90,255,.15), transparent 35%);
+  z-index: -1;
+}
+
+.hackian-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.hackian-label {
+  color: #53eaff;
+  font: 700 10px Manrope,sans-serif;
+  letter-spacing: .22em;
+}
+
+.hackian-copy h2 {
+  font: 400 clamp(42px,6vw,76px)/1.05 'DM Serif Display',serif;
+  margin: 22px 0;
+}
+
+.hackian-copy h2 em {
+  color: #58eaff;
+}
+
+.hackian-copy p {
+  color: #9baebe;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 450px;
+}
+
+.agent-panel {
+  position: relative;
+  padding: 25px;
+  border: 1px solid rgba(73,222,255,.2);
+  border-radius: 22px;
+  background: rgba(15,24,43,.82);
+  box-shadow: 0 25px 80px rgba(0,0,0,.4),
+              0 0 50px rgba(0,190,255,.07);
+  overflow: hidden;
+}
+
+.agent-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.agent-status {
+  color: #62e9bc;
+  font-size: 10px;
+}
+
+.agent-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #62e9bc;
+  box-shadow: 0 0 12px #62e9bc;
+  animation: agentPulse 1.8s infinite;
+}
+
+.agent-core {
+  position: relative;
+  width: 175px;
+  height: 175px;
+  margin: 30px auto;
+  display: grid;
+  place-items: center;
+}
+
+.agent-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(69,222,255,.35);
+  border-radius: 50%;
+  animation: agentSpin 12s linear infinite;
+}
+
+.agent-orbit::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 18px;
+  left: 20px;
+  border-radius: 50%;
+  background: #58eaff;
+  box-shadow: 0 0 18px #58eaff;
+}
+
+.agent-orbit.second {
+  inset: 17px;
+  border-color: rgba(158,112,255,.45);
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.agent-orbit.third {
+  inset: 35px;
+  border-style: dashed;
+  animation-duration: 18s;
+}
+
+.agent-symbol {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  color: #6ceaff;
+  font-size: 30px;
+  background: linear-gradient(145deg,#102b46,#17203e);
+  border: 1px solid rgba(83,234,255,.4);
+  box-shadow: 0 0 35px rgba(52,211,255,.2);
+}
+
+.agent-log {
+  display: grid;
+  gap: 13px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  font: 11px monospace;
+  color: #91a8bc;
+}
+
+.agent-log div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.agent-log span:last-child {
+  color: #62e9bc;
+}
+
+.agent-bottom {
+  margin-top: 23px;
+  color: #6c8299;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+@keyframes agentSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes agentPulse {
+  50% { opacity: .35; }
+}
+
+@media(max-width:800px) {
+  .hackian-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .hackian-section {
+    padding: 65px 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .agent-orbit,
+  .agent-status::before {
+    animation: none;
+  }
+    }
+    
   </style>
 
   <script src="js/main.js" defer></script>
