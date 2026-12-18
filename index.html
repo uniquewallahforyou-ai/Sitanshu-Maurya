@@ -38,11 +38,292 @@
 @media(max-width:700px){.navbar{min-height:67px}.brand-logo{width:39px;height:39px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:67px;left:0;right:0;padding:12px 5% 18px;flex-direction:column;align-items:stretch;gap:0;background:#f5fcfff2;border-bottom:1px solid white;backdrop-filter:blur(20px)}.nav-links.open{display:flex;animation:menuIn .2s ease both}@keyframes menuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}.nav-link{padding:13px 0;border-bottom:1px solid #087f9114}.nav-link:after{display:none}.hero{min-height:0;padding:52px 0 38px}.hero h1{font-size:clamp(59px,16vw,80px)}.hero-description{font-size:13px}.hero-visual{min-height:420px}.desktop-shell{width:100%;padding:7px;border-radius:20px}.desktop-screen{min-height:310px}.desktop-content{padding:16px}.desktop-heading{font-size:25px;margin:17px 0 12px}.folder-grid{gap:7px}.folder{min-height:75px;gap:6px}.folder-icon{font-size:20px}.folder span:last-child{font-size:8px}.desktop-bottom{margin-top:11px}.float-window{padding:9px 11px}.window-left{left:-2%;top:7%}.window-right{right:-2%;bottom:7%}.explore-section{padding:68px 0 62px}.explore-grid{gap:12px}.explore-card{min-height:205px;padding:19px}.closing-note{padding-bottom:62px}.note-panel{padding:27px 23px}.interest-track{gap:24px}.interest-track b{margin-left:24px}}
 @media(max-width:430px){.hero-visual{min-height:370px}.desktop-screen{min-height:280px}.desktop-content{padding:13px}.desktop-heading{font-size:22px}.folder{min-height:66px}.folder-icon{font-size:18px}.desktop-date{display:none}.float-window strong{font-size:9px}.window-left{left:-3%}.window-right{right:-3%}.bubble{width:38px;height:38px}.explore-grid{grid-template-columns:1fr}.explore-card{min-height:190px}.hero-actions .button-primary{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.interest-track{animation:none}.desktop-shell{animation:none}}
+
+/* =========================================
+   FIVE LIGHTWEIGHT HOMEPAGE ENHANCEMENTS
+========================================= */
+
+/* 1. Interactive folder preview */
+.folder {
+  cursor: pointer;
+}
+
+.folder-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(24, 57, 69, .16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+.folder-preview.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.preview-card {
+  width: min(390px, 100%);
+  padding: 25px;
+  border: 1px solid #ffffffed;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #ffffffdf, #effaffd9);
+  box-shadow: 0 25px 80px #245c702b, inset 0 1px 3px white;
+  transform: translateY(15px) scale(.97);
+  transition: transform .25s;
+}
+
+.folder-preview.active .preview-card {
+  transform: translateY(0) scale(1);
+}
+
+.preview-close {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: #ffffffb8;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.preview-icon {
+  display: block;
+  margin: 12px 0;
+  font-size: 36px;
+}
+
+.preview-card h3 {
+  margin: 0 0 9px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.preview-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.preview-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 19px;
+  border: 1px solid white;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #62e4e9, #a8f0f1);
+  color: #092b30;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.preview-cancel {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 2. Subtle desktop cursor glow */
+.cursor-glow {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(8, 203, 211, .10) 0%,
+    rgba(8, 203, 211, .045) 35%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .3s;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-glow.visible {
+    opacity: 1;
+  }
+}
+
+/* 3. Live date and time */
+.desktop-date {
+  text-align: right;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 4. First-visit welcome notification */
+.welcome-toast {
+  position: fixed;
+  z-index: 90;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: min(340px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid #ffffffed;
+  border-radius: 17px;
+  background: #ffffffd9;
+  box-shadow: 0 15px 45px #356a8224, inset 0 1px 2px white;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity .3s, transform .3s, visibility .3s;
+}
+
+.welcome-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast-icon {
+  display: grid;
+  flex: 0 0 37px;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 1px solid white;
+  border-radius: 12px;
+  background: #dffbfc;
+  font-size: 18px;
+}
+
+.toast-content {
+  flex: 1;
+}
+
+.toast-content strong {
+  display: block;
+  margin: 2px 0 4px;
+  font-size: 12px;
+}
+
+.toast-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.toast-close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #71878d;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* 5. Scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  z-index: 110;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg, #08cbd3, #8d9cff, #d4a6ff);
+  box-shadow: 0 0 12px #08cbd366;
+  pointer-events: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  .cursor-glow {
+    display: none;
+  }
+
+  .welcome-toast {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .preview-card {
+    padding: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-preview,
+  .preview-card,
+  .welcome-toast {
+    transition: none;
+  }
+}
+
+
 </style>
 <script src="js/main.js" defer></script>
 </head>
 <body>
-<div class="glass-world" aria-hidden="true"><div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div><div class="glow glow-four"></div></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Desktop cursor glow -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- First-visit welcome notification -->
+<div class="welcome-toast" id="welcomeToast" role="status" aria-live="polite">
+  <span class="toast-icon">✦</span>
+  <div class="toast-content">
+    <strong>Welcome, explorer!</strong>
+    <p>Take your time, explore a little and discover something interesting.</p>
+  </div>
+  <button class="toast-close" id="toastClose" aria-label="Dismiss welcome message" type="button">×</button>
+</div>
+
+<!-- Interactive folder preview -->
+<div class="folder-preview" id="folderPreview" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="preview-card">
+    <button class="preview-close" id="previewClose" type="button" aria-label="Close preview">×</button>
+    <span class="preview-icon" id="previewIcon">📁</span>
+    <h3 id="previewTitle">Explore</h3>
+    <p id="previewDescription">Discover this part of my universe.</p>
+    <div class="preview-actions">
+      <a class="preview-open" id="previewOpen" href="projects.html">Open this page ↗</a>
+      <button class="preview-cancel" id="previewCancel" type="button">Maybe later</button>
+    </div>
+  </div>
+</div>
+
+  
+  <div class="glass-world" aria-hidden="true"><div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div><div class="glow glow-four"></div></div>
 
 <header class="site-header">
   <nav class="navbar container" aria-label="Main navigation">
@@ -76,14 +357,14 @@
       <div class="float-window window-left" aria-hidden="true"><small>YOUR NEXT DESTINATION</small><strong>Somewhere interesting ↗</strong></div>
       <div class="float-window window-right" aria-hidden="true"><small>PERSONAL UNIVERSE</small><strong>Create · Learn · Grow</strong></div>
       <div class="desktop-shell">
-        <div class="desktop-topbar"><span class="window-dots"><i></i><i></i><i></i></span><span class="desktop-label">SITANSHU'S SPACE</span><span class="desktop-label">✧ 2026</span></div>
+        <div class="desktop-topbar"><span class="window-dots"><i></i><i></i><i></i></span><span class="desktop-label">SITANSHU'S SPACE</span><span class="desktop-label" id="liveClock">✧ LOADING...</span></div>
         <div class="desktop-screen">
           <div class="screen-sun" aria-hidden="true"></div><div class="screen-stars" aria-hidden="true"></div>
           <div class="desktop-content">
             <div class="desktop-welcome">
               <span class="mini-avatar"><img src="assets/images/profile.jpg" alt="" width="37" height="37"></span>
               <span><small>A LITTLE CORNER OF THE INTERNET</small><strong>Welcome, explorer.</strong></span>
-              <span class="desktop-date">OPEN A FOLDER</span>
+              <span class="desktop-date" id="liveDate">OPEN A FOLDER</span>
             </div>
             <h2 class="desktop-heading">Choose your <em>direction.</em></h2>
             <div class="folder-grid">
@@ -133,6 +414,193 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
   document.addEventListener("click",event=>{if(!navLinks.contains(event.target)&&!menuButton.contains(event.target))closeMenu();});
 })();
 </script>
+  
+/* =========================================
+   FIVE HOMEPAGE ENHANCEMENTS
+========================================= */
+
+(() => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* 1. Interactive folder previews */
+  const preview = document.getElementById("folderPreview");
+  const previewIcon = document.getElementById("previewIcon");
+  const previewTitle = document.getElementById("previewTitle");
+  const previewDescription = document.getElementById("previewDescription");
+  const previewOpen = document.getElementById("previewOpen");
+  const previewClose = document.getElementById("previewClose");
+  const previewCancel = document.getElementById("previewCancel");
+
+  const folderDetails = {
+    "projects.html": {
+      icon: "✳",
+      title: "Projects & Creations",
+      description: "Explore digital creations, experiments, personal projects and ideas taking shape."
+    },
+    "tools.html": {
+      icon: "🧰",
+      title: "Useful Little Tools",
+      description: "Discover simple browser-based utilities designed to make everyday tasks easier."
+    },
+    "about.html": {
+      icon: "🪐",
+      title: "About Me",
+      description: "A little more about the person behind this website, my interests and my journey."
+    },
+    "contact.html": {
+      icon: "💌",
+      title: "Let's Connect",
+      description: "Have a question, an idea or something interesting to share? Let's connect."
+    }
+  };
+
+  let lastFocusedElement = null;
+
+  function closePreview() {
+    preview.classList.remove("active");
+    document.body.style.overflow = "";
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  document.querySelectorAll(".folder").forEach(folder => {
+    folder.addEventListener("click", event => {
+      const destination = folder.getAttribute("href");
+      const details = folderDetails[destination];
+
+      if (!details || !preview) return;
+
+      event.preventDefault();
+      lastFocusedElement = folder;
+
+      previewIcon.textContent = details.icon;
+      previewTitle.textContent = details.title;
+      previewDescription.textContent = details.description;
+      previewOpen.href = destination;
+
+      preview.classList.add("active");
+      document.body.style.overflow = "hidden";
+      previewClose.focus();
+    });
+  });
+
+  [previewClose, previewCancel].forEach(button => {
+    button?.addEventListener("click", closePreview);
+  });
+
+  preview?.addEventListener("click", event => {
+    if (event.target === preview) closePreview();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && preview?.classList.contains("active")) {
+      closePreview();
+    }
+  });
+
+  /* 2. Desktop cursor glow */
+  const cursorGlow = document.getElementById("cursorGlow");
+  const desktopPointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  );
+
+  if (cursorGlow && desktopPointer.matches && !reduceMotion) {
+    document.addEventListener("pointermove", event => {
+      cursorGlow.style.transform =
+        `translate(${event.clientX - 140}px, ${event.clientY - 140}px)`;
+      cursorGlow.classList.add("visible");
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      cursorGlow.classList.remove("visible");
+    });
+  }
+
+  /* 3. Live local date and time */
+  const liveClock = document.getElementById("liveClock");
+  const liveDate = document.getElementById("liveDate");
+
+  function updateClock() {
+    const now = new Date();
+
+    if (liveClock) {
+      liveClock.textContent = "✧ " + now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    if (liveDate) {
+      liveDate.textContent = now.toLocaleDateString([], {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  /* 4. Welcome notification — once per browser */
+  const welcomeToast = document.getElementById("welcomeToast");
+  const toastClose = document.getElementById("toastClose");
+
+  if (welcomeToast) {
+    let alreadyVisited = false;
+
+    try {
+      alreadyVisited = localStorage.getItem("sitanshuHomeVisited") === "yes";
+    } catch (error) {
+      alreadyVisited = false;
+    }
+
+    if (!alreadyVisited) {
+      setTimeout(() => {
+        welcomeToast.classList.add("show");
+
+        try {
+          localStorage.setItem("sitanshuHomeVisited", "yes");
+        } catch (error) {
+          // The notification still works if storage is unavailable.
+        }
+      }, 1200);
+    }
+  }
+
+  toastClose?.addEventListener("click", () => {
+    welcomeToast.classList.remove("show");
+  });
+
+  /* 5. Scroll progress */
+  const progressBar = document.getElementById("scrollProgress");
+  let scrollTicking = false;
+
+  function updateScrollProgress() {
+    if (!progressBar) return;
+
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollableHeight > 0
+      ? (window.scrollY / scrollableHeight) * 100
+      : 0;
+
+    progressBar.style.width = `${Math.min(100, progress)}%`;
+    scrollTicking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollProgress);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  updateScrollProgress();
+})();
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/rating.js" defer></script>
 </body>
