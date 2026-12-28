@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://sitanshu.qd.je/sitemap.xml
+
+Sitemap: https://uniquewallahforyou-ai.github.io/Sitanshu-Maurya/sitemap.xml
