@@ -1322,6 +1322,8 @@ summary:focus-visible,
 
     <div class="project-grid" id="projectGrid">
 
+      <!-- PROJECT 01: BLOG -->
+
       <article class="project-card" data-category="content">
 
         <div class="project-art art-blog">
@@ -1375,6 +1377,8 @@ summary:focus-visible,
 
         </div>
       </article>
+
+      <!-- PROJECT 02: YOUTUBE -->
 
       <article class="project-card" data-category="content">
 
@@ -1430,6 +1434,8 @@ summary:focus-visible,
 
         </div>
       </article>
+
+      <!-- PROJECT 03: DIGITAL STORES -->
 
       <article class="project-card" data-category="business">
 
@@ -1495,47 +1501,46 @@ summary:focus-visible,
         </div>
       </article>
 
-      <article class="project-card book-project-card"
-        data-category="writing"
-        tabindex="0"
-        role="link"
-        aria-label="Open My Books Store"
-        data-href="https://sitanshumaurya463-star.github.io/sitanshu-store/">
+      <!-- PROJECT 04: S.M STORE -->
 
-        <div class="project-art art-books">
-          <span class="art-index">04 / MY BOOK COLLECTION</span>
+      <article class="project-card" data-category="business">
+
+        <div class="project-art art-store">
+          <span class="art-index">04 / DIGITAL STORE</span>
 
           <div class="art-center">
-            <div class="art-symbol">▤</div>
-            <span class="art-kicker">WRITING & PUBLISHING</span>
-            <h3>MY<br><span>BOOKS.</span></h3>
-            <p>Ideas turned into words.</p>
+            <div class="art-symbol">◇</div>
+            <span class="art-kicker">DISCOVER SOMETHING NEW</span>
+            <h3>S.M<br><span>STORE.</span></h3>
+            <p>Books · Products · Discoveries</p>
           </div>
 
-          <span class="art-watermark">WORDS</span>
+          <span class="art-watermark">STORE</span>
         </div>
 
         <div class="project-info">
 
           <div class="tags">
-            <span>Books</span>
-            <span>Writing</span>
+            <span>Online Store</span>
+            <span>Digital Business</span>
           </div>
 
-          <h3>My Books</h3>
+          <h3>S.M Store</h3>
 
           <p>
-            A growing collection of my books, writing projects
-            and published works.
+            A digital storefront bringing together books,
+            products and useful discoveries in one place.
           </p>
 
           <div class="project-actions">
-            <a href="https://sitanshumaurya463-star.github.io/sitanshu-store/"
-              target="_blank" rel="noopener noreferrer">
-              Explore my bookshelf ↗
+            <a class="project-link"
+              href="https://sites.google.com/view/smstore52"
+              target="_blank"
+              rel="noopener noreferrer">
+              Explore S.M Store ↗
             </a>
 
-            <span class="status">Books Store</span>
+            <span class="status">Live Store</span>
           </div>
 
           <details class="project-details">
@@ -1543,8 +1548,9 @@ summary:focus-visible,
 
             <div class="details-content">
               <p>
-                Every book has its own idea, subject and story.
-                This is where I bring my written work together.
+                S.M Store is my online storefront where I bring
+                together books, selected products and interesting
+                finds in one convenient place.
               </p>
             </div>
           </details>
@@ -1555,6 +1561,8 @@ summary:focus-visible,
     </div>
   </div>
 </section>
+
+<!-- PROJECT 05: QUANTUM ODYSSEY -->
 
 <section class="section quantum-featured-section"
   id="quantumSection"
@@ -1623,6 +1631,8 @@ summary:focus-visible,
 
   </div>
 </section>
+
+<!-- CLOSING -->
 
 <section class="section">
   <div class="container">
@@ -1791,28 +1801,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   });
 
-  /* BOOK CARD KEYBOARD ACCESSIBILITY */
-
-  document.querySelectorAll(".book-project-card").forEach(function (card) {
-    card.addEventListener("keydown", function (event) {
-      if (event.target !== card) return;
-
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        window.open(
-          card.dataset.href,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      }
-    });
-  });
-
 });
 </script>
 
 <script src="js/project-carousel.js" defer></script>
-<script src="js/books-card.js" defer></script>
 
 </body>
 </html>
